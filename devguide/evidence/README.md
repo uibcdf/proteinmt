@@ -67,8 +67,36 @@ ProteinMT package and of adoption by a production workflow.
 | Comparison limits | Different endpoint, different assay, unknown endpoint, missing value and numeric zero gave distinguishable outcomes. |
 | Limits follow evidence | Supplying synthetic coverage removed only the coverage warning. |
 
-Five controls passed. The ordered-map and comparison rules are deliberately
-limited to this sample. They cannot verify arbitrary third-party manifests.
+The [original five controls](https://git.uibcdf.org/MolI/proteinmt/src/commit/f7e6748a7575c3b16148972ea1afc32319c06159/devguide/evidence/test_replay.py)
+passed. A subsequent review found that this initial exchange accepted a
+payload moved under another occurrence. Altering the sequence, structure
+or ordered map digest changed the stored inputs without changing the
+rendered report. The original stand-alone map check did not protect the
+reader itself.
+
+## Follow-up controls · 15 December 2026
+
+The current study checks the four transmitted cases against the separately
+pinned [observation fixture](observations.json) **before rendering**.
+Each external ID must match its internal occurrence or assay. The reader
+checks exact membership, scenario, field names, types and values. It
+preserves the five source digests and fixture digest alongside the cases
+in the returned document. Arbitrary input order still works.
+
+The expanded suite has **15 passing cases**. Ten new cases cover six
+altered prediction fields, two exchanged payloads, an incomplete exchange
+and ambiguous JSON, and a fresh-process failure that produces no report.
+The [child-process guard](offline_guard.py) actively rejects imports of
+Torch, TensorFlow, DeepFRI and DeepFRIer, and blocks Python socket creation,
+address resolution and network operations through an audit hook.
+It checks the guards before importing Praxis. These are Python-level
+controls, with no claim of isolation for arbitrary native code.
+
+This is a closed example. Verification depends on a trusted, independently
+pinned fixture. The reader does not recompute the five file digests from
+original bytes on every invocation. Use the separate input check below
+for that question. A production manifest reader, general dependency
+analysis and scientific prediction remain proposed work.
 
 ## Repeat the offline reader
 

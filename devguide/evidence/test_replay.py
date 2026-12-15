@@ -15,7 +15,8 @@ SOURCE_SHA256 = "d6714db12f64df62dd6cb4b7b8558f4ce7ca37d83b5d900143e97a9c204161a
 
 def sample():
     raw = OBSERVATIONS.read_bytes()
-    assert hashlib.sha256(raw).hexdigest() == SOURCE_SHA256
+    if hashlib.sha256(raw).hexdigest() != SOURCE_SHA256:
+        raise ValueError("changed reference fixture")
     return json.loads(raw)
 
 
@@ -28,11 +29,38 @@ def case_rows(data):
     ]
 
 
+def unique_fields(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate JSON field")
+    return obj
+
+
 def read_cases(raw):
-    rows = [prx.BenchmarkCase.from_dict(item) for item in json.loads(raw)]
+    """Verify this frozen four-case exchange against an independent reference."""
+    data = json.loads(raw, object_pairs_hook=unique_fields)
+    rows = [prx.BenchmarkCase.from_dict(item) for item in data]
     result = {row.identifier: row.inputs for row in rows}
     if len(result) != len(rows):
         raise ValueError("duplicate occurrence")
+    original = sample()
+    expected = {c.identifier: c for c in case_rows(original)}
+    if result.keys() != expected.keys():
+        raise ValueError("changed occurrence set")
+    for case in rows:
+        key = case.identifier
+        reference = expected[key]
+        inner_id = "occurrence" if "occurrence" in reference.inputs else "assay"
+        if case.inputs.get(inner_id) != key:
+            raise ValueError(f"{key}: inconsistent {inner_id}")
+        if case.scenario != reference.scenario:
+            raise ValueError(f"{key}: changed scenario")
+        if case.inputs.keys() != reference.inputs.keys():
+            raise ValueError(f"{key}: changed fields")
+        for field, value in reference.inputs.items():
+            observed = case.inputs[field]
+            if type(observed) is not type(value) or observed != value:
+                raise ValueError(f"{key}: changed {field}")
     return result
 
 
@@ -61,10 +89,14 @@ def test_independent_reader(tmp_path):
     path = tmp_path / "cases.json"
     path.write_text(json.dumps([c.to_dict() for c in reversed(rows)], allow_nan=False))
     output = subprocess.check_output(
-        [sys.executable, str(Path(__file__).resolve()), str(path)], text=True
+        [sys.executable, str(Path(__file__).with_name("offline_guard.py")), str(path)],
+        text=True,
+        timeout=30,
     )
     report = prx.Document.from_dict(json.loads(output))
-    assert report.source == {case.identifier: case.inputs for case in rows}
+    assert report.source["cases"] == {case.identifier: case.inputs for case in rows}
+    assert report.source["source_files"] == sample()["source_files"]
+    assert report.source["study_sha256"] == SOURCE_SHA256
     assert report.rows == (
         ("example-1", "contacts", "GO:0005509", "0.99824"),
         ("example-2", "sequence", "GO:0005509", "0.99769"),
@@ -116,7 +148,7 @@ def test_comparison_limits():
     assert comparison_limit(zero, zero) == "requires method review"
 
 
-def review(records):
+def render_study(records):
     scores = []
     assays = []
     for key, row in sorted(records.items()):
@@ -138,7 +170,11 @@ def review(records):
     return prx.Document(
         title="Published examples only",
         generated="2026-12-15",
-        source=records,
+        source={
+            "cases": records,
+            "source_files": sample()["source_files"],
+            "study_sha256": SOURCE_SHA256,
+        },
         paragraphs=(caution, comparison_limit(*assays)),
         columns=("Occurrence", "Evidence", "Term", "Reported score"),
         rows=tuple(scores),
@@ -150,12 +186,63 @@ def test_limit_follows_evidence():
     for row in original["predictions"]:
         row["model_coverage"] = "documented for this synthetic control"
     cases = {case.identifier: case.inputs for case in case_rows(original)}
-    assert review(cases).paragraphs[0] == "unknown checkpoint"
+    assert render_study(cases).paragraphs[0] == "unknown checkpoint"
+
+
+@pytest.mark.parametrize(
+    "field",
+    [
+        "sequence_sha256",
+        "structure_sha256",
+        "contact_archive_sha256",
+        "ordered_map_sha256",
+        "reported_score",
+        "route",
+    ],
+)
+def test_changed_prediction(field):
+    rows = [case.to_dict() for case in case_rows(sample())]
+    rows[0]["inputs"][field] = (
+        sample()["swapped_map_sha256"] if field == "ordered_map_sha256" else "0" * 64
+    )
+    with pytest.raises(ValueError, match=f"example-1: changed {field}"):
+        read_cases(json.dumps(rows))
+
+
+@pytest.mark.parametrize("indices,field", [((0, 1), "occurrence"), ((2, 3), "assay")])
+def test_swapped_contents(indices, field):
+    rows = [case.to_dict() for case in case_rows(sample())]
+    a, b = [rows[i] for i in indices]
+    a["inputs"], b["inputs"] = b["inputs"], a["inputs"]
+    with pytest.raises(ValueError, match=f"inconsistent {field}"):
+        read_cases(json.dumps(rows))
+
+
+def test_missing_occurrence_and_ambiguous_json():
+    rows = [case.to_dict() for case in case_rows(sample())]
+    with pytest.raises(ValueError, match="changed occurrence set"):
+        read_cases(json.dumps(rows[1:]))
+    with pytest.raises(ValueError, match="duplicate JSON field"):
+        read_cases('[{"identifier":"a","identifier":"b"}]')
+
+
+def test_changed_evidence_never_renders(tmp_path):
+    rows = [case.to_dict() for case in case_rows(sample())]
+    rows[0]["inputs"]["ordered_map_sha256"] = sample()["swapped_map_sha256"]
+    path = tmp_path / "changed.json"
+    path.write_text(json.dumps(rows))
+    result = subprocess.run(
+        [sys.executable, str(Path(__file__).with_name("offline_guard.py")), str(path)],
+        text=True,
+        capture_output=True,
+        check=False,
+        timeout=30,
+    )
+    assert result.returncode != 0
+    assert "example-1: changed ordered_map_sha256" in result.stderr
+    assert not result.stdout
 
 
 if __name__ == "__main__":
-    report = review(read_cases(Path(sys.argv[1]).read_text()))
-    forbidden = {"torch", "tensorflow", "deepfrier", "deepfri"}
-    if forbidden.intersection(sys.modules):
-        raise RuntimeError("unexpected model import")
+    report = render_study(read_cases(Path(sys.argv[1]).read_text()))
     print(json.dumps(report.to_dict(), allow_nan=False))
