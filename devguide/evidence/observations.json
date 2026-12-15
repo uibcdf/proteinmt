@@ -1,0 +1,54 @@
+{
+  "source_files": {
+    "README.md": "40146ff0b169cae9e97d78af0e1627fc311952529db0e59b7b89f0ae73c665f3",
+    "pdb_chains.fasta": "650b3b0d9a162edabd6d5c0c50022262c46c6a0e51e48ea5f085ffaea985f643",
+    "1S3P-A.pdb": "39546597d4aedcbf82d00bc09fdcdf6dec82b449665de541a7d5b528a474db4c",
+    "1S3P-A.npz": "ddf90e4c9711171ac9d52a39bbaaa28ae34a1dc28b462c98670e813f3d78d00c",
+    "DMS_substitutions.csv": "a8f498011532a74aa9fe556a50555a75e928c5837d19c06a87592ae04049b308"
+  },
+  "predictions": [
+    {
+      "occurrence": "example-1",
+      "subject": "query_prot",
+      "sequence_sha256": "6afcf9ff313e742498ea960cc42a1482c678bddea18d3e948ee89d8bba491ba4",
+      "input_length": 109,
+      "route": "contacts",
+      "term": "GO:0005509",
+      "reported_score": "0.99824",
+      "checkpoint": null,
+      "model_coverage": null,
+      "structure_sha256": "39546597d4aedcbf82d00bc09fdcdf6dec82b449665de541a7d5b528a474db4c",
+      "contact_archive_sha256": "ddf90e4c9711171ac9d52a39bbaaa28ae34a1dc28b462c98670e813f3d78d00c",
+      "ordered_map_sha256": "aefc38ca547f1b5b798987dbd8ec6c9d774aac4643646729896461132e0c90e9"
+    },
+    {
+      "occurrence": "example-2",
+      "subject": "query_prot",
+      "sequence_sha256": "6afcf9ff313e742498ea960cc42a1482c678bddea18d3e948ee89d8bba491ba4",
+      "input_length": 109,
+      "route": "sequence",
+      "term": "GO:0005509",
+      "reported_score": "0.99769",
+      "checkpoint": null,
+      "model_coverage": null,
+      "structure_sha256": null,
+      "contact_archive_sha256": null,
+      "ordered_map_sha256": null
+    }
+  ],
+  "assays": [
+    {
+      "assay": "CP2C9_HUMAN_Amorosi_2021_abundance",
+      "sequence_sha256": "3f891626b6684fc43355f4146b0d0aad6273d9d39670b42340a49cff79fa8d24",
+      "endpoint": "Expression",
+      "score": null
+    },
+    {
+      "assay": "CP2C9_HUMAN_Amorosi_2021_activity",
+      "sequence_sha256": "3f891626b6684fc43355f4146b0d0aad6273d9d39670b42340a49cff79fa8d24",
+      "endpoint": "Binding",
+      "score": null
+    }
+  ],
+  "swapped_map_sha256": "22312dabd4c9bf7a88cab19a284baa045137cacce315a0ca1ec8181630364216"
+}
