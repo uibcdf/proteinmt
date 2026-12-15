@@ -43,22 +43,10 @@ only in the [development study](evidence/README.md).
 
 ## Provider evaluation order
 
-Evaluate one narrow task at a time. Names below are review candidates.
-They imply no installation, endorsement or distribution permission.
-
-| Scientific question | Candidate or source | First discriminating test |
-| --- | --- | --- |
-| Can a result be interpreted offline? | [DeepFRI examples](https://github.com/flatironinstitute/DeepFRI/blob/3bd6c7eae67894ccedbe1117e33b3abe544bca71/README.md) | Keep the sequence and structural routes distinct and preserve unknown weight identity. |
-| Can a position representation serve a second task? | ESM-2, ProtT5 or ESMC | Detect truncation, transformed symbols and special tokens. Check a downstream task before exposing an embedding API. |
-| Can labels or local properties be validated? | A task-specific predictor and an independent reference with a frozen annotation release | Evaluate unobserved labels, calibration and coverage against a simple baseline. |
-| Can a supplied variant be assessed? | Sequence-model scores or a structure-conditioned stability method such as ThermoMPNN | Distinguish relative preference from a signed thermodynamic endpoint. Use the matching independent data. |
-| Can proposals preserve a design brief? | ProteinMPNN family or another independently reviewable method | Check parent, mapping and restrictions independently of generator confidence. |
-| Are general generative or joint models justified? | Candidates in the [design review](https://git.uibcdf.org/MolI/molsysmt/src/commit/24c21895b39a86292441ef82caf1cbd0524093d4/devguide/scientific_models/design.md) | Establish a distinct use, feasible execution, output identity and separate partner evaluation before adoption. |
-
-See the [protein provider survey](https://git.uibcdf.org/MolI/molsysmt/src/commit/24c21895b39a86292441ef82caf1cbd0524093d4/devguide/scientific_models/protein.md)
-and [execution review](https://git.uibcdf.org/MolI/molsysmt/src/commit/24c21895b39a86292441ef82caf1cbd0524093d4/devguide/scientific_models/execution.md).
-Record one decision per task and version, including alternatives considered,
-rejection reasons, evidence still missing and conditions to revisit.
+Use the [engine and resource inventory](engine_inventory.md) for the
+candidate list and order of evaluation. The [integration policy](engine_integration_policy.md)
+defines the evidence needed per scientific task. A candidate listing
+implies no installation or release decision.
 
 ## Engine and data safeguards
 

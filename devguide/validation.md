@@ -5,6 +5,9 @@ score while saying nothing about its predictive validity. Report the
 strongest claim the evidence actually supports. Evaluate a specific
 operation, endpoint, provider revision and domain.
 
+Use the [benchmark specifications](scientific_benchmarks.md) to turn
+these questions into controls for individual scientific areas.
+
 ## Five distinct questions
 
 | Question | Minimum evidence | Consequence of missing evidence |

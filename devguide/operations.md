@@ -25,6 +25,14 @@ underlying requirement. A named format reader would be added only after
 a documented, versioned source contract is available. A printed example
 with unknown checkpoint remains useful for inspection.
 
+## Family interpretation under review
+
+Before naming a new function, exercise the [family projection](protein_families_and_evolution.md)
+on a supplied alignment with a stable reference. Preserve the original
+column statistic and its molecular projection separately. The
+[interface design](public_api_design.md) describes how these candidate
+contracts interact and which questions still need consumer review.
+
 ## Inference on a supplied protein
 
 | Proposed operation | Scope and inputs | Output and principal failure case |

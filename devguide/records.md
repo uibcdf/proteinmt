@@ -5,6 +5,10 @@ round trip. Field spellings and serialization remain open. The compact
 [observations](evidence/observations.json) are study fixtures. They are not
 a supported exchange format.
 
+The [conceptual model](conceptual_data_model.md) describes entity
+relationships and an example correction. The following rules govern
+the fields retained in each result.
+
 ## Identity has several layers
 
 | Object | Preserve | Why it matters |

@@ -7,6 +7,10 @@ the scope be reviewed before a package is generated. Only the central
 [registry](https://git.uibcdf.org/MolI/MolSysSuite/src/branch/main/suite.toml)
 can confer membership.
 
+The [expanded remit](scientific_scope.md) includes interpretation of
+supplied family evidence without a predictor. The [capability map](scientific_capabilities.md)
+ties each proposed area to a first check.
+
 ## What the scientist can ask
 
 1. **What might this protein do?** Start with an exact sequence from a
@@ -25,6 +29,9 @@ can confer membership.
    proposals and unmet constraints. New identities may be assessed later
    by several independent specialists. Preserve unsuccessful proposals
    and the original parent.
+5. **What can be inferred from a protein family?** Compare supplied
+   aligned regions, distinguish conserved positions from poor coverage
+   and identify evidence sensitive to the choice of reference.
 
 A single sequence without a database accession is a valid subject. One
 accession can describe several construct choices. Identical sequences can

@@ -4,6 +4,9 @@ The aim is a protein specialist useful both as a standalone scientific tool
 and as a provider to other components. The order below favors a narrow,
 auditable first use. Milestones describe evidence, not release dates.
 
+The [implementation plan](implementation_plan.md) defines delivery units
+and the [reference cases](reference_use_cases.md) connect them to users.
+
 ## 0 · Scope and project identity
 
 **Observed.** The [scope review](charter.md) and [offline study](evidence/README.md)
@@ -40,7 +43,11 @@ observations still apply without rerunning inference.
 **Exit.** A user can identify both occurrences, their evidence and all
 blocked conclusions. No model runtime is needed for that result.
 
-## 2 · One qualified inference task
+## 2 · Family interpretation and one qualified inference task
+
+First review a supplied alignment with the [family projection control](protein_families_and_evolution.md).
+The descriptive calculation can be assessed independently of provider
+availability. It does not require a database search.
 
 Select a function or position task with a real consumer, a tractable local
 provider, independently checkable labels and an appropriate baseline.

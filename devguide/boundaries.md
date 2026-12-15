@@ -9,6 +9,8 @@ study may call several components without transferring ownership.
 | Which assertions or externally computed predictions exist for a protein? | Sabueso | A source reference, accession version, sequence, assertion and retrieval evidence. Preserve the distinction between retrieved and newly inferred. |
 | Which sequence, coordinates, chemical state and positions are involved? | MolSysMT | The exact molecular input and ordered maps through public forms and operations. Keep the original axes. |
 | Predict a structure for a supplied monomer, reconstruct a loop or apply specified mutations | MolSysMT | A checked request and returned structure, mapping and confidence. [Full-chain prediction #755](https://git.uibcdf.org/MolI/molsysmt/issues/755) remains a proposal. |
+| Interpret a supplied family alignment, profile or evolutionary assertion | ProteinMT | Member scope, original rows, positional coverage and limits. Keep the underlying correspondence and source evidence. |
+| Calculate a structural assignment or a stored physicochemical descriptor | MolSysMT | Reference the original molecular measurement separately from predictions inferred from sequence. |
 | Infer a protein function, property, local label or change relative to a reference | ProteinMT | A typed prediction with evidence, task, scope and uncertainty. |
 | Propose a new protein identity, possibly conditioned on a target | ProteinMT | Parent, design brief, proposed identities and constraint reports. Delegate independent structural and association checks. |
 | Predict a peptide function or propose a target-directed peptide | PeptideMT | Retain its peptide-specific models and criteria. A peptide binder may have no further functional requirement. A later functional filter is a separate result. |
@@ -20,6 +22,9 @@ study may call several components without transferring ownership.
 | Implement a project protocol or compare methods | Praxis | A readable result, limitations and reasons to abstain. The methodology owner defines cutoffs, sampling and admission. |
 | Maintain a project and its decisions | Nextia or the project owner | Evidence references and revision links. Consumers may retain their own records while a service is unavailable. |
 | Record execution, attribute tools or display a structure | Recorda, Ackredit, MolSysViewer | Journal facts, attribution and mapped values respectively. Each result remains intelligible without the interface. |
+
+See [integration with MolSysSuite](integration_with_molsyssuite.md)
+for concrete receiving checks and public operations to reuse.
 
 ## Edge cases worth settling early
 
