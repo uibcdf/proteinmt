@@ -7,5 +7,8 @@ in the owning issues and maintained study documents. Distinguish a proposed
 contract, an executed control and an independently validated method.
 
 Work on the review with the pinned inputs and [offline checks](evidence/README.md).
-Preserve prior observations when recording a correction. After formal admission,
-use the index and reporting checks of the official starter for issue-backed queues.
+Preserve prior observations when recording a correction.
+
+After a change to a queued or archived report, regenerate the indexes with
+`python devtools/devguide_index.py` from the repository root. Run
+`python devtools/devguide_index.py --check` before committing.

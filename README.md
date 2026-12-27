@@ -7,7 +7,7 @@ function. One used a sequence, the other used a structure as well. Which
 prediction depends on the structure? Would replacing it invalidate both?
 Could the same experiment test the two claims?
 
-ProteinMT is a proposed scientific component of MolSysSuite for questions
+ProteinMT is an incubating scientific component of MolSysSuite for questions
 like these. Its proposed scope includes family and evolutionary analysis,
 functional annotation, biophysical properties, variants and proteoforms,
 learned representations and protein design. Each result should explain what was
@@ -16,8 +16,8 @@ predicted, for which molecule, from which evidence and with what limitations.
 **Current status — project definition and offline evidence.** This repository
 contains the scientific charter, proposed contracts, a development plan and
 a reproducible study. It has no installable library, validated predictors,
-weights, stable API or release. Membership and technical adoption are pending
-central review.
+weights, stable API or release. MolSysSuite [approved membership](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/934d3b2ef2c6f9b91b2a41e992d417c671a1f390/devguide/rollouts/component_admissions_20261227.md#proteinmt).
+The [reporting tools](devguide/reporting_protocol.md#local-reports) are available for local work.
 
 - Start with the [developer guide](devguide/README.md) and
   [scientific capabilities](devguide/scientific_capabilities.md).

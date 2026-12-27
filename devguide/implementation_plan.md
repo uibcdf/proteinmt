@@ -9,13 +9,14 @@ implementation queue entry, follow the [reporting protocol](reporting_protocol.m
 
 | Work | Owner and exit condition |
 | --- | --- |
-| Scope | [MolSysSuite #145](https://git.uibcdf.org/MolI/MolSysSuite/issues/145) reviews independent use cases, responsibilities and proposed classification. |
+| Scope | [MolSysSuite #145](https://git.uibcdf.org/MolI/MolSysSuite/issues/145) records the independent use cases and ownership boundaries. |
 | Project receiving | [ProteinMT #1](https://git.uibcdf.org/MolI/proteinmt/issues/1) retains evidence, review state and unresolved requirements. |
-| Repository census | [MolI-git PR #54](https://git.uibcdf.org/MolI/MolI-git/pulls/54) records the private project. Verify scope and role topics after a registry decision. |
-| Foundation | After central approval, use the official starter at the published policy and admission revision. Preserve the existing guide and study. Review the license, guide synchronization, reporting, optional tools and environments. |
+| Repository census | [MolI-git PR #54](https://git.uibcdf.org/MolI/MolI-git/pulls/54) records the private project. Verify current scope and role topics against the registry. |
+| Foundation | [MolSysSuite #149](https://git.uibcdf.org/MolI/MolSysSuite/issues/149) registered ProteinMT. The common guide and [reporting tools](reporting_protocol.md#local-reports) are in place. Review the license, first manifest, optional tools and environments with the package owner. |
 
-A successful study does not confer membership. Do not create an importable
-placeholder, install a provider or imply admission through a version number.
+Review the first root manifest with MolSysSuite on arrival or by 31 January
+2027. Do not create an importable placeholder, install a provider or imply
+admission through a version number.
 
 ## Phase 1 · deliver a real evidence reader
 
