@@ -1,5 +1,7 @@
 # ProteinMT
 
+[![MolSysSuite: Scientific Component](https://img.shields.io/badge/MolSysSuite-scientific%20component-0b7285?labelColor=24292f)](https://github.com/uibcdf/molsyssuite/blob/main/devguide/repository_badges.md#scientific-component)
+
 **Protein characterization, inference and design for MolI**
 
 A scientist has two predictions for one protein. Both point to the same
