@@ -1,0 +1,65 @@
+{
+  "attribution": "Adapted from UniProtKB O43602 by the UniProt Consortium, CC BY 4.0. Excerpt of the sequence, domain annotations and one PDB reference.",
+  "url": "https://www.uniprot.org/uniprotkb/O43602/entry",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "retrieved_at": "2026-12-28T08:12:54+00:00",
+  "accession": "O43602",
+  "entry_version": "229",
+  "sequence_version": 4,
+  "sequence": "MELDFGHFDERDKTSRNMRGSRMNGLPSPTHSAHCSFYRTRTLQALSNEKKAKKVRFYRNGDRYFKGIVYAVSSDRFRSFDALLADLTRSLSDNINLPQGVRYIYTIDGSRKIGSMDELEEGESYVCSSDNFFKKVEYTKNVNPNWSVNVKTSANMKAPQSLASSNSAQARENKDFVRPKLVTIIRSGVKPRKAVRVLLNKKTAHSFEQVLTDITEAIKLETGVVKKLYTLDGKQVTCLHDFFGDDDVFIACGPEKFRYAQDDFSLDENECRVMKGNPSATAGPKASPTPQKTSAKSPGPMRRSKSPADSGNDQDANGTSSSQLSTPKSKQSPISTPTSPGSLRKHKDLYLPLSLDDSDSLGDSM",
+  "domains": [
+    {
+      "location": {
+        "kind": "sequence",
+        "sequence": {
+          "sequence_id": "UniProt:O43602",
+          "start": 53,
+          "end": 139,
+          "indexing": "1-based",
+          "start_modifier": "EXACT",
+          "end_modifier": "EXACT"
+        }
+      },
+      "description": "Doublecortin 1"
+    },
+    {
+      "location": {
+        "kind": "sequence",
+        "sequence": {
+          "sequence_id": "UniProt:O43602",
+          "start": 180,
+          "end": 263,
+          "indexing": "1-based",
+          "start_modifier": "EXACT",
+          "end_modifier": "EXACT"
+        }
+      },
+      "description": "Doublecortin 2"
+    }
+  ],
+  "domain_evidence": [
+    {
+      "evidenceCode": "ECO:0000255",
+      "id": "PRU00072",
+      "source": "PROSITE-ProRule"
+    }
+  ],
+  "structure": {
+    "database": "PDB",
+    "id": "5IP4",
+    "properties": [
+      {
+        "key": "Method",
+        "value": "X-ray"
+      },
+      {
+        "key": "Resolution",
+        "value": "1.81 A"
+      },
+      {
+        "key": "Chains",
+        "value": "D/E=170-260"
+      }
+    ]
+  }
+}

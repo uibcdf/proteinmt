@@ -1,0 +1,57 @@
+{
+  "study": "CAID3 Disorder-PDB",
+  "reference_sha256": "b65848395557c751a818dc38049c89d95534c05fbe6f14651e9f5bfd2bb60469",
+  "archive_sha256": "188868f53646d8395ef46d8d5e022c400e4234b21d38cfcf3ee91d719f19d84a",
+  "reference": {
+    "targets": 319,
+    "positions": 160422,
+    "masked": 61183,
+    "positives": 31401,
+    "negatives": 67838
+  },
+  "shared": {
+    "targets": 318,
+    "positions": 160277,
+    "masked": 61159,
+    "positives": 31366,
+    "negatives": 67752,
+    "two_class_targets": 232
+  },
+  "constant_auc": 0.5,
+  "methods": {
+    "Metapredict-v3": {
+      "reported_targets": 319,
+      "absent_targets": 0,
+      "incompatible_targets": 1,
+      "usable_labelled_positions": 99118,
+      "pooled_auc": 0.928803434797,
+      "mean_target_auc": 0.880368633793,
+      "true_positives": 24326,
+      "false_positives": 3062,
+      "true_negatives": 64690,
+      "false_negatives": 7040
+    },
+    "AIUPred": {
+      "reported_targets": 318,
+      "absent_targets": 1,
+      "incompatible_targets": 0,
+      "usable_labelled_positions": 99118,
+      "pooled_auc": 0.899038247884,
+      "mean_target_auc": 0.812200928938,
+      "true_positives": 25885,
+      "false_positives": 12650,
+      "true_negatives": 55102,
+      "false_negatives": 5481
+    }
+  },
+  "paired_target_auc": {
+    "difference": "Metapredict-v3 minus AIUPred",
+    "higher": {
+      "Metapredict-v3": 152,
+      "AIUPred": 66
+    },
+    "equal": 14,
+    "mean_difference": 0.068167704855,
+    "standard_error": 0.012897866713
+  }
+}

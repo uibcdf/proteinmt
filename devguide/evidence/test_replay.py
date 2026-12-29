@@ -4,20 +4,21 @@ import hashlib
 import json
 import subprocess
 import sys
+from dataclasses import asdict
 from pathlib import Path
 
 import praxis as prx
 import pytest
 
-OBSERVATIONS = Path(__file__).with_name("observations.json")
-SOURCE_SHA256 = "d6714db12f64df62dd6cb4b7b8558f4ce7ca37d83b5d900143e97a9c204161ac"
-
-
-def sample():
-    raw = OBSERVATIONS.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != SOURCE_SHA256:
-        raise ValueError("changed reference fixture")
-    return json.loads(raw)
+from devguide.evidence.evidence_index import (
+    ResultId,
+    SourceId,
+    StudyResult,
+    index_evidence,
+)
+from devguide.evidence.revision_review import example_revision, review_map_revision
+from devguide.evidence.snapshot import load_evidence, save_evidence
+from devguide.evidence.study import SOURCE_SHA256, check_inputs, sample, unique_fields
 
 
 def case_rows(data):
@@ -27,13 +28,6 @@ def case_rows(data):
     ] + [
         prx.BenchmarkCase(row["assay"], row, "assay metadata") for row in data["assays"]
     ]
-
-
-def unique_fields(pairs):
-    obj = dict(pairs)
-    if len(obj) != len(pairs):
-        raise ValueError("duplicate JSON field")
-    return obj
 
 
 def read_cases(raw):
@@ -50,17 +44,9 @@ def read_cases(raw):
     for case in rows:
         key = case.identifier
         reference = expected[key]
-        inner_id = "occurrence" if "occurrence" in reference.inputs else "assay"
-        if case.inputs.get(inner_id) != key:
-            raise ValueError(f"{key}: inconsistent {inner_id}")
         if case.scenario != reference.scenario:
             raise ValueError(f"{key}: changed scenario")
-        if case.inputs.keys() != reference.inputs.keys():
-            raise ValueError(f"{key}: changed fields")
-        for field, value in reference.inputs.items():
-            observed = case.inputs[field]
-            if type(observed) is not type(value) or observed != value:
-                raise ValueError(f"{key}: changed {field}")
+        check_inputs(key, case.inputs, reference.inputs)
     return result
 
 
@@ -105,6 +91,25 @@ def test_independent_reader(tmp_path):
     assert "different endpoint" in rendered
     assert "unknown checkpoint and model coverage" in rendered
     assert "0.99824" in rendered and "0.99769" in rendered
+
+    revision, payload = example_revision()
+    review = review_map_revision(
+        report.source["cases"], revision=revision, map_bytes=payload
+    )
+    assert review.study_sha256 == report.source["study_sha256"]
+    assert review.question == "evidence_for_same_term"
+    assert review.needs_review == ("example-1", "C1")
+    assert not review.unresolved
+    assert tuple(f.reported_score for f in review.findings) == ("0.99824", "0.99769")
+    index = index_evidence([StudyResult(ResultId("replay", "C1"), review)])
+    saved = tmp_path / "review.json"
+    digest = save_evidence(index, saved)
+    reopened = load_evidence(saved, expected_sha256=digest)
+    assert reopened == index
+    for occurrence in ("example-1", "example-2"):
+        source = SourceId(report.source["study_sha256"], "prediction", occurrence)
+        assert asdict(reopened.sources[source]) == report.source["cases"][occurrence]
+    assert prx.render(report) == rendered
 
 
 def test_same_label_and_term():

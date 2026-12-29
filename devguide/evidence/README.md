@@ -1,5 +1,20 @@
 # Can a consumer distinguish evidence for the same protein?
 
+**Package follow-up · 28 December 2026.** Find the scientific operations
+in the [public Python package](../../docs/api.md), with runnable examples
+in the [course register](../../docs/cookbook/README.md#benchmark-register).
+This directory retains the source controls, local data, experiments
+with other tools and regression checks. The dated observations below
+describe the original checkout studies.
+
+The [CAID3 study](caid_disorder.md) separately compares two archived
+disorder submissions and records an input mismatch. [Lesson 13](../../docs/cookbook/13_disorder.md)
+shows how to inspect the saved counts or recompute them with local files.
+The [installed CPU study](metapredict_check.md) checks a different
+question in [lesson 14](../../docs/cookbook/14_installed_disorder.md).
+It compares the complete letters supplied through two independent
+sources and the local score vectors on 5IP4.
+
 **Observed on 15 December 2026 · Linux · Python 3.14.10.** This is a
 software and interpretation study. It uses public examples and assay
 metadata. No model ran, no weights were requested and no sequence was
@@ -97,6 +112,77 @@ pinned fixture. The reader does not recompute the five file digests from
 original bytes on every invocation. Use the separate input check below
 for that question. A production manifest reader, general dependency
 analysis and scientific prediction remain proposed work.
+
+## Review a map revision
+
+**26 December 2026 · Linux · Python 3.14.10.** Which results would
+need another look if the position map changed? Run the [example](revision_review.py)
+from the checkout with only the Python standard library.
+
+```bash
+python -m devguide.evidence.revision_review
+```
+
+The study calls the comparison of the two evidence routes for the printed
+term `GO:0005509` **C1**. The example treats the swap of positions 0 and 6
+as a hypothetical new revision. It makes no claim that the swapped map
+is correct.
+
+| Target | Original score | Effect of the swap |
+| --- | --- | --- |
+| `example-1`, structural contacts | 0.99824 | Review the structural evidence because its ordered map changed. |
+| `example-2`, sequence only | 0.99769 | The checked record has no dependency on this map. |
+| `C1`, comparison | — | Review the comparison because it uses `example-1`. |
+
+To see why scope matters, check the structural prediction alone and then
+check both records together. The original [Praxis exchange](test_replay.py)
+also exercises the second call with `report.source["cases"]` after readback.
+
+```python
+from devguide.evidence.revision_review import example_revision, review_map_revision
+from devguide.evidence.study import sample
+
+records = {row["occurrence"]: row for row in sample()["predictions"]}
+revision, payload = example_revision()
+single = review_map_revision(
+    records, target="example-1", revision=revision, map_bytes=payload
+)
+assert single.needs_review == ("example-1",)
+
+both = review_map_revision(records, target="C1", revision=revision, map_bytes=payload)
+assert both.needs_review == ("example-1", "C1")
+assert not both.unresolved
+
+del records["example-2"]
+partial = review_map_revision(records, revision=revision, map_bytes=payload)
+assert partial.needs_review == ("example-1", "C1")
+assert partial.unresolved == ("example-2", "C1")
+assert partial.findings[1].reported_score is None
+```
+
+The [shared check](study.py) verifies each available record in scope
+against the pinned fixture. An altered row fails even with a declared
+revision. The map uses the zero-based ordered pairs and ASCII JSON
+encoding in the [input check](#independently-verify-the-inputs).
+Supply the original bytes or explicitly name a revision, its parent
+digest and its own digest. A byte mismatch fails. Missing bytes leave
+the structural check unresolved. A new name with the same bytes leaves
+the mapping unchanged.
+
+The [revision tests](test_revision_review.py) also relocate the study
+files, run without site packages under the Python guards and reject a
+changed fixture before printing any results. Run the checks separately
+from the Praxis exercise with pytest and Pytest Receptor.
+
+```bash
+python -m pytest --receptor=llm devguide/evidence/test_revision_review.py
+```
+
+This check concerns one map and two archived observations. It cannot
+reconstruct the model inputs, establish correspondence, infer which
+score is more accurate or discover downstream uses outside the supplied
+scope. MolSysMT owns molecular correspondence. A general export format
+and independent validation remain open.
 
 ## Repeat the offline reader
 

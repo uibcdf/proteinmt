@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 class BlockModels:
-    names = frozenset(("torch", "tensorflow", "deepfrier", "deepfri"))
+    names = frozenset(("torch", "tensorflow", "deepfrier", "deepfri", "metapredict"))
 
     def find_spec(self, fullname, path=None, target=None):
         if fullname.partition(".")[0].lower() in self.names:
@@ -48,7 +48,9 @@ def main():
     except PermissionError as exc:
         if str(exc) != "blocked socket event: socket.__new__":
             raise
-    runpy.run_path(str(Path(__file__).with_name("test_replay.py")), run_name="__main__")
+    # Resolve the study modules from this checkout even for an absolute script path.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    runpy.run_module("devguide.evidence.test_replay", run_name="__main__")
 
 
 if __name__ == "__main__":

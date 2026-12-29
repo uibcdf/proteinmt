@@ -1,0 +1,102 @@
+# Working with ProteinMT
+
+Start from the question closest to your research. Within each lesson,
+run the Python cells in order in a fresh notebook. Make a prediction
+before reading the checks. The shell commands reproduce the complete
+studies from the repository root. See the [API reference](../api.md)
+when substituting your own inputs.
+
+| Lesson | You will learn to distinguish | Evidence |
+| --- | --- | --- |
+| [1. Regions in context](01_regions.md) | Selection, full extent, missing connectivity and differences between copies | 181L, a capped model and 1TCD |
+| [2. Models and contacts](02_models.md) | Residue labels, regional boundaries, exposure and contact recurrence | Trp-Cage NMR models and a villin HP35 trajectory |
+| [3. Family support](03_family.md) | Occurrences, distinct sample IDs, strata, coverage and reference frequency | Synthetic panels with a structural extension |
+| [4. Forms and measurements](04_forms.md) | Matched readings, missing measurements, a saved forecast and a ΔΔG bound | Synthetic controls |
+| [5. Folding experiments](05_folding.md) | Native exchange, early protection, a kinetic Φ and a separate energy report | TC5b, apomyoglobin, TC10b and a synthetic two-copy control |
+| [6. Review after a correction](06_evidence.md) | Input identity, map revisions, archived values and product scope | Saved function scores, assay metadata, synthetic readings and a PeptideMT record |
+| [7. A family on two copies](07_tim_family.md) | Deposited labels, alignment gaps, separate environments and shared sample counts | Eight Pfam TIM rows and both copies of 1TCD |
+| [8. Domain intervals and alignment changes](08_domains.md) | Conflicting maps, partial support and changed contributors at fixed sampling | A synthetic repeat, 1TCD and two alignments of the same eight rows |
+| [9. A partial doublecortin construct](09_doublecortin.md) | Source boundaries, the deposited sequence and represented groups in each copy | Human doublecortin, 5IP4 chains D and E, UniProt and Pfam |
+| [10. Functional claims on a fragment](10_function.md) | Source evidence, explicit contradiction, missing metadata and coverage on two copies | Illustrative claims on the 5IP4 inputs |
+| [11. Scores on one sequence](11_position_profile.md) | A reported zero, an unscored input, an excluded position and a gap in a molecular copy | A synthetic repeat and a teaching profile on 5IP4 |
+| [12. Compare two measurements](12_properties.md) | Compatible conditions, a signed difference, a one-sided limit and a combined uncertainty | Synthetic readings with different units |
+| [13. Compare disorder predictions](13_disorder.md) | Exact sequence identity, masked residues, shared coverage, ranking and binary calls | Two archived CAID3 submissions against Disorder-PDB |
+| [14. Verify the input to a sequence predictor](14_installed_disorder.md) | Deposited and represented residues, changes during FASTA parsing and local reproducibility | Doublecortin in 5IP4 and a separate installed metapredict control |
+
+## Setup
+
+For the core examples, use the [test environment](../../devtools/conda-envs/test_env.yaml).
+For molecular work use the [development environment](../../devtools/conda-envs/development_env.yaml).
+In an isolated environment with those dependencies, install the
+checkout from its root.
+
+```bash
+python -m pip install --no-deps --no-build-isolation .
+```
+
+The core of lesson 3 runs with the Python standard library and ProteinMT.
+Lessons 4 and 12 add PyUnitWizard. Lessons 1, 2, the structural extension of 3
+and lessons 5, 7–10 use MolSysMT with MDTraj and Biopython. Exact molecular
+results refer to the [tested MolSysMT source and native extension](../../devguide/evidence/family_profile.md#family-and-structure-controls).
+Older builds may lack the grouped minimum-distance report. Check the
+[provider review](../../devguide/optional_engine_review.md) when reproducing a study.
+
+Lesson 11 starts with the core installation. Its [structural extension](11_position_profile.md#add-a-structure-later)
+uses the same molecular setup as lesson 9. That extension and lessons
+5–10 use local fixtures, so keep the repository root as
+your working directory. The two optional extensions in lesson 6 need
+the recorded [Praxis](../../devguide/evidence/README.md#repeat-the-offline-reader)
+or [PeptideMT](../../devguide/evidence/form_review.md#reproduction)
+inputs. No lesson downloads a model or starts a prediction service.
+
+Lesson 13 uses the core installation and the checkout. Its optional full
+replay reads two [local CAID3 files](../../devguide/evidence/caid_disorder.md#inputs).
+
+Lesson 14 uses the molecular setup and checkout from lesson 9. Only the
+explicit `--installed` command needs [metapredict and the CPU runtime](../../devguide/evidence/metapredict_check.md#environment).
+
+To check all fourteen lessons in a prepared checkout, run the following
+tests. Each lesson starts with a fresh namespace and shares variables
+between its own cells. A separate check looks for direct calls to each
+public function in the Python cells. The command register covers the
+checkout studies, including exercises with local fixtures.
+
+```bash
+python -m pytest --receptor=llm tests/test_cookbook.py devguide/evidence/test_checkout_lessons.py
+```
+
+## Benchmark register
+
+These are teaching and regression cases. The [benchmark specifications](../../devguide/scientific_benchmarks.md)
+record the independent evaluations still needed for scientific claims.
+Keep an independent answer key separate from the worked lessons.
+
+| Question and benchmark | Reproduce or extend | Acceptance check |
+| --- | --- | --- |
+| C1 and M1, regions and axes | [1](01_regions.md), [2](02_models.md), [187L structure IDs](../../devguide/protein_characterization.md#trace-the-contributing-structures) | Preserve original groups, frame IDs and unresolved comparisons. |
+| C1, M1 and B1, evidence in a region | [2](02_models.md#inspect-the-region-around-one-residue), [5](05_folding.md#locate-measurements-within-a-region), [controls](../../devguide/scientific_benchmarks.md#regional-evidence-on-one-copy) | Follow the actual boundaries in one frame. Only its selected identical pairs can place observations. |
+| F1, alignment projection | [3](03_family.md), [pentalanine and viewer](../../devguide/evidence/family_profile.md#inspect-coverage-on-a-structure) | A display selection preserves the complete map and sample counts. |
+| M1, F1 and F3, Pfam on 1TCD | [7](07_tim_family.md), [source and checks](../../devguide/evidence/tim_family.md) | Both copies recover the same source column. Changing the weights leaves the correspondence intact. |
+| F2 and F3, repeats and realignment | [8](08_domains.md), [source and controls](../../devguide/evidence/tim_alignments.md) | Withhold a disputed placement and distinguish a column shift from a change of contributor. |
+| F2 and M1, domain coverage by copy | [9](09_doublecortin.md), [source and controls](../../devguide/evidence/dcx_domains.md) | Separate an omitted domain segment from a chain gap. Repeat with different boundaries on the same sequence. |
+| A1 and A2, scope of a supplied claim | [10](10_function.md), [interpretation controls](../../devguide/functional_annotation.md#review-a-supplied-claim) | Distinguish a negative record from an incompatible one and follow the same source interval onto two copies. |
+| A2 and B1, single-sequence scores | [11](11_position_profile.md), [profile controls](../../devguide/scientific_benchmarks.md#single-sequence-profile) | Keep a zero on the correct occurrence of a repeated letter and preserve the score axis across copies. |
+| A2 and B1, archived disorder predictions | [13](13_disorder.md), [CAID3 comparison](../../devguide/evidence/caid_disorder.md) | Explain why two different coverage failures remove the same positions and why 86 targets contribute only to pooled AUC. |
+| A2, B1 and M1, local execution | [14](14_installed_disorder.md), [installed check](../../devguide/evidence/metapredict_check.md) | Match two full inputs and their score digests. Preserve a prediction across a gap and withhold a changed input. |
+| F3, sampling and alignment | [3](03_family.md), [alignment revisions](../../devguide/scientific_benchmarks.md#f3-sampling-and-alignment) | Distinguish changed support from shifted column indices. |
+| V1, V3 and B2, form and energy contrasts | [4](04_forms.md), [folded fractions](../../devguide/biophysical_properties.md#review-observed-folding-changes) | Retain unknowns, conditions, direction, units and bounds. |
+| B1, native exchange | [5](05_folding.md#locate-a-specific-proton), [blind review](../../devguide/evidence/tc5b_review.md) | Match the proton and preserve the original measurement count. |
+| B1, early protection | [5](05_folding.md#separate-the-pulse-from-the-refolding-time), [blind review](../../devguide/evidence/apomyoglobin_review.md) | Identify sampled delays and the difference between forms. |
+| B1, barrier evidence | [5](05_folding.md#read-a-reported-phi), [blind review](../../devguide/evidence/tc10b_review.md) | Distinguish zero, absence and missing preparation details. |
+| B2, reported equilibrium energy | [5](05_folding.md#trace-a-reported-equilibrium-energy), [review questions](../../devguide/evidence/tc10b_review.md#equilibrium-review) | Preserve the sign, temperature, printed uncertainty and study identity on the same structure. |
+| B1 and B2, measured properties | [12](12_properties.md), [comparison controls](../../devguide/scientific_benchmarks.md#b2-property-and-variant-comparisons) | Name the blocking condition, preserve bounds under reversal and require a correlation before combining standard uncertainties. |
+| M1, F3, B1 and B2 together | [5](05_folding.md#test-whether-two-records-concern-the-same-change) | Keep one interval and two distinct perturbations across copies. |
+| E1 and E2, evidence changes | [6](06_evidence.md), [saved records](../../devguide/evidence/README.md) | Recover the same occurrences and revisit affected conclusions only. |
+| D5, product evidence | [6](06_evidence.md#account-for-a-peptide-twice-in-one-reagent) | A repeated placement adds no measurement. |
+
+**For discussion.** The [single-sequence prediction](../../devguide/scientific_benchmarks.md#single-sequence-profile),
+[annotation prediction](../../devguide/scientific_benchmarks.md#a1-and-a2-annotation),
+[representation](../../devguide/scientific_benchmarks.md#r1-representation-coverage)
+and [design](../../devguide/scientific_benchmarks.md#d1-candidate-review)
+benchmarks describe proposed exercises. They have no qualified
+predictor or generator here.

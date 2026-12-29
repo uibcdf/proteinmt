@@ -1,0 +1,163 @@
+{
+  "schema": "peptidemt.assessments@1",
+  "data": {
+    "mapping": {
+      "snapshot_id": "peptide-1",
+      "inputs": [
+        {
+          "mapping": {
+            "occurrence": 0,
+            "proposal": {
+              "mapping": {
+                "sequence": "AAA",
+                "header": null,
+                "chemistry": {
+                  "mapping": {}
+                },
+                "context": {
+                  "mapping": {}
+                },
+                "source": null,
+                "raw_record": null
+              }
+            }
+          }
+        },
+        {
+          "mapping": {
+            "occurrence": 1,
+            "proposal": {
+              "mapping": {
+                "sequence": "AAA",
+                "header": null,
+                "chemistry": {
+                  "mapping": {}
+                },
+                "context": {
+                  "mapping": {}
+                },
+                "source": null,
+                "raw_record": null
+              }
+            }
+          }
+        }
+      ],
+      "profiles": [
+        {
+          "mapping": {
+            "profile_id": "illustrative-profile",
+            "outputs": [
+              {
+                "mapping": {
+                  "key": "signal",
+                  "native_field": "reading",
+                  "meaning": "Dimensionless study index",
+                  "kind": "number",
+                  "minimum": null,
+                  "maximum": null,
+                  "allowed_values": [],
+                  "missing_values": [
+                    null
+                  ],
+                  "numeric_text": true,
+                  "expected_missing": false,
+                  "bindings": [],
+                  "details": {
+                    "mapping": {}
+                  }
+                }
+              }
+            ],
+            "version": 2,
+            "sequence_field": null,
+            "id_field": null,
+            "length_field": null,
+            "length_numeric_text": false,
+            "input_contract": {
+              "mapping": {}
+            },
+            "label_checks": [],
+            "details": {
+              "mapping": {}
+            }
+          }
+        }
+      ],
+      "runs": [
+        {
+          "mapping": {
+            "run_id": "saved",
+            "profile_id": "illustrative-profile",
+            "rows": [
+              {
+                "mapping": {
+                  "token": "input-0",
+                  "values": {
+                    "mapping": {
+                      "reading": "0"
+                    }
+                  }
+                }
+              }
+            ],
+            "provenance": {
+              "mapping": {
+                "provider": "invented",
+                "bundle_id": "offline-control",
+                "evidence_kind": "controlled-fixture",
+                "qualification_reference": null,
+                "details": {
+                  "mapping": {
+                    "scientific_data": false,
+                    "provider_executed": false
+                  }
+                }
+              }
+            },
+            "views": {
+              "mapping": {
+                "input-0": {
+                  "mapping": {
+                    "sequence": "AAA"
+                  }
+                },
+                "input-1": {
+                  "mapping": {
+                    "sequence": "AAA"
+                  }
+                }
+              }
+            },
+            "failures": {
+              "mapping": {}
+            },
+            "operation_failure": null,
+            "requested_tokens": null,
+            "details": {
+              "mapping": {
+                "output_status": {
+                  "mapping": {
+                    "input-1": {
+                      "mapping": {
+                        "signal": {
+                          "mapping": {
+                            "status": "abstained",
+                            "reason": "no reading"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "details": {
+        "mapping": {}
+      }
+    }
+  }
+}
