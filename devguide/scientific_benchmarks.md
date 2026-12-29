@@ -576,6 +576,23 @@ the two scopes. Compare with [TC10b](#tc10b-equilibrium-energy), where
 the substitution is known but the chemical state is unresolved.
 Independent scientific review remains open.
 
+### One reported substitution in WW
+
+**B2, V1, V3 and M1 · 29 December 2026.** The [source record](evidence/ww_substitution.md)
+explains the single-substitution contrast in Price et al. (2011).
+The [controls](evidence/test_ww_substitution.py) check the sequences
+and expected ion masses, the agreement between Tables 1 and 2, the
+sign and conversion of the fitted coefficient and its standard error.
+The assignment at the reported position changes between two loaded
+models. A repeated selection and a repeated model retain a single
+record. Two neighboring positions are ambiguous.
+
+[Lesson 17](../docs/cookbook/17_ww_substitution.md) gives the worked
+answer. Compare it with the unresolved [TC10b observation](#tc10b-equilibrium-energy)
+and the [chemical contrast](#pin-ww-and-a-change-in-chemical-state).
+Only the present case permits assignment of a folding ΔΔG to one
+substitution. Independent review of the source interpretation remains open.
+
 ## V3 observed effects
 
 Check [folded fractions](biophysical_properties.md#review-observed-folding-changes)

@@ -432,3 +432,16 @@ On Linux with CPython 3.14.10, Pytest Receptor 1.2.2, MolSysMT
 547 tests. The two existing MolSysMT `StructuralAttributeOffAxisWarning`
 warnings recurred during conversion. [MolSysMT #818](https://git.uibcdf.org/MolI/molsysmt/issues/818)
 covers a separate PDB input checked during the study.
+
+### Energy records at one position
+
+**29 December 2026.** The [WW substitution](evidence/ww_substitution.md)
+uses the same environment and 2KCF input as the preceding control.
+The two new properties of `FoldingPosition` filter existing records.
+They import no model or additional provider. The checkout uses
+Biopython for the monoisotopic sequence mass and PyUnitWizard with
+Pint for the proton mass. Both are confined to the transcription check
+in the lesson and tests. No new dependency was introduced.
+
+The checkout passed 554 tests. The two existing MolSysMT
+`StructuralAttributeOffAxisWarning` warnings recurred during conversion.

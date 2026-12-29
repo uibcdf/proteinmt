@@ -170,6 +170,17 @@ including records with no locatable substitution. In [Pin WW](evidence/pin_ww.md
 the location of the modification comes from supporting Table S1.
 ProteinMT never parses site assignments from chemical state labels.
 
+**Energy records by position · 29 December 2026.** The
+[WW substitution study](evidence/ww_substitution.md) gives the first
+experimental positive control for the two scopes at a single site.
+Use `FoldingPosition.measured_ddg` and `predicted_ddg` to inspect
+normalized measurement and prediction records separately. The
+[installed control](../tests/test_folding_forms.py) exercises both
+views with a mixed source tuple. The [lookup contract](../docs/api.md#energy-records-at-one-position)
+preserves the original records, including bounds and reported zeros.
+Only `folding_ddg` includes unresolved site comparisons. Each filtered
+result is a view of supplied data. Neither evaluates a method.
+
 ## One protein in context
 
 **Available now.** Start with a local MolSysMT object. No alignment,

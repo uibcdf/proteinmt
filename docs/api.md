@@ -307,6 +307,30 @@ Identical sequences have no substitution position, even when the
 description names a modified site. [Lesson 16](cookbook/16_pin_ww.md)
 works through that distinction on two models of Pin WW.
 
+### Energy records at one position
+
+Use `point = review.for_position(i)` on the complete reference sequence
+or `point = review.for_group(g)` on the selected molecular copy. The
+second call returns `None` if the selected group lacks an identical
+correspondence. For a returned `FoldingPosition`, inspect these tuples.
+
+| Attribute | Contents in source order |
+| --- | --- |
+| `point.folding_ddg` | Every supplied ΔΔG record assigned to the position, including incomplete comparisons |
+| `point.measured_ddg` | Measurements with a normalized single-substitution value and relation |
+| `point.predicted_ddg` | Supplied predictions meeting the same requirements |
+
+The filtered tuples retain the original records and include bounds.
+Inspect `relation` before using a value as a point. Both exclude
+records with substitution issues, even when a whole-form value is
+available. An empty tuple leaves the position unassessed for that
+question. No prediction is calculated. A position can have several
+alternate forms or assays. Check the pair and conditions on each
+record before comparing them.
+
+[Lesson 17](cookbook/17_ww_substitution.md) traces a fitted contrast
+to a group that has different structural assignments in two models.
+
 ### Compare two measurements
 
 `compare_properties(reference, alternate, *, reference_reading,

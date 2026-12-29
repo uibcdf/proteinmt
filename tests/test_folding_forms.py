@@ -125,3 +125,29 @@ def test_point_comparison_checks_both_forms_the_assay_and_the_evidence_kind():
         assert first.form_comparison_issues(_review(**options)) == (issue,)
     with pytest.raises(TypeError, match="FoldingDDG"):
         first.form_comparison_issues(None)
+
+
+def test_position_keeps_source_order_limits_and_incomplete_records_separate():
+    substitution = replace(REF, form_id="sub", sequence="AGD")
+    zero = _review(substitution, source="zero", value="0 kJ/mol")
+    limit = _review(substitution, source="limit", process="unfolding", relation=">")
+    prediction = _review(substitution, source="saved", kind="prediction")
+    missing = _review(substitution, source="missing", conditions=None)
+    incomplete = _review(
+        substitution, source="incomplete", kind="prediction", order=None
+    )
+    mixed = _review(
+        replace(substitution, form_id="mixed", processing="changed"),
+        source="mixed",
+    )
+    rows = (limit, prediction, missing, mixed, zero, incomplete)
+    point = pmt.biophysics.FoldingPosition(1, "C", (), (), (), (), rows)
+    assert point.folding_ddg == rows
+    assert mixed.form_value is not None and mixed.value is None
+    assert point.measured_ddg == (limit, zero)
+    assert point.measured_ddg[0].relation == "<"
+    assert point.predicted_ddg == (prediction,)
+    empty = replace(point, folding_ddg=())
+    assert empty.measured_ddg == empty.predicted_ddg == ()
+    misassigned = replace(point, reference_position=0, reference_symbol="A")
+    assert misassigned.measured_ddg == misassigned.predicted_ddg == ()

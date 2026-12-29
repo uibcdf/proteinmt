@@ -103,6 +103,7 @@ leaves construct equivalence for the scientist to check.
 | `report.protection` | Each original inclusive interval, early or native phase, assay, conditions, elapsed time window with units, result and uncertainty. Positions 4–6 link to one observation. A missing result stays unknown. |
 | `report.phi` | The stated definition, substitution, kinetic model, conditions, raw Φ and uncertainty. Use `source_details` for source text including underlying rates, energy changes and fit details. The review never derives or clips Φ. |
 | `point.measured_phi` and `point.predicted_phi` | The first requires a resolved measurement and kinetic context. Saved predictions require a method revision and applicability. Incomplete reports keep their `issues`. A multiple substitution stays on the source table. |
+| `point.measured_ddg` and `point.predicted_ddg` | Single-substitution measurements and saved predictions with a normalized value and relation. Inspect `point.folding_ddg` for records with incomplete context. |
 | `report.environment.folding_ddg` and `report.environment.folding` | [Reported energy changes](biophysical_properties.md#review-a-reported-folding-energy-change) and [folded fractions](biophysical_properties.md#review-observed-folding-changes) retain separate forms, scales and limitations. |
 
 For a loaded protein, pass the system as the first argument, use
@@ -426,6 +427,14 @@ on two models of 2KCF and checks the reported error separately from
 rounding of the printed values.
 
 ## Free energy of a single substitution
+
+**Executed · 29 December 2026.** [WW forms 5 and 5-F](evidence/ww_substitution.md)
+have one changed letter with matching processing and chemical state.
+The [worked comparison](../docs/cookbook/17_ww_substitution.md) uses
+the fitted contrast and its own standard error. The experimental site
+has an identical pair on 2KCF, while two neighbors have ambiguous
+assignments. An NMR model changes the structural context available
+to a reader without adding a measurement.
 
 The proposed reporting convention fixes both signs. F and U denote
 the folded and unfolded ensembles for the stated construct and

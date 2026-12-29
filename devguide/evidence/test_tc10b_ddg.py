@@ -47,6 +47,8 @@ def test_equilibrium_record_is_unique_across_models_and_specific_to_its_study():
     )
     assert site.environment.requested == 2
     assert review.for_group(13).folding_ddg == site.folding_ddg == (record,)
+    assert review.for_group(13).measured_ddg == ()
+    assert review.for_group(13).predicted_ddg == ()
     assert review.for_group(14).folding_ddg == ()
     assert review.for_group(13).phi == ()
     assert tc10b_phi.REFERENCE.sequence == review.reference.sequence

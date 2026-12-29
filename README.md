@@ -324,6 +324,15 @@ of two models of [2KCF](https://www.rcsb.org/structure/2KCF).
 python -m devguide.evidence.pin_ww
 ```
 
+[Lesson 17](docs/cookbook/17_ww_substitution.md) follows a reported
+folding energy difference for a single substitution in a separate
+WW study. Inspect `point.measured_ddg` at the matched group and check
+why two NMR models contribute only one experimental record.
+
+```bash
+python -m devguide.evidence.ww_substitution
+```
+
 ## Explore the plan
 
 - Read the [scientific vision](devguide/scientific_vision.md), including

@@ -296,6 +296,27 @@ class FoldingPosition:
     def predicted_phi(self):
         return tuple(p for p in self.phi if p.kind == "prediction")
 
+    @property
+    def measured_ddg(self) -> tuple[FoldingDDG, ...]:
+        """Measured single-substitution differences, including normalized limits."""
+        return self._resolved_ddg("measurement")
+
+    @property
+    def predicted_ddg(self) -> tuple[FoldingDDG, ...]:
+        """Supplied predictions with a usable single-substitution comparison."""
+        return self._resolved_ddg("prediction")
+
+    def _resolved_ddg(self, kind):
+        return tuple(
+            record
+            for record in self.folding_ddg
+            if record.kind == kind
+            and record.reference_position == self.reference_position
+            and not record.issues
+            and record.value is not None
+            and record.relation is not None
+        )
+
 
 def _record_groups(sites, record):
     """Intersect the reported support with selected identical pairs on one path."""
