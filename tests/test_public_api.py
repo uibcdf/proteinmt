@@ -19,6 +19,7 @@ def test_public_names_are_resolvable_and_owned_by_the_package():
     )
     assert set(pmt.__all__) == {
         "characterization",
+        "design",
         "family",
         "function",
         "biophysics",

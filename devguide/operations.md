@@ -179,6 +179,11 @@ existing physicochemical descriptors. LandscapeMT owns ensemble populations.
 | What effect was observed (V3)? | `assess_variant_effects` with reference, variants, supplied observations, endpoint and conditions | Matched contrasts, uncertainty and limits on attribution. Withhold the comparator and the contrast becomes unknown. |
 | What effect is predicted (V2)? | `predict_variant_effects` with reference, variants, endpoint, conditions and method | Estimates with coverage and reasons to abstain. A reference mismatch must identify the affected occurrence. |
 
+**Available for V1.** [Compare two declared forms](../docs/api.md#compare-two-proteoforms)
+and inspect individual changes supported on both sequence axes.
+The [measurement review](../docs/api.md#variant) covers one named
+dimensionless readout at a time.
+
 For a folding ΔΔG, use the V2 or V3 question with an explicit
 [state and subtraction convention](folding_and_stability.md#free-energy-of-a-single-substitution).
 Keep binding energy, folding kinetics and thermal shifts separate.
@@ -209,6 +214,11 @@ scientific value on held-out families before making a claim of transfer.
 | Which identities could fit a supplied structural reference (D2)? | `propose_sequences` with a referenced backbone and brief | Proposed protein identities and their relationship to the reference. Review structural support independently. |
 | Could an existing protein or region serve a revised purpose (D4)? | `redesign_protein` with an exact parent, scope and brief | Proposals with ancestry. Check scope, intended effect and retained properties separately. |
 | What new protein or enzyme could serve this purpose (D2)? | `design_protein` with a brief, including the case without any parent | Candidate identities, unmet requirements and unsuccessful attempts. Test an absolute requirement independently of parent comparisons. |
+
+**Available for D1.** [Review one supplied candidate](../docs/api.md#design)
+against a parent interval, an observed direction or an absolute
+dimensionless limit. [Lesson 20](../docs/cookbook/20_design_review.md)
+checks two existing proposals independently.
 
 For every design task, distinguish the [scientific problem, computational
 plan and execution](protein_design.md#anatomy-of-a-brief). [Assessment](protein_design.md#candidate-ledger)

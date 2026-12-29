@@ -395,6 +395,12 @@ versions of the three support libraries.
 
 ## Phase 4 · Variants and proteoforms
 
+**Implemented subset · 29 December 2026.** The [V1 comparison](variants_and_proteoforms.md#compare-complete-sequences)
+now covers two complete declared sequences. [Lesson 19](../docs/cookbook/19_proteoforms.md)
+separates localized changes, unknown correspondence and chemical
+differences. Linking a reported processing event or modification to
+independent site evidence remains open.
+
 **V1** requires two specified forms. Establish reference, processing,
 chemical state and correspondence using the owning tools. Exercise a
 reference mismatch and a coordinate gap. **V3** requires comparable
@@ -440,6 +446,14 @@ explicit source for the complete sequence if a selected molecular copy
 lacks coordinates. Recheck identity after any preprocessing.
 
 ## Phase 6 · Assess supplied designs
+
+**Implemented subset · 29 December 2026.** [Lesson 20](../docs/cookbook/20_design_review.md)
+checks the three questions below using supplied records. The [D1 tests](../tests/test_design.py)
+also cover a parentless brief, explicit exclusions and conflicts.
+The [scope review](evidence/test_design_scope.py) changes a permitted
+interval while holding measurements fixed. Review of independent
+historical records, plan and attempt accounting, and requirements with
+physical units remain open.
 
 Apply the [three design questions](protein_design.md#anatomy-of-a-brief)
 to a fixed problem and two different computational plans. Check that a

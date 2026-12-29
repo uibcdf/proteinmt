@@ -176,6 +176,23 @@ now have support for X. The disagreement with the forecast remains. A
 review that always withholds judgment would miss this positive control.
 Praxis defines the study method. The project decides what to advance.
 
+### Executed review of the supplied proposals
+
+**29 December 2026.** [Lesson 20](../docs/cookbook/20_design_review.md)
+and the [scope tests](evidence/test_design_scope.py) reproduce the
+illustrative records above using `pmt.design.assess_design`. The parent
+interval is `[1, 2)` on a zero-based sequence axis. X has one deletion
+inside it. For Y the comparison also finds a change at `[3, 4)`.
+Widening the interval to `[1, 4)` in a new brief changes Y's scope
+assessment and preserves its two measurement results.
+
+The retention control uses a separate binary reading with a lower
+limit of one. The [core tests](../tests/test_design.py) also cover an
+absolute requirement without a parent, contrary observations, missing
+evidence and a requirement excluded with a reason. The two teaching
+proposals exercise the logic of the review. A historical enzyme study
+and independent evidence of utility remain pending.
+
 ## Scientific controls
 
 Preserve original and independent observations, shared model ancestry,

@@ -191,6 +191,30 @@ The [published tables](evidence/ddg_benchmark.md) provide a separate
 retrospective comparison keyed to archive rows. Insufficient construct
 metadata precludes presenting those rows as reviewed form pairs.
 
+### Comparing forms and reviewing a supplied proposal
+
+**29 December 2026.** [`variant.compare_proteoforms`](../docs/api.md#compare-two-proteoforms)
+keeps both directions of MolSysMT correspondence and the original
+`FormComparison`. The lighter `variant.compare_forms` still answers
+questions about declared fields alone.
+
+The sixth namespace, [`design`](../docs/api.md#design), starts with one
+candidate and one version of a brief. Reuse the three reviewed evidence
+types directly. Each finding retains its source results and limitations.
+Unknown generation history is allowed. A parentless absolute requirement
+needs no substitute parent.
+
+```python
+pair = pmt.variant.compare_proteoforms(parent, candidate.form)
+review = pmt.design.assess_design(
+    candidate, brief=brief, evidence={"region": pair, "signal": contrast}
+)
+scope = review.for_requirement("region")
+```
+
+[Lesson 20](../docs/cookbook/20_design_review.md) supplies the inputs
+and checks the review before and after an observation is disclosed.
+
 ## One protein in context
 
 **Available now.** Start with a local MolSysMT object. No alignment,
@@ -373,16 +397,6 @@ observed = pmt.variant.assess_variant_effects(
 predicted = pmt.variant.predict_variant_effects(
     reference, variants, endpoint=endpoint, conditions=context, engine=method
 )
-```
-
-**A supplied design.** The [brief](protein_design.md#anatomy-of-a-brief)
-describes the scientific problem. The plan for a new calculation and
-the evidence from an earlier run are separate inputs when needed. Review
-the candidate even when its generator is unavailable. A requirement can
-remain unassessed when another has failed.
-
-```python
-review = pmt.design.assess_design(candidate, brief=brief, evidence=assessments)
 ```
 
 ## Public conventions

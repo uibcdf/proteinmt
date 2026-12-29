@@ -2,9 +2,8 @@
 
 from argdigest import arg_digest
 
-from proteinmt._sequence import _check_reference
+from proteinmt._sequence import _check_form_ids, _check_reference
 from proteinmt.family._domains import DomainMatch
-from proteinmt.family._intervals import _check_form_ids
 from proteinmt.function import FunctionalEvidence, FunctionalHypothesis
 
 

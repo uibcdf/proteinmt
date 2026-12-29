@@ -33,6 +33,24 @@ a capped end can coexist with identical mapped runs. A shifted boundary
 can affect two runs when only one paired assignment changes. Keep this
 description separate from the evidence for a functional effect.
 
+## Compare complete sequences
+
+**V1 control · 29 December 2026.** [Lesson 19](../docs/cookbook/19_proteoforms.md)
+uses `pmt.variant.compare_proteoforms` on two versioned `ProteinForm`
+records. MolSysMT evaluates `topology.get_invariant_sequence_pairs`
+in both directions. Penalized ends retain terminal changes on complete
+sequences. Use declared forms for this question. A structure may cover
+only a fragment of one form.
+
+ProteinMT checks reciprocal assignments and describes substitutions
+and one-sided gaps with spans on both forms. In `ACCDE` versus `ACDF`
+the two copies of C obscure the gap, while the final substitution
+remains located. [Provider tests](evidence/test_proteoform_maps.py)
+also check reversal, ambiguous symbols and the cell limit. The
+[declaration tests](../tests/test_proteoforms.py) preserve unknowns
+without loading a molecular provider. A changed chemical state supplies
+no modification position by itself.
+
 ## Observed and predicted effects
 
 A sequence difference, a measured effect and a predicted effect can all

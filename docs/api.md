@@ -1,6 +1,6 @@
 # ProteinMT Python API
 
-Use `import proteinmt as pmt`. The five namespaces below are public
+Use `import proteinmt as pmt`. The six namespaces below are public
 and experimental. Import the record types from the same namespaces.
 Use `help(pmt.biophysics.assess_folding_evidence)` or the corresponding
 function for full parameter names and defaults. In IPython and Jupyter,
@@ -245,12 +245,73 @@ and retains the original assessment. Multiple copies add no observations.
 | Function | Input and result |
 | --- | --- |
 | `pmt.variant.compare_forms` | Two `ProteinForm` records. Inspect `differences` and `unresolved` separately for sequence, background, processing and chemical state. |
+| `pmt.variant.compare_proteoforms` | The same two forms and an optional `max_alignment_cells` limit. Inspect `forms`, both position maps, `changes` and `issues`. |
 | `pmt.variant.review_observation` | One form, a `Readout` and a `Reading` or `None`. Inspect the usable value and any issues. |
 | `pmt.variant.review_contrast` | Reference and alternate forms, readout, both readings and optionally a saved `Forecast`. Inspect `difference` and `agreement` independently. |
 
 Record a distinct identifier for each form. The reported difference
 is alternate minus reference for a matched endpoint. The [forms
 lesson](cookbook/04_forms.md) illustrates missing and mismatched readings.
+
+### Compare two proteoforms
+
+`compare_proteoforms(reference, alternate, *, max_alignment_cells=None)`
+returns a `ProteoformComparison`. With two complete uppercase, ungapped
+sequences it uses MolSysMT's default scoring profile with penalized end
+gaps. Each direction retains the assignments shared by all optimal
+alignments. The optional cell limit applies to each calculation. If a
+sequence is unknown, both maps are `None` and `issues` contains
+`unknown_sequence`. Use `compare_forms` for declarations alone.
+
+In `reference_to_alternate.reference_indices`, item `i` is the alternate
+position paired to reference position `i`. Read `pair_status` to interpret
+a missing index. The reverse map gives the view from the alternate.
+Each `SequenceChange` records its `kind`, letters and zero-based,
+half-open spans on both forms. A deletion has an empty alternate span.
+An insertion has an empty reference span.
+
+Check `issues` before treating the changes as complete. An ambiguous
+repeat can leave other substitutions fully located. Processing and
+chemistry remain on `forms` even when all letters match. See
+[lesson 19](cookbook/19_proteoforms.md).
+
+## Design
+
+`pmt.design.assess_design` takes `candidate` and keyword arguments
+`brief` and `evidence=None`. It reviews one supplied `DesignCandidate`
+against a `DesignBrief`. Give the candidate and brief the same parent
+`ProteinForm`, or use `None` for both when checking absolute limits
+without a parent. Give each revision of the brief its own ID.
+
+For each `DesignRequirement`, map its unique ID to one reviewed result
+or an iterable of results. Omit the key for a missing record.
+
+| Criterion | Required fields | Evidence |
+| --- | --- | --- |
+| `within_region` | `region=(start, stop)` on the parent sequence | `ProteoformComparison` from parent to candidate |
+| `increase`, `decrease`, `unchanged` | `readout` | `Contrast` for the same pair and readout, using the sign of the observed difference |
+| `at_least`, `at_most` | `readout` and finite dimensionless `threshold` | `Observation` on the candidate and readout, including equality at the limit |
+
+An interval includes its start and excludes its stop. An insertion
+exactly at either boundary leaves scope open. A confirmed change outside
+the interval establishes a violation even if another position is
+ambiguous. Otherwise incomplete correspondence or a difference or
+unknown in background, processing or chemistry leaves scope open.
+
+Read `DesignAssessment.requirements` in brief order or call
+`for_requirement(requirement_id)`. Each `RequirementAssessment` keeps
+its `checks` in input order. Each `RequirementCheck` retains the original
+`evidence`, reasons in `issues` and any `outside_changes`.
+
+- Compatible results can establish `satisfied` or `violated`.
+- Evidence supporting both outcomes gives `conflicting` regardless of counts.
+- Missing or unusable evidence alone gives `unevaluated`.
+- An explicit `exclusion_reason` gives `inapplicable`.
+
+Saved forecasts remain on their contrasts. Only observed values decide
+measurement requirements. The review produces no overall score and
+invokes no generator or predictor. [Lesson 20](cookbook/20_design_review.md)
+follows a brief across several disclosures.
 
 ## Biophysics
 

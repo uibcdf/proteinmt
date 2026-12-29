@@ -1,9 +1,13 @@
-"""Review supplied protein forms and readings on one dimensionless scale."""
+"""Compare supplied protein forms and review readings on one dimensionless scale."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from math import isfinite
 from typing import Literal
+
+from proteinmt._display import _summary
+from proteinmt._sequence import RESOLVED_SYMBOLS
+from proteinmt.characterization import PositionEvidence
 
 __all__ = [
     "Contrast",
@@ -11,9 +15,12 @@ __all__ = [
     "FormComparison",
     "Observation",
     "ProteinForm",
+    "ProteoformComparison",
     "Reading",
     "Readout",
+    "SequenceChange",
     "compare_forms",
+    "compare_proteoforms",
     "review_contrast",
     "review_observation",
 ]
@@ -80,6 +87,177 @@ def compare_forms(reference: ProteinForm, alternate: ProteinForm) -> FormCompari
         elif left != right:
             differences.append(name)
     return FormComparison(reference, alternate, tuple(differences), tuple(unresolved))
+
+
+@dataclass(frozen=True, slots=True)
+class SequenceChange:
+    """One supported difference with zero-based half-open spans on both forms."""
+
+    kind: Literal["substitution", "deletion", "insertion"]
+    reference_span: tuple[int, int]
+    alternate_span: tuple[int, int]
+    reference_letters: str
+    alternate_letters: str
+
+
+def _check_map(mapping, source, target):
+    if mapping.query_indices != tuple(range(len(source))) or (
+        mapping.selected_reference_indices != tuple(range(len(target)))
+    ):
+        raise ValueError("MolSysMT changed a complete proteoform axis")
+    previous = -1
+    for i, (j, status) in enumerate(
+        zip(mapping.reference_indices, mapping.pair_status, strict=True)
+    ):
+        if j is None:
+            if status not in ("gap", "ambiguous", "unresolved"):
+                raise ValueError("unexpected MolSysMT correspondence status")
+            continue
+        expected = "identical" if source[i] == target[j] else "substitution"
+        if j <= previous or status != expected:
+            raise ValueError("inconsistent MolSysMT proteoform correspondence")
+        previous = j
+
+
+def _changes(reference, alternate, forward, reverse):
+    """Interpret consecutive invariant pairs. Never choose among alternative maps."""
+    left = right = 0
+    for i, j in enumerate((*forward.reference_indices, len(alternate))):
+        if j is None:
+            continue
+        # A one-sided interval between invariant pairs has an exact boundary
+        # on the opposite form. Two nonempty intervals may contain a repeat.
+        if left < i and right == j:
+            if any(s != "gap" for s in forward.pair_status[left:i]):
+                raise ValueError("inconsistent deletion interval in MolSysMT maps")
+            letters = reference[left:i]
+            if set(letters) <= RESOLVED_SYMBOLS:
+                yield SequenceChange("deletion", (left, i), (j, j), letters, "")
+        elif right < j and left == i:
+            if any(s != "gap" for s in reverse.pair_status[right:j]):
+                raise ValueError("inconsistent insertion interval in MolSysMT maps")
+            letters = alternate[right:j]
+            if set(letters) <= RESOLVED_SYMBOLS:
+                yield SequenceChange("insertion", (i, i), (right, j), "", letters)
+        elif left < i and right < j and "ambiguous" not in forward.pair_status[left:i]:
+            raise ValueError("unexplained unpaired interval in MolSysMT maps")
+        if i < len(reference) and forward.pair_status[i] == "substitution":
+            if reference[i] in RESOLVED_SYMBOLS and alternate[j] in RESOLVED_SYMBOLS:
+                yield SequenceChange(
+                    "substitution", (i, i + 1), (j, j + 1), reference[i], alternate[j]
+                )
+        left, right = i + 1, j + 1
+
+
+@dataclass(frozen=True, slots=True)
+class ProteoformComparison:
+    """Declared context, reciprocal MolSysMT maps and supported sequence changes."""
+
+    forms: FormComparison
+    reference_to_alternate: PositionEvidence | None
+    alternate_to_reference: PositionEvidence | None
+    max_alignment_cells: int | None
+    changes: tuple[SequenceChange, ...] = field(init=False)
+    issues: tuple[str, ...] = field(init=False)
+
+    def __post_init__(self):
+        if self.forms != compare_forms(self.forms.reference, self.forms.alternate):
+            raise ValueError("inconsistent form comparison")
+        ref, alt = self.forms.reference.sequence, self.forms.alternate.sequence
+        forward, reverse = self.reference_to_alternate, self.alternate_to_reference
+        issues = []
+        changes = ()
+        if ref is None or alt is None:
+            if forward is not None or reverse is not None:
+                raise ValueError("cannot map an unknown sequence")
+            issues.append("unknown_sequence")
+        else:
+            if forward is None or reverse is None:
+                raise ValueError("expected two complete MolSysMT maps")
+            _check_map(forward, ref, alt)
+            _check_map(reverse, alt, ref)
+            if (forward.method, forward.status, forward.stop_reason) != (
+                reverse.method,
+                reverse.status,
+                reverse.stop_reason,
+            ):
+                raise ValueError("inconsistent MolSysMT evaluation status")
+            if forward.status != "evaluated":
+                issues.append(forward.stop_reason)
+            else:
+                for first, other in ((forward, reverse), (reverse, forward)):
+                    for i, j in enumerate(first.reference_indices):
+                        if j is not None and other.reference_indices[j] != i:
+                            raise ValueError("MolSysMT maps are not reciprocal")
+                if (
+                    "ambiguous" in forward.pair_status
+                    or "ambiguous" in reverse.pair_status
+                ):
+                    issues.append("ambiguous_correspondence")
+                if set(ref + alt).difference(RESOLVED_SYMBOLS):
+                    issues.append("unresolved_sequence")
+                changes = tuple(_changes(ref, alt, forward, reverse))
+        object.__setattr__(self, "issues", tuple(issues))
+        object.__setattr__(self, "changes", changes)
+
+    def _repr_pretty_(self, printer, cycle):
+        _summary(
+            printer,
+            self,
+            reference=self.forms.reference.form_id,
+            alternate=self.forms.alternate.form_id,
+            changes=len(self.changes),
+            issues=self.issues,
+        )
+
+
+def compare_proteoforms(
+    reference: ProteinForm,
+    alternate: ProteinForm,
+    *,
+    max_alignment_cells: int | None = None,
+) -> ProteoformComparison:
+    """Describe supported differences between two complete supplied sequences.
+
+    MolSysMT evaluates all optimal global alignments with its default
+    scoring profile and penalized ends. Each map retains the original
+    sequence positions. An insertion has an empty reference span and a
+    deletion an empty alternate span. Inspect issues before treating the
+    changes as exhaustive. Processing and chemistry stay on forms.
+    """
+    from proteinmt._variant_arguments import proteoform_request
+
+    forms, budget = proteoform_request(reference, alternate, max_alignment_cells)
+    if reference.sequence is None or alternate.sequence is None:
+        return ProteoformComparison(forms, None, None, budget)
+
+    from proteinmt._providers import molecular_tools
+
+    msm = molecular_tools()
+    options = {} if budget is None else {"max_alignment_cells": budget}
+
+    def mapping(source, target):
+        report = msm.topology.get_invariant_sequence_pairs(
+            "amino_acids_1:" + source.sequence,
+            "amino_acids_1:" + target.sequence,
+            scoring_profile="default",
+            end_gap_policy="penalized",
+            **options,
+        )
+        scoring = report["scoring"] or {}
+        if report["status"] == "evaluated" and (
+            scoring.get("mode") != "global"
+            or scoring.get("scoring_profile") != "default"
+            or scoring.get("end_gap_policy") != "penalized"
+        ):
+            raise ValueError("unexpected MolSysMT alignment policy")
+        return PositionEvidence.from_report(report), report["max_alignment_cells"]
+
+    forward, limit = mapping(reference, alternate)
+    reverse, second_limit = mapping(alternate, reference)
+    if limit != second_limit or (budget is not None and limit != budget):
+        raise ValueError("MolSysMT changed the alignment cell budget")
+    return ProteoformComparison(forms, forward, reverse, limit)
 
 
 @dataclass(frozen=True, slots=True)

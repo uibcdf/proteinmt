@@ -471,3 +471,31 @@ and lessons 17 and 18. On Python 3.12.12 and 3.14.10 both aggregate
 replays matched, and type inspection without site packages covered
 19 public functions, 79 records and 118 methods or properties.
 The full suite and a package build await a coordinated Ixtlilton turn.
+
+### Complete forms and review of a supplied design
+
+**29 December 2026.** [The comparison](../docs/api.md#compare-two-proteoforms)
+uses the existing DepDigest boundary for MolSysMT and its public
+`topology.get_invariant_sequence_pairs` in both directions. The
+default scoring profile with penalized ends applies to complete
+sequences. The reports must agree on the method, status, stopping
+reason and cell limit. The returned axes and paired letters must
+match the supplied forms. ArgDigest checks the arguments before
+provider access. Missing sequences require no molecular calculation.
+
+[The review](../docs/api.md#design) consumes supplied results and
+preserves the original checks. It reuses the existing form identity,
+interval and readout checks. No new runtime dependency or external
+service is involved.
+
+On CPython 3.14.10 with Pytest Receptor 1.2.2, 129 selected tests
+passed. These covered imports, public contracts, complete forms,
+candidate reviews, family intervals, functional claims, folding forms,
+the form study, the WW substitution study, core cookbook examples,
+course registration and lessons 19 and 20. Scientific inputs used
+MolSysMT `5a481668ffbcc8449a484d61b3b6359f0b124f5a` with the previously
+recorded native extension and Praxis `34f6c23ef485d294a06fc2aaba0aa5e8609cad85`.
+On CPython 3.12.12 and 3.14.10, isolated type inspection without site
+packages covered 21 functions, 87 records and 119 public methods or
+properties. A complete suite run and package build still require a
+coordinated Ixtlilton turn.

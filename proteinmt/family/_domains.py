@@ -5,13 +5,12 @@ from dataclasses import dataclass
 from typing import Literal
 
 from proteinmt._display import _summary
-from proteinmt._sequence import _check_position, _check_reference
+from proteinmt._sequence import _check_interval, _check_position, _check_reference
 from proteinmt.family._family_environment import ChainPlacement, FamilyEnvironment
 from proteinmt.family._intervals import (
     DomainWitness,
     _chain_placement,
     _ChainCoverage,
-    _check_interval,
     _check_projection,
     _interval_fields,
 )

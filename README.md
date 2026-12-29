@@ -16,7 +16,7 @@ biological, biotechnological and pharmaceutical questions.
 **Start with the [cookbook](docs/cookbook/README.md) or the [Python API](docs/api.md).**
 The first public Python interface is experimental. You can install the
 package locally. Public distribution, independent evaluation and the
-[prediction and design methods](devguide/roadmap.md) are pending.
+[prediction and generation methods](devguide/roadmap.md) are pending.
 
 ## First calculation
 
@@ -66,6 +66,8 @@ replay the full studies from the checkout.
 | A measurement and several models | Which observations fall in the selected part of a particular helix in each model? | [Trace a region across models](docs/cookbook/05_folding.md#locate-measurements-within-a-region) |
 | Time-resolved protection data | Which refolding times were sampled and how does the assayed form differ from the structure? | [Follow apomyoglobin refolding](devguide/folding_and_stability.md#inspect-early-protection-in-apomyoglobin) |
 | Two protein forms | Which difference was measured, which was predicted and what remains uncertain? | [Compare supplied forms and readings](devguide/evidence/form_review.md) |
+| Two complete sequences | Where can I place a change if a repeat obscures part of the comparison? | [Follow both axes](docs/cookbook/19_proteoforms.md) |
+| A supplied design and a brief | Which requirements have supporting, contradictory or missing evidence? | [Review a proposal](docs/cookbook/20_design_review.md) |
 | Two measurements with units | Are the assay and conditions compatible? Does a reporting limit change the conclusion? | [Compare two measurements](docs/cookbook/12_properties.md) |
 | A reported role and a structure of a fragment | Which records address the same claim and how much of the region does each copy represent? | [Check a claim on two copies of 5IP4](docs/cookbook/10_function.md) |
 

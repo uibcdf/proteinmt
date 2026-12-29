@@ -5,12 +5,11 @@ from dataclasses import dataclass
 from typing import Literal, get_args
 
 from proteinmt._display import _summary
-from proteinmt._sequence import RESOLVED_SYMBOLS, _check_reference
+from proteinmt._sequence import RESOLVED_SYMBOLS, _check_interval, _check_reference
 from proteinmt.family import ChainPlacement, DomainWitness, FamilyEnvironment
 from proteinmt.family._intervals import (
     _chain_placement,
     _ChainCoverage,
-    _check_interval,
     _interval_fields,
 )
 from proteinmt.variant import FormComparison, ProteinForm, _require_text, compare_forms

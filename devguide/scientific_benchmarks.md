@@ -607,6 +607,17 @@ The direct DDGun MAE differs from the paper on the initial archive.
 reversal, omissions, reference changes and paired resampling. The
 archives do not establish method generalization to an unseen family.
 
+## V1 complete forms
+
+**Executed control · 29 December 2026.** [Lesson 19](../docs/cookbook/19_proteoforms.md)
+locates a deletion on two complete axes and checks its inverse.
+An ambiguous repeat leaves one independently supported substitution.
+An exhausted cell budget leaves the sequence comparison unevaluated.
+Using the existing [Pin WW](evidence/pin_ww.md) and
+[5 and 5-F](evidence/ww_substitution.md) inputs, recover a chemical
+difference in the first pair and exactly one substitution at position
+10 in the second. No structural placement follows from these maps alone.
+
 ## V3 observed effects
 
 Check [folded fractions](biophysical_properties.md#review-observed-folding-changes)
@@ -646,6 +657,14 @@ downstream estimator, held-out families, coverage and tuning budget.
 Reporting only a representation's reconstruction error is insufficient.
 
 ## D1 candidate review
+
+**Executed subset · 29 December 2026.** The [two proposals](protein_design.md#executed-review-of-the-supplied-proposals)
+and [lesson 20](../docs/cookbook/20_design_review.md) check a withheld
+reading, a disagreement with a forecast and an outside change. Two
+eligible records on opposite sides of a requirement yield a conflict
+even when one is repeated. An incompatible record stays visible on its
+own check. These are synthetic controls. The plan and attempt tests
+below remain separate work.
 
 Use the [change cases](protein_design.md#reviewing-a-change). Distinguish
 a revised problem, a different plan, a repeated execution and a new

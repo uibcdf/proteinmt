@@ -8,12 +8,17 @@ shows which reviews can begin independently.
 
 **28 December 2026.** MolSysSuite [registered ProteinMT](reporting_protocol.md#local-reports)
 as an incubating primary scientific component. The locally installable
-[Python package](../docs/api.md) exposes five experimental namespaces.
+[Python package](../docs/api.md) then exposed five experimental namespaces.
 The [API audit](public_api_design.md#public-api-audit) records the current
 decisions, fixed inconsistencies and checks.
 Use the [course and benchmark register](../docs/cookbook/README.md)
 for reproducible examples. Independent utility, prediction accuracy,
 distribution and platform reviews remain open.
+
+**29 December 2026.** [Compare two proteoforms](../docs/api.md#compare-two-proteoforms)
+on both sequence axes. The sixth public namespace,
+[`design`](../docs/api.md#design), reviews a supplied proposal requirement
+by requirement. Lessons 19 and 20 cover the implemented cases.
 
 ## Where to start
 
@@ -30,6 +35,7 @@ distribution and platform reviews remain open.
 | Identify the contributing structures | [Trace stored IDs and indices](protein_characterization.md#trace-the-contributing-structures) | [Repeated selections and missing labels](evidence/test_region_series.py) |
 | Compare regions in two loaded forms | [Follow a region between chains](protein_characterization.md#compare-two-loaded-forms) | [Different group axes and incomplete correspondence](protein_characterization.md#controls-comparing-two-loaded-forms) |
 | Compare two protein forms | [Differences and effects](variants_and_proteoforms.md#observed-and-predicted-effects) | [Matching measurements](evidence/form_review.md) |
+| Locate a difference between complete forms | [Both sequence axes](../docs/cookbook/19_proteoforms.md) | [Reciprocal maps and terminal gaps](evidence/test_proteoform_maps.py) |
 | Analyze a supplied alignment now | [Run the family profile](evidence/family_profile.md) | [Inspect a small molecular projection](evidence/family_profile.md#inspect-coverage-on-a-structure) |
 | Compare conservation, exposure and folding evidence | [Order residues on a loaded protein](protein_families_and_evolution.md#inspect-conserved-residues-on-a-loaded-protein) | [Review matched folded fractions](biophysical_properties.md#review-observed-folding-changes) |
 | Check whether a family alignment covers a measured residue | [Map a myoglobin fragment](../docs/cookbook/15_myoglobin.md) | [Verify the interval and reproduce the counts](evidence/myoglobin_family.md) |
@@ -51,7 +57,7 @@ distribution and platform reviews remain open.
 | Analyze a protein without relatives | [Property profile](biophysical_properties.md#a-useful-result-for-a-single-protein) | [Single-sequence lesson](../docs/cookbook/11_position_profile.md) and [profile controls](scientific_benchmarks.md#single-sequence-profile) |
 | Compare archived disorder predictions | [CAID3 coverage and results](evidence/caid_disorder.md) | [Lesson 13](../docs/cookbook/13_disorder.md) and [regression checks](evidence/test_caid_disorder.py) |
 | Verify the local disorder provider on 5IP4 | [CPU experiment and limits](evidence/metapredict_check.md) | [Lesson 14](../docs/cookbook/14_installed_disorder.md) and [failure controls](evidence/test_metapredict_check.py) |
-| Review design requirements | [Enzyme example](protein_design.md#reviewing-an-enzyme-brief) and [parentless design](protein_design.md#problem-classes) | [Three product formats](scientific_vision.md#one-purpose-three-molecular-formats) |
+| Review design requirements | [Supplied proposals](../docs/cookbook/20_design_review.md) and [parentless design](protein_design.md#problem-classes) | [Revised scope](evidence/test_design_scope.py) and [three product formats](scientific_vision.md#one-purpose-three-molecular-formats) |
 | Evaluate a scientific method | [Provider inventory](engine_inventory.md) and [integration review](engine_integration_policy.md) | [Validation](validation.md) and [qualification](validation.md#qualification-record) |
 
 ## Scientific areas
