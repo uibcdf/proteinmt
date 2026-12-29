@@ -1,5 +1,23 @@
 # Scientific charter and component decision
 
+## Proposed definition
+
+ProteinMT is an incubating scientific component of MolSysSuite dedicated
+to the computational characterization, interpretation, prediction and
+design of proteins. It studies how sequence, structure, evolution and
+molecular context relate to protein properties and function.
+
+Its purpose is to help scientists understand existing proteins, investigate
+the consequences of protein variation, and design and assess new proteins
+for biological, biotechnological and pharmaceutical applications.
+
+A scientist can start with a MolSysMT system, an exact local sequence,
+an aligned family, several protein forms or a design problem with no
+parent. See the [scientific scope](scientific_scope.md) and
+[capability map](scientific_capabilities.md).
+
+## Component decision
+
 **Recommendation · 15 December 2026.** Create one project, ProteinMT.
 Propose it to MolSysSuite as a primary, active, incubating scientific
 component with a future Python package. A private planning repository lets
@@ -7,41 +25,59 @@ the scope be reviewed before a package is generated. Only the central
 [registry](https://git.uibcdf.org/MolI/MolSysSuite/src/branch/main/suite.toml)
 can confer membership.
 
-The [expanded remit](scientific_scope.md) includes interpretation of
-supplied family evidence without a predictor. The [capability map](scientific_capabilities.md)
-ties each proposed area to a first check.
+**Scope refinement · 27 December 2026.** Evaluate direct characterization,
+family analysis and interpretation of differences between forms in
+parallel. Give each a question that stands on its own. Keep design
+requirements independent of the computational plan used to test them.
+The [roadmap](roadmap.md) describes the admission and scientific decisions.
+
+**Registration and package · 28 December 2026.** [MolSysSuite](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/20166aa343637df56fb214ebada4d941edb8f626/suite.toml)
+registered ProteinMT as an active, incubating primary scientific
+component. The [Python API](../docs/api.md) covers characterization,
+family profiles, forms and folding evidence. Registration does not
+qualify a scientific method.
 
 ## What the scientist can ask
 
-1. **What might this protein do?** Start with an exact sequence from a
-   collaborator, a defined construct or a structure with a checked map.
-   Ask for evidence about a function, local role or property. Retain the
-   task definition and model limitations even if the result is empty.
-2. **Which evidence supports that statement?** Compare a sequence result
-   with a structure-conditioned one. Inspect the actual input positions,
-   sources, model revisions and coverage. Explain which statements survive
-   a corrected structure or a changed construct.
-3. **What changes under a supplied variant?** Establish a reference and
-   endpoint. Keep sequence compatibility, folding stability, expression
-   and measured activity distinct. A comparison can be indeterminate.
-4. **What protein identities could satisfy a stated design brief?**
-   Represent a parent when one exists, the allowed changes, fixed features,
-   proposals and unmet constraints. New identities may be assessed later
-   by several independent specialists. Preserve unsuccessful proposals
-   and the original parent.
-5. **What can be inferred from a protein family?** Compare supplied
-   aligned regions, distinguish conserved positions from poor coverage
-   and identify evidence sensitive to the choice of reference.
+1. **How is this protein organized?** Start with one selected protein.
+   Locate a region in its molecular context, inspect the evidence for
+   its boundaries and explain any interruption in coverage. No family
+   alignment or database entry is needed.
+2. **Where does this protein fit in its family?** Explain a pattern in a
+   supplied alignment, locate it on a selected molecular copy and show
+   which apparent differences arise from sampling or missing coordinates.
+3. **What might this protein do and how might it behave?** Characterize
+   a protein, domain or region under explicit conditions. Include the case
+   of a new sequence with no structure, accession or known relatives.
+4. **What changes between these forms?** Identify the difference, assess
+   comparable observations and distinguish them from a prediction for an
+   unmeasured variant. State when attribution remains unresolved.
+5. **Which protein could serve this purpose?** Evaluate supplied candidates,
+   redesign a region or propose new identities from a brief. Keep parentless
+   design possible. Test the requirements for the complete product separately
+   from those for each of its components.
 
-A single sequence without a database accession is a valid subject. One
-accession can describe several construct choices. Identical sequences can
-belong to different occurrences, conditions or studies. The common product
-is an inspectable scientific result that can be read after the model and
-its environment have disappeared.
+The defining contribution is a protein-specific calculation, interpretation
+or proposal a scientist can use directly. Reuse MolSysMT for molecular
+operations and Sabueso for existing knowledge, including local curated
+reports. Preserve enough information to inspect each scientific result.
+Retrieval, general records management and project history have
+[other owners](boundaries.md).
 
 ## Evidence for an independent domain
 
-**Observed.** In the [offline study](evidence/README.md) a Praxis consumer
+**Observed.** The [local 1TCD control](protein_characterization.md#run-the-molecular-control)
+uses existing MolSysMT tools to compare assignments on two copies.
+It establishes a baseline for deciding whether a region-level answer
+adds enough scientific value to expose a ProteinMT operation.
+
+In the [family example](evidence/family_profile.md), counting
+a repeated observation twice changes a tie to a majority. Counting by
+documented sample restores the tie. The small molecular example connects
+columns to groups with MolSysMT. The [two-copy family case](reference_use_cases.md#one-family-two-molecular-copies)
+remains a proposal for a scientist's system.
+
+In the [offline study](evidence/README.md) a Praxis consumer
 reopened two published function predictions for 1S3P in reverse input order.
 The function label and displayed identifier alone would have merged them.
 A second use compared catalogue entries for the same sequence. The meanings
@@ -67,15 +103,16 @@ format, GPU or model family is insufficient.
 
 ## Competencies and limits
 
-- Own the meaning and validation of protein-level predictions, residue-level
-  predictions and protein-specific model representations that a caller
-  can use independently.
+- Interpret the organization of protein regions, family statistics and
+  domain support. Define and validate predictions for proteins and
+  individual residues, along with independently useful representations.
 - Preserve sequence context, evidence route, model applicability, missing
   information and the conditions of comparisons. Permit disagreement.
 - Describe protein variation and candidate ancestry independently of how
   a molecular structure is generated, fitted or relaxed.
-- Eventually support protein redesign, new protein proposals and protein
-  binders. Treat partner-specific measurements as delegated evidence.
+- Support independent assessment of supplied designs, regional redesign
+  and proposals for new proteins, including protein binders. Delegate
+  partner-specific assessments to BindingMT.
 - Allow several methods to answer the same question. Document their units,
   training overlap, known limits and unsupported cases without silently
   averaging their outputs.

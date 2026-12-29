@@ -13,7 +13,7 @@ including a remote draft, under the
 [external publication rule](../MOLSYSSUITE_GUIDE.md#human-approval-for-external-issues-and-pull-requests).
 Without permission keep the finding internal.
 
-This planning repository holds a charter, design documents and a dated study.
+The repository holds the package, course, charter and dated studies.
 The roadmap is an inventory of proposed work. Track each independently
 closable implementation or defect with its own issue. Link the affected
 contract, reproduction, expected observation and limitations. Preserve

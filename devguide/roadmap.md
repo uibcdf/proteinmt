@@ -1,108 +1,231 @@
-# Development plan
+# Scientific roadmap
 
-The aim is a protein specialist useful both as a standalone scientific tool
-and as a provider to other components. The order below favors a narrow,
-auditable first use. Milestones describe evidence, not release dates.
+**Proposed priorities · 27 December 2026.** The [definition](charter.md#proposed-definition)
+connects protein characterization, interpretation, prediction and design.
+A useful result answers a protein question directly in Python. The
+[implementation plan](implementation_plan.md) gives the work and checks.
+The [capability map](scientific_capabilities.md) connects the nine phases
+to the [seven proposed scientific areas](operations.md).
 
-The [implementation plan](implementation_plan.md) defines delivery units
-and the [reference cases](reference_use_cases.md) connect them to users.
+## What to do first
 
-## 0 · Scope and project identity
+**28 December 2026.** [Registration](reporting_protocol.md#local-reports)
+is complete. The [experimental API](../docs/api.md) and [worked lessons](../docs/cookbook/README.md)
+support three independent scientific reviews. The [first manifest](optional_engine_review.md)
+still needs central reconciliation.
+Measure what a researcher can establish with today's tools and where
+ProteinMT would remove an error or repeated manual step. The
+[acceptance questions](implementation_plan.md#first-reviews) apply
+before any public interface is fixed.
 
-**Observed.** The [scope review](charter.md) and [offline study](evidence/README.md)
-support a documentation-first project. The study covers interpretation,
-position identity and measurement context. It does not establish that a
-new predictor is accurate or in demand.
+| What the researcher has | First useful answer | What can run now |
+| --- | --- | --- |
+| One protein in MolSysMT | Which regions intersect the selection, and how certain are their boundaries? | [Automatic chain assessment, regions and copy agreement](protein_characterization.md#additional-controls-on-loaded-systems) in 181L and 1TCD |
+| A family alignment, optionally with a structure | How frequent is this protein's residue relative to the family consensus, and where can the result be placed? | [Counts and reference choice](protein_families_and_evolution.md#what-does-a-color-mean) and [residue environments](protein_families_and_evolution.md#inspect-conserved-residues-on-a-loaded-protein) |
+| Two forms, with measurements when available | Which differences affect interpretation? Which effects were observed and which remain unresolved? | [Illustrative form and measurement comparisons](evidence/form_review.md) |
 
-**Pending.** Review the charter and handoffs with the owners in
-[MolSysSuite #145](https://git.uibcdf.org/MolI/MolSysSuite/issues/145).
-Track local work in [ProteinMT #1](https://git.uibcdf.org/MolI/proteinmt/issues/1).
-Register an accepted member, guide relationship and pending reviews before
-generating the official starter from published policy and admission commits.
-Preserve the project history. Confirm the installed identity and the local
-reporting, ecosystem, compatibility and distribution controls separately.
-No model installation is required for this milestone.
+**First package review.** Prioritize one direct characterization
+question on a loaded protein (C1) and a standalone profile (F1). Share
+the molecular correspondence checks (M1) where needed. Each can advance
+on its own evidence. If the C1 review favors direct MolSysMT use, keep
+the example and deliver F1 independently. The real two-copy family study
+needs a compatible alignment. It cannot delay the single-protein review.
 
-## 1 · Independent offline reader
+## Folding and stability
 
-**User story.** An investigator receives two prediction outputs and an
-updated structural map. They must be able to explain which previous
-observations still apply without rerunning inference.
+Make two questions central to ProteinMT. **Which positions have evidence
+for a role in folding? How does a specified substitution change folding
+free energy?** A scientist should be able to start from a protein in
+MolSysMT, select a residue or region and inspect the evidence for each
+answer in the same view.
 
-- Agree with a consumer on one real source format and one task. Freeze
-  provenance, missing facts and limitations. Avoid a generic plugin system.
-- Deliver local read, evidence verification and a scoped comparison.
-  Distinguish source records from generated predictions.
-- Ask an independent consumer to reopen reordered observations, two
-  identical labels, repeated proteins and an incomplete result. Exercise
-  the map swap, changed source, unsupported schema and missing artifact.
-- Confirm the installed reader runs offline without the engine and that
-  optional Recorda capture remains inspectable. Publish an executable
-  tutorial and the failure cases.
+The [two-copy control](folding_and_stability.md#trace-an-experiment-on-two-copies)
+connects the three starting points above. It accepts supplied protection,
+Φ and energy records independently. A family alignment is optional.
+The [published TC5b control](folding_and_stability.md#inspect-native-exchange-in-tc5b)
+follows the measured protons into a loaded NMR structure.
+The [apomyoglobin example](folding_and_stability.md#inspect-early-protection-in-apomyoglobin)
+keeps refolding times separate from the labeling pulse and the
+experimental form distinct from the crystal used for mapping. The
+[TC10b comparison](folding_and_stability.md#inspect-reported-phi-in-tc10b)
+connects published folding Φ values to the matching sequence. The
+[next review](implementation_plan.md#folding-and-stability-on-a-loaded-protein)
+compares those results with a scientist's independent answer.
 
-**Exit.** A user can identify both occurrences, their evidence and all
-blocked conclusions. No model runtime is needed for that result.
+| Stage | What the scientist should be able to establish |
+| --- | --- |
+| Phases 1–2 | Where the position lies in each copy, which contacts recur, how exposed it is and whether the most conserved positions change with sampling or alignment. |
+| Phase 3 | Which residues or intervals have evidence of early protection, native protection or participation in the folding barrier. Show where the evidence is insufficient to identify a folding nucleus. |
+| Phase 4 | What a particular substitution changed in a measured form, including the direction, uncertainty and conditions of a folding ΔΔG. |
+| Phase 5 | What a qualified method can estimate for an unmeasured case and where it must abstain. Evaluate folding sites and ΔΔG as separate prediction tasks. |
+| Phases 6–8 | Which folding or stability requirements of a supplied design have independent support in the actual product form. |
 
-## 2 · Family interpretation and one qualified inference task
+The [literature review](folding_and_stability.md) records the candidate
+methods. The [checkout controls](evidence/family_profile.md#sampling-and-energy-controls)
+cover sampling, correspondence and interpretation of supplied values.
+Identifying folding nuclei and predicting ΔΔG remain scientific goals.
 
-First review a supplied alignment with the [family projection control](protein_families_and_evolution.md).
-The descriptive calculation can be assessed independently of provider
-availability. It does not require a database search.
+## Parallel work
 
-Select a function or position task with a real consumer, a tractable local
-provider, independently checkable labels and an appropriate baseline.
-Document the alternative of retrieving existing predictions from Sabueso.
-Review rights, supported environments, checkpoint availability and resource
-cost before running a method.
+The phases below describe outcomes. Use this table to decide what can
+start and the [implementation plan](implementation_plan.md#work-that-can-proceed-in-parallel)
+to identify the next dependency. The first package is locally installable.
+The scientific reviews use existing public tools and supplied material.
 
-**Exit.** A bounded local experiment, reproducible score definition, honest
-coverage and a [qualification record](validation.md#qualification-record)
-exist. The saved result reopens on a separate machine or clean environment.
-A negative result can close a provider evaluation.
+| Work | Start | Phases | Next decision |
+| --- | --- | --- | --- |
+| Foundations and molecular integration | Now | 0, 1 and every delivery | Confirm ownership, public operations and context semantics. |
+| Direct characterization | Now | 1, 3 | Decide whether the region interpretation warrants an operation. |
+| Families and evolution | Now | 2 | Test the existing placement and sampling controls on an independently curated family. |
+| Folding and stability | Published early and native exchange and Φ examples available | 1–5 | Review interpretation independently. Trace a published folding ΔΔG to its exact forms and sign convention. |
+| Variants and proteoforms | Early | 3, 4 | Establish form identity before interpreting a measured contrast. |
+| Predictive methods | Review feasibility early | 3, 5 | Qualify each endpoint separately. Require an independent use for representations. |
+| Protein design and assessment | Define the scientific problem now | 0, 6, 7 | Assess supplied proposals independently of generation. |
+| Biotechnology with other components | Review use cases now | 0, 8 | Check evidence for the complete product and its individual parts. |
 
-## 3 · Properties and supplied variants
+Review [an enzyme with a history](scientific_vision.md#first-design-review),
+a parentless problem and a [reagent containing a peptide](protein_design.md#collaboration-with-peptidemt)
+from the outset. Keep the [scientific problem](protein_design.md#anatomy-of-a-brief)
+stable while reviewing different computational plans.
 
-Start with one endpoint and matched references. Extend to a second
-measurement context on the same protein. Test incompatible assays, sign
-and unit conventions, unsupported combinations, missing reference positions
-and abstention. Compare a baseline with the candidate and report
-uncertainty by protein. Assess whether a reusable representation has a
-genuine independent consumer.
+## 0 · Identity, architecture and admission
 
-**Exit.** A user can explain the meaning of a difference, identify its
-reference and limitations, and locate cases where comparison was refused.
-The result cannot silently become an affinity or clinical claim.
+Agree on the [charter](charter.md), [responsibilities](boundaries.md),
+direct Python use and dependencies. Keep the membership decision with
+[MolSysSuite](https://git.uibcdf.org/MolI/MolSysSuite/issues/149) and
+the platform map with [MolI](https://git.uibcdf.org/MolI/MolI/issues/110).
 
-## 4 · General protein proposals
+**Exit.** The owners have settled scope and registration. After admission,
+the project has received the official foundation with its existing history
+and studies intact. Each proposed first delivery names an expected answer,
+a counterexample and an independent reviewer.
 
-Begin with a supplied parent or mapped backbone and a reviewable brief.
-Verify explicit constraints, ancestry, copies, unassessed requirements,
-budget and failures independently of generation. Separate proposal from
-evaluation so archived candidates can be assessed again. Extend to
-parentless designs only when their distinct evidence can be verified.
+## 1 · Molecular context and direct characterization
 
-**Exit.** Independent controls show that disallowed changes are visible,
-unassessed requirements survive and generated scores remain distinguishable
-from external evidence. A consumer can inspect a failed search as readily
-as a successful one.
+Use a native MolSysMT system and its original axes. On a single copy
+ask what structural region contains a selected position. Report the
+supported extent and which ends are clipped or unresolved. For another
+copy, distinguish changed assignment from missing correspondence.
+Across [models or trajectory frames](protein_characterization.md#compare-regions-across-structures),
+distinguish persistence of a class from recurrence of an entire region.
+Use MolSysMT for selections, backbone order, chemical ends, assignments
+and molecular correspondence.
 
-## 5 · Cross-component studies
+**Exit.** A reviewer can inspect a subset without changing the
+underlying calculation, explain an ambiguous placement and distinguish
+observed, reconstructed and unavailable coordinates. Check C1 utility
+against the [existing baseline](protein_characterization.md#run-the-molecular-control).
+A decision to retain an example alone is a valid outcome. M1 remains
+available as an integration check for other operations.
 
-Support a protein proposal with optional partner context, then delegate
-association assessment to BindingMT. Demonstrate a second workflow with
-no partner and one peptide request routed to PeptideMT. Preserve common
-evidence so confidence is not counted twice. Assess the need for ensemble,
-membrane or allosteric context with the relevant specialists. Praxis
-owns the study protocol and the project owns selection.
+## 2 · Families, domains and conservation on structures
 
-**Exit.** Each provider can explain its result independently. An absent
-optional specialist leaves a visible gap. Review the dependency graph
-and scientific ownership again before creating any shared design component.
+Deliver the complete alignment profile with an optional projection onto
+the selected protein. Starting from a displayed value, recover the original
+column, contributors, exclusions and counting rule. Compare the reference
+frequency with the column majority and coverage. Then review domain
+placement and sensitivity to sampling, alignment and ancestry.
+The [sampling example](protein_families_and_evolution.md#check-sensitivity-to-sampling)
+isolates the choice of weights on a synthetic panel.
+The [1TCD lesson](../docs/cookbook/07_tim_family.md) repeats this check
+with eight Pfam rows and independently checks both copies against the
+deposited labels. The [next lesson](../docs/cookbook/08_domains.md)
+checks repeated intervals and compares two alignments of the same
+samples. [Doublecortin](../docs/cookbook/09_doublecortin.md) separates
+the limits of a domain annotation, a construct and its represented
+groups. Review with a scientist's curated panel remains open.
 
-## Deferred decisions
+**Exit.** A researcher explains a changed consensus from the table, gets
+the same family statistics with either copy selected and identifies a
+column with no molecular assignment. Optional MolSysViewer display agrees
+with the table. A descriptive frequency alone supports no claim of
+evolutionary constraint or function.
 
-No engine, code license, distribution channel, package version or support
-matrix is selected by this plan. A universal design language, model server,
-agent interface, persistent knowledge service and project scheduler have no
-demonstrated need inside ProteinMT. Document the independent use that
-would change any of those decisions before expanding scope.
+## 3 · Functional and biophysical characterization
+
+Ask what a region or complete form may do and how to interpret a property
+under stated conditions. Use supplied observations and method outputs.
+Test a [new sequence without relatives](reference_use_cases.md#a-protein-without-a-database-entry)
+with a position profile. Review a functional hypothesis separately from
+a reported annotation and a sequence estimate separately from a structural
+measurement.
+
+The [folding review](folding_and_stability.md) separates evidence
+for early structure and a folding nucleus from the change in equilibrium
+stability. Resolve the measured endpoint here before reviewing a variant
+contrast in phase 4 or evaluating a prediction in phase 5.
+
+**Exit.** A user can distinguish a covered position from an unassessed one,
+an untested claim from a negative finding and two incompatible property
+definitions. A saved profile can exercise interpretation. A new prediction
+requires the method review in phase 5.
+
+## 4 · Variants, proteoforms and observed effects
+
+Compare explicitly supplied forms and interpret a matched measurement
+on each. Keep sequence, processing and chemical state visible. Separate
+the observed contrast from attribution to a change. Preserve earlier
+forecasts for comparison.
+
+**Exit.** A reviewer recovers a measured difference with its reference and
+uncertainty, refuses an incompatible comparison and identifies a confounder
+that prevents attribution. Revisit the enzyme brief with those findings.
+
+## 5 · Predictions of properties and variant effects
+
+Review one independent prediction task at a time. Prioritize a position
+profile for a single sequence, then a specified property or variant
+effect with a real consumer. Assess functional prediction and reusable
+representations on their own evidence. Follow the
+[provider policy](engine_integration_policy.md).
+
+**Exit per method.** A [qualification record](validation.md#qualification-record)
+documents the applicable domain, independent comparison, coverage, uncertainty
+and limits. A negative review closes the evaluation without enabling that
+method. Other scientific work can continue.
+
+## 6 · Independent assessment of supplied designs
+
+Evaluate candidates provided by a scientist, including a regional redesign
+and a candidate with no parent. Compare each requirement against independent
+observations and scoped predictions. Accept incomplete evidence without
+invoking a generator.
+
+**Exit.** A reviewer recovers the original brief and the [status of each
+requirement](records.md#outcome-dimensions). Changing a computational
+plan alone preserves the question. Shared evidence remains identifiable.
+A later result can change that assessment without changing the candidate.
+
+## 7 · Protein design and redesign
+
+Review proposals for new proteins and enzymes, redesign of an existing
+protein or region, and design from a brief without an existing identity.
+Keep identity proposals distinct from structural hypotheses for a supplied
+identity, as in the [ModelMT proposal](integration_with_molsyssuite.md#working-with-modelmt).
+
+**Exit per design task.** The phase 6 review works independently of the
+proposal method. Ancestry, uncertainty, unsuccessful attempts and unmet
+requirements are inspectable. Evidence for design utility is appropriate
+to the declared task. A generator's score alone cannot establish success.
+
+## 8 · Biotechnology across components
+
+Compare product formats for a reagent, biologic or industrial application.
+Link isolated peptide, precursor, processed product and assembly where
+relevant. Ask specialists about specified partners, structural models,
+membrane context or dynamics when the question requires it.
+
+**Exit.** A scientist can identify which results describe the complete
+product, which concern a component and what is still unknown. Include
+a case with no partner. A second product class tests whether a conclusion
+generalizes. Praxis owns study methodology and the project owns selection.
+
+## Continuing work
+
+Check identity, provenance, diagnostics, attribution, persistence where
+needed and scientific validity **within each delivery**. Keep the
+[offline studies](evidence/README.md) as controls. Pause expansion of
+generic readers, indexes, snapshots and revision tracking. Reconsider a
+specific exchange when a scientific operation and an independent consumer
+demonstrate the missing capability. No engine, public API, license,
+distribution channel, release or support matrix is selected here.

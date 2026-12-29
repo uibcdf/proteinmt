@@ -1,13 +1,20 @@
-# Evidence and data contracts
+# Scientific results and data contracts
 
-**Proposed semantics.** This document specifies facts that must survive a
-round trip. Field spellings and serialization remain open. The compact
-[observations](evidence/observations.json) are study fixtures. They are not
-a supported exchange format.
+**Proposed semantics.** Preserve the facts a scientist needs to interpret
+a result in memory and after any supported export. Use the parts relevant
+to the operation. For the first [family profile](public_api_design.md#one-calculation-two-views),
+counting rules, original rows, columns and placements are sufficient.
+A model checkpoint applies only to a method that uses one. Field names
+and serialization remain open. The compact [observations](evidence/observations.json)
+are study fixtures.
 
 The [conceptual model](conceptual_data_model.md) describes entity
 relationships and an example correction. The following rules govern
 the fields retained in each result.
+
+For the current in-memory subset, see [how to combine results](evidence/evidence_index.md#combine-results).
+It distinguishes a source record, a use of that record and the outcome
+of the review. Separate uses never establish independent confirmation.
 
 ## Identity has several layers
 
@@ -20,7 +27,8 @@ the fields retained in each result.
 | Evidence | Source or generated artifact reference, relevant slice, format, length and digest, confidentiality and availability | A digest can validate available bytes. It cannot restore missing bytes. |
 | Interpretation | Question, reviewed subset, rules, limitations, alternatives and revision links | Reanalysis can change a conclusion while preserving the original evidence. |
 
-Use a versioned envelope and immutable references. Specify the digest algorithm,
+For portable exports, use versioned records and immutable references.
+Specify the digest algorithm,
 byte encoding, array shape, dtype, endianness, units and ordered axes wherever
 they affect identity. A source file digest and a normalized sequence digest
 answer different questions. The study uses SHA-256 over the exact ASCII
@@ -37,6 +45,19 @@ structural mapping and preserve the exact group and atom indices in the
 owner's axes. Coordinates use explicit units. Record structure and
 chemical-state indices where applicable.
 
+For a region, preserve the complete input context, scheme, frame,
+copy, ordered positions and evidence for each boundary. Separately
+identify the requested subset in its original order, including repeats.
+The end of that subset cannot establish the end of the region.
+
+For a family profile, keep the alignment column, reference position,
+molecular correspondence and coordinate origin as separate facts.
+A repeated sample affects the count according to the requested rule.
+A second molecular copy affects only the placements. Preserve counts
+and denominators even for a column with no molecular correspondence.
+Label [coverage, most frequent fraction and reference frequency](protein_families_and_evolution.md#what-does-a-color-mean)
+with their counting unit. Record the chosen reference and exclusions.
+
 Distinguish requested positions, available source positions, positions
 submitted to the model and positions with reported values. A full sequence
 and a complete structure map say nothing about undocumented model coverage.
@@ -52,8 +73,13 @@ correspondence. A matrix requires a map for each axis and a declared direction.
   the declared representation resolves them uniquely.
 - Preserve caller order and multiplicity. An equivalent normalized change
   can provide a grouping key. It cannot replace the input occurrence.
-- A proposal records a stable candidate ID, attempt, output index, provider
-  rank and optional reranking separately. Retain parent and target identities,
+- Use separate references for the [scientific problem, computational
+  plan and execution](protein_design.md#anatomy-of-a-brief). Changing the
+  method or budget alone leaves the problem unchanged. Preserve the
+  actual outcome of each execution, including a failed attempt.
+- A proposal records its candidate ID separately from any known attempt,
+  output index, provider rank and later reranking. A supplied candidate
+  may lack a known generation history. Retain parent and target identities,
   a map of retained positions, insertions and deletions, protected positions
   and constraint checks. A parentless design declares its origin explicitly.
 - Deduplication for computation is permissible only with a reversible map to
@@ -99,7 +125,14 @@ Keep execution, scientific coverage, integrity and interpretation independent.
 | Evidence integrity | verified, incomplete, changed, unsupported schema | Whether a reader could verify the declared evidence |
 | Coverage | evaluated, partial, unevaluated | Whether the requested scientific domain was assessed |
 | Comparison | comparable for the stated purpose, incompatible, indeterminate | Which conclusion the evidence permits |
-| Constraint | satisfied, violated, unevaluated | Per requirement with supporting observations |
+| Constraint | satisfied, violated, unevaluated, conflicting, inapplicable | Per requirement with supporting observations or a reason |
+
+An earlier prediction disagreeing with a measurement remains a visible
+disagreement. A requirement defined by the measurement alone can still
+be settled. If two eligible measurements support opposite conclusions
+and the brief provides no resolution rule, preserve both and report the
+conflict. A requirement excluded by the scope of the brief is inapplicable.
+An applicable requirement without evidence stays unevaluated.
 
 For each bounded search, retain counts for requested, attempted, emitted,
 valid, duplicate, rejected and unevaluated entries, with the denominator

@@ -4,6 +4,13 @@
 and a specified form before interpreting any predicted effect. Preserve
 the biological question when the coordinate model lacks part of the protein.
 
+Use the [existing source comparisons](integration_with_molsyssuite.md#existing-routes-to-check-before-implementing)
+for a published mutation report, site overlap or curated catalytic
+comparison. ProteinMT contributes when the scientist needs to interpret
+a contrast on the supplied forms or make a new prediction for a defined
+endpoint. Delegate association to BindingMT and allosteric modulation
+to AlloMT, including changes between variants.
+
 ## Reference layers
 
 | Layer | Example of a difference | Required evidence |
@@ -19,6 +26,59 @@ A sequence digest alone cannot distinguish chemical forms. Sabueso supplies
 source assertions. MolSysMT owns coordinates, edits, correspondence and
 chemical assignments. ProteinMT should reference those facts without
 maintaining a second topology or silently assigning a modification.
+
+**Structural contrast.** The [two-form control](protein_characterization.md#compare-two-loaded-forms)
+compares secondary structure on two loaded systems. A free end and
+a capped end can coexist with identical mapped runs. A shifted boundary
+can affect two runs when only one paired assignment changes. Keep this
+description separate from the evidence for a functional effect.
+
+## Observed and predicted effects
+
+A sequence difference, a measured effect and a predicted effect can all
+refer to the same variant. Give the scientist three separate answers.
+
+| Question | Evidence and result | Limit |
+| --- | --- | --- |
+| What is different? (V1) | Report the affected forms, mapped positions, processing and chemical context using Sabueso and MolSysMT references. | A sequence change alone establishes no functional effect. |
+| What effect was observed? (V3) | Interpret supplied parent and variant observations under a named readout. Retain the original measurements, paired uncertainty where available, direction, context and exclusions. | A missing comparator leaves the difference unknown. Conflicting reports keep their individual scope. |
+| What does a method predict? (V2) | For an explicit question, return the estimate, method revision, applicability, uncertainty and unassessed cases. An archived estimate keeps its original date and inputs. | A score may have no physical units. A model estimate cannot fill an empty measurement field. |
+
+**Illustrative review.** A parent and a variant have matched readings
+of 10 and 12 on a declared scale. The observed difference is +2 under
+the alternate-minus-reference convention. An earlier estimate predicted
+a decrease. Show the disagreement and both sources. Without an uncertainty
+estimate the magnitude alone cannot settle its significance. If the
+variant reading belongs to a different assay, keep both measurements
+and withdraw the paired difference for that question.
+
+Run the [offline comparison](evidence/form_review.md) to inspect how
+the result changes when a reading arrives, the assay differs or the
+forecast was recorded too late. The [controls](evidence/test_form_review.py)
+also compare two forms with the same letters and different processing.
+Inspect `forms.sequence_only_issues` before using any readings. An empty
+tuple means that sequence is the only difference across the four
+declared fields. The number of changes and their causes remain separate
+questions.
+
+**Attribution.** State which forms the difference describes. When the
+construct background or processing also differs, a matched readout may
+still describe the two complete forms. Attributing the difference to one
+mutation requires evidence isolating that change. If the question asks
+for that attribution, identify the other differences and leave the
+mutation-specific effect unresolved. The [enzyme review](protein_design.md#reviewing-an-enzyme-brief)
+illustrates the same problem for a region.
+
+For a combined variant, preserve the combination as one subject. Evidence
+about each individual change does not measure their joint effect. Retain
+the time at which a measurement became available. A result used to choose
+or train a method cannot also serve as independent confirmation of that
+method on the same example.
+
+Sabueso retains published statements and source retrieval. ProteinMT can
+interpret a supplied measurement even when the protein has no accession.
+Partner-specific effects go to BindingMT. Effects on a peptide product
+go to PeptideMT. Praxis owns comparisons of methods across a study.
 
 ## Edit semantics
 

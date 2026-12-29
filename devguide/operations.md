@@ -1,124 +1,230 @@
-# Proposed public operations
+# Essential functions plan
 
-**Design surface only.** The following names illustrate a possible Python
-interface. Nothing here can be imported today. Settle names after the first
-consumer review. Require an independent use and a tested scientific contract
-before exposing each operation.
+**Scope and implementation.** Start with the question a scientist asks in a
+notebook. The answer may be a table, a profile with positions, an
+assessment or a set of protein proposals. The [public Python API](../docs/api.md)
+lists the implemented experimental operations. Other names below are
+proposals. See the [course](../docs/cookbook/README.md) for runnable examples.
 
-Use `proteinmt` as the proposed import name. Accept an exact sequence,
-a single selected FASTA entry or an explicitly mapped molecular system
-when appropriate. A string with ambiguous meaning must be disambiguated
-by the caller. Never resolve a database identifier or send a sequence
-to a service implicitly.
-
-## First delivery · read, inspect and compare evidence
-
-| Proposed operation | Required inputs | Scientific result or refusal |
+| Area | What the scientist wants to know | First result to review |
 | --- | --- | --- |
-| `load_result(path, *, verify=True)` | A local result manifest with a supported schema | A typed result with checked references. Reading never schedules a job. A descriptive inspection of unverified data retains that status. |
-| `verify_result(result, *, subject=None, artifacts=None)` | A saved result and available originals | Per-item matches, changed evidence, missing evidence and checks that remain impossible. Distinguish byte identity from applicability. |
-| `compare_predictions(left, right, *, question)` | Two named occurrences and an explicit comparison question | Comparable fields, permitted interpretations, conflicts and absent evidence. A descriptive comparison can succeed when pooling is forbidden. |
+| [`characterization`](#protein-characterization) | How is the selected protein organized? | Regions in context, including uncertain boundaries and coverage by copy |
+| [`family`](#families-and-evolution) | What does this protein share with its relatives, and where? | Conservation and coverage on each selected copy |
+| [`function`](#functional-annotation) | What might this form or region do? | Functional hypotheses with scope and support |
+| [`biophysics`](#biophysical-properties) | How might this protein behave under the conditions of interest? | A defined property or a position profile |
+| [`variant`](#variants-and-proteoforms) | What differs between forms, and what effect is measured or predicted? | Separate answers for identity, observation and prediction |
+| [`representation`](#representations) | What protein context does a computational representation encode? | An array with position coverage and a meaningful comparison |
+| [`design`](#protein-proposals-and-design) | Which existing or new protein could meet this brief? | Assessment by requirement, followed by proposal and redesign |
 
-A first call should answer *which record depends on this structure?* even
-with model imports disabled. The [study](evidence/README.md) tests the
-underlying requirement. A named format reader would be added only after
-a documented, versioned source contract is available. A printed example
-with unknown checkpoint remains useful for inspection.
+## Choosing a public operation
 
-## Family interpretation under review
+1. Identify the [owner](boundaries.md) and try the existing public tools.
+   Keep a new operation here when it adds a protein-specific calculation,
+   interpretation or proposal. A missing generic primitive belongs with
+   its owner.
+2. Require a named consumer and a check that distinguishes a useful
+   answer from a misleading one. Prefer one result with several views
+   when they share a question. Keep a separate operation when the
+   necessary inputs, result axes or grounds for abstaining differ.
+3. Use a native molecular system and selection when the question concerns
+   a molecular copy. Accept an exact sequence, supplied alignment or
+   parentless brief independently when that is the actual subject.
+   See [input conventions and examples](public_api_design.md).
+4. Offer `engine` only to select a method for the same scientific task.
+   Review [providers](engine_integration_policy.md) and
+   [validation](validation.md) independently for each endpoint.
 
-Before naming a new function, exercise the [family projection](protein_families_and_evolution.md)
-on a supplied alignment with a stable reference. Preserve the original
-column statistic and its molecular projection separately. The
-[interface design](public_api_design.md) describes how these candidate
-contracts interact and which questions still need consumer review.
+Review three independent questions first. Start with a selected protein
+(C1), a supplied family (F1), or two defined forms (V1 and V3). Use M1
+for the molecular correspondence each needs. The [action plan](implementation_plan.md)
+gives dependencies and [checks](scientific_benchmarks.md) for each
+[capability](scientific_capabilities.md).
 
-## Inference on a supplied protein
+## Protein characterization
 
-| Proposed operation | Scope and inputs | Output and principal failure case |
+**C1.** A scientist selects a few positions in a protein. Which structural
+regions contain them and where does the evidence for each region end?
+
+| Candidate | Inputs | Answer and limiting case |
 | --- | --- | --- |
-| `assess_applicability(subject, *, task, engine)` | Selected endpoint, representation and requested provider | Supported scope, required context, coverage, incompatible symbols, unavailable prerequisites and unknown limits. Leave the method decision to the consumer. |
-| `predict_function(subject, *, vocabulary, engine, structure=None)` | Exact protein and vocabulary revision, optionally mapped structural evidence | Per-term values and evidence route, tested label universe and abstentions. A label missing from a top list may never have been scored. |
-| `predict_property(subject, *, property_name, engine, conditions)` | One named protein property with a declared measurement definition | Result, scale or unit, range, context, uncertainty and applicability. Separate a class, a model index and an absolute measurement. |
-| `predict_residue_properties(subject, *, property_name, engine)` | One position-resolved task such as disorder or secondary structure | Ordered position table, local labels or distributions, coverage and per-position reasons. Preserve unscored termini. |
-| `get_representation(subject, *, engine, layer, pooling)` | An independently requested representation | Token-to-position map, layer, mask, pooling, array reference and digest. Internal features stay private. |
-| `predict_variant_effects(reference, variants, *, endpoint, engine, conditions)` | Explicit reference, edit sets, question and relevant conditions | One row per requested occurrence. Preserve invalid reference, unsupported combinations, unknown sign and insufficient context as distinct outcomes. |
+| `characterization.get_structural_regions` | A native molecular system, output selection and structure indices | The region in context, requested overlap, flanking evidence and uncertain boundaries per copy and frame. Clipping a view creates no new terminus. |
+| `characterization.get_residue_environment` | [One loaded structure](protein_characterization.md#inspect-residue-accessibility) or a [series](protein_characterization.md#follow-a-residue-environment-across-structures), optional selection and contact threshold | Inspect solvent accessibility and [neighboring groups](protein_characterization.md#inspect-spatial-neighbors). Follow exposure variation, individual contacts and exact neighborhoods with their contributing structures. |
+| `characterization.compare_structural_regions` | [Two loaded forms](protein_characterization.md#compare-two-loaded-forms), one linear chain and structure per side | Which query regions retain their class and full extent? A correspondence gap can leave the answer unresolved even when all paired labels agree. |
+| `characterization.compare_residue_environments` | [Two structures or copies](protein_characterization.md#compare-residue-environments), query residues and a contact threshold | Which contacts persist, appear or disappear relative to the reference? Compare accessibility and optional pair distances while preserving gaps and atom coverage. |
 
-The first live capability should be a narrow function or position task with
-an independent reference set. Only expose a general property selector if
-the available endpoints share enough behavior. Specialized physical results
-may warrant their own functions. Sequence plausibility, cellular expression
-and thermodynamic stability require different interpretation.
+Start with [one protein in context](public_api_design.md#one-protein-in-context).
+Test a second copy to distinguish an assignment change from a coverage gap.
+Use MolSysMT directly for coordinates, individual assignments, selection,
+[backbone order and chemical ends](protein_characterization.md#start-from-a-loaded-protein)
+and sequence correspondence. Use Sabueso for published annotations. The
+[working baseline](protein_characterization.md#run-the-molecular-control)
+shows what those molecular operations already provide. Compare it with
+the [region study](protein_characterization.md#inspect-a-region-in-context)
+on exactly the same system. Keep C1 as a
+worked example if the additional interpretation fails its utility review.
+Domain membership belongs to F2. Functional predictions require separate
+evidence.
+
+Across [models or trajectory frames](protein_characterization.md#compare-regions-across-structures),
+follow a group within each chemical state. Report which structures
+support the same class and which also support the same full region.
+LandscapeMT owns conformational populations and kinetics.
+
+## Families and evolution
+
+**First family operation.** `family.get_conservation_profile` describes
+agreement in a supplied alignment. Use `family.project_family_environment`
+to place the same profile on one or more copies of a loaded protein.
+See [one calculation, two views](public_api_design.md#one-calculation-two-views).
+
+**Working checkout control (F1).** Try the [checkout implementation](evidence/family_profile.md)
+of `get_conservation_profile(alignment, *, reference, count_by="occurrence")` using the
+[three-row alignment](protein_families_and_evolution.md#first-worked-example).
+The caller supplies aligned rows with occurrence IDs and designates one
+occurrence as the reference. With equal row weights, report the observed
+count over all rows and the frequency of the most common symbol among
+observations. Gaps and unresolved symbols contribute only to the coverage
+denominator. Return one row per original column, including columns absent
+from the reference.
+For `count_by="sample"` require supplied sample IDs on the rows. Collapse
+only repetitions with the same sample ID and identical aligned observations
+for counting. Keep every occurrence in the result. Flag missing IDs or
+conflicting rows for one sample instead of silently choosing a row.
+
+| What the user inspects | Expected observation |
+| --- | --- |
+| Agreement and coverage | All observed symbols agree in columns 0 and 3. Coverage is 3/3 in column 0 and 2/3 in column 3. |
+| Ties and missing values | Column 1 retains C and S at equal frequency. Column 4 has coverage 0/3 and an undefined fraction. |
+| Reference projection | Reference positions 0, 1 and 2 point to columns 0, 1 and 3. Column 2 has observations but no reference position. |
+| Reordered or repeated rows | Reordering preserves the reference. An added copy with its own ID counts in the denominator under equal weighting. |
+
+Review the full table before projecting any values onto a structure.
+Label coverage, the most frequent fraction and the [frequency of the
+reference symbol](protein_families_and_evolution.md#what-does-a-color-mean)
+separately. The checkout exposes the last quantity through
+`profile.reference_frequencies` on the full column axis.
+Use [`ranked_columns` or `ranked_residues`](protein_families_and_evolution.md#inspect-conserved-residues-on-a-loaded-protein)
+with explicit observation and coverage limits. The projected residues
+also carry structural profiles and optional [folding observations](biophysical_properties.md#review-observed-folding-changes).
+Neither changes the frequency order.
+MolSysMT supplies the molecular correspondence. Preserve ambiguity and
+missing positions in the values and mask offered to MolSysViewer.
+The fraction describes the supplied sample. An evolutionary interpretation
+needs a separate [review of sampling and ancestry](protein_families_and_evolution.md#family-research-plan) (F3).
+
+**Supplied matches (F2).** Use [`assess_domain_architecture`](../docs/api.md#supplied-domain-intervals)
+with a named form and source intervals. Review agreement, order,
+overlapping positions, coverage and alternative maps. The [repeat
+exercise](../docs/cookbook/08_domains.md) distinguishes one disputed
+placement from two separately reported matches.
+
+**Working comparisons (F3).** [Check sensitivity to sampling](protein_families_and_evolution.md#check-sensitivity-to-sampling)
+with `review_family_sampling`. [Compare supplied panels or alignments](protein_families_and_evolution.md#compare-panels-or-alignment-revisions)
+with `compare_conservation_profiles`. Keep the raw counts and source
+positions, including when the frequencies agree.
+
+**Proposed membership assessment.** A future `assess_family_membership`
+needs an explicit family definition and independent evidence supporting
+the decision rule. A supplied fragment alone leaves whole-protein
+membership open.
+
+Start with the full distribution in the profile. A separate
+`get_sequence_profile` needs independent demand. Sabueso retains source
+retrieval and MolSysMT retains sequence correspondence. See the
+[family plan](protein_families_and_evolution.md) for F2 and F3.
+
+## Functional annotation
+
+| Scientific question | Candidate and inputs | Result and limiting case |
+| --- | --- | --- |
+| What evidence concerns this claim, and how much of its scope is represented? | [`function.assess_functional_annotation`](../docs/api.md#function) with a form, one hypothesis and supplied records | Check the evidence on its source. Inspect sequence coverage on a fragment and represented groups on each molecular copy. |
+| What functions might the protein have? | `predict_function` with a sequence or selected protein, vocabulary and method | Tested terms, scores and coverage. A term outside the vocabulary remains untested. |
+| Where might this form act? | `predict_localization` with a form, relevant organism context and method | Possible compartments and uncertainty. Precursor and processed form can differ. |
+| Which regions may contribute to a particular function? | `predict_functional_regions` with a subject, label definition and method | Position or interval hypotheses with coverage. Preserve overlaps and unassessed termini. |
+
+Use Sabueso directly for reported roles, annotation support or a known
+prediction. Use [A1 and A2](scientific_benchmarks.md#a1-and-a2-annotation)
+for inference and the [annotation policy](functional_annotation.md)
+for unknown labels. Calling the same source twice adds no support.
+
+## Biophysical properties
+
+Use the [literature review](folding_and_stability.md) to distinguish
+early protection, the folding barrier and equilibrium stability. The
+checkout [links supplied records to molecular copies](folding_and_stability.md#trace-an-experiment-on-two-copies)
+and [reviews an existing ΔΔG](biophysical_properties.md#review-a-reported-folding-energy-change).
+Prediction operations below remain proposals.
+
+| Scientific question | Candidate and inputs | Result and limiting case |
+| --- | --- | --- |
+| Which original positions have a supplied estimate? | [`biophysics.review_position_profile`](../docs/api.md#single-sequence-profiles) with an exact sequence and a dimensionless `PositionProfile` | Input and score coverage, a row for each original position and optional molecular placements. A mismatch in the effective input blocks use of the saved scores on this sequence. |
+| Can I subtract these two measurements? | [`biophysics.compare_properties`](../docs/api.md#compare-two-measurements) with two declared forms and individual measured readings | A signed difference or limit under compatible conditions. Check `issues` for each mismatch and `uncertainty_issues` for limitations on error propagation. |
+| What does a sequence suggest about disorder? | `predict_disorder` with one sequence or selected protein and a method | Position profile, mask and uncertainty where available. Missing coordinates alone establish no disorder. |
+| What local structure does the sequence suggest? | `predict_secondary_structure` with a sequence, class definition and method | Classes or probabilities by original position. Compare a coordinate assignment separately. |
+| What stability is being estimated? | `predict_stability` with a form, states, conditions and method | A named observable with units and sign convention. Refuse an unspecified reference state. |
+| What evidence supports a role in folding? | `assess_folding_evidence` with a form, selection and supplied kinetic or protection records | Keep time, resolution, kinetic model and Φ uncertainty. A native contact or sequence frequency alone cannot identify a folding nucleus. |
+| How soluble is this form under stated conditions? | `predict_solubility` with a form, measurement definition, conditions and method | Estimate on the declared scale. A soluble fraction and a concentration have distinct meanings. |
+| What aggregation tendency is estimated? | `predict_aggregation_propensity` with a form, scale, conditions and method | Scoped estimate. A propensity index cannot establish a measured rate. |
+
+Prioritize the [single-sequence case](scientific_benchmarks.md#single-sequence-profile)
+for an independent method review. Use [B1 and B2](biophysical_properties.md)
+for the property definition. MolSysMT supplies coordinate assignments and
+existing physicochemical descriptors. LandscapeMT owns ensemble populations.
+
+## Variants and proteoforms
+
+| Scientific question | Candidate and inputs | Result and limiting case |
+| --- | --- | --- |
+| What actually differs (V1)? | `compare_proteoforms` with a reference, alternative forms, processing and chemical context | Differences that affect applicability of protein results. A coordinate gap alone establishes no deletion. |
+| What effect was observed (V3)? | `assess_variant_effects` with reference, variants, supplied observations, endpoint and conditions | Matched contrasts, uncertainty and limits on attribution. Withhold the comparator and the contrast becomes unknown. |
+| What effect is predicted (V2)? | `predict_variant_effects` with reference, variants, endpoint, conditions and method | Estimates with coverage and reasons to abstain. A reference mismatch must identify the affected occurrence. |
+
+For a folding ΔΔG, use the V2 or V3 question with an explicit
+[state and subtraction convention](folding_and_stability.md#free-energy-of-a-single-substitution).
+Keep binding energy, folding kinetics and thermal shifts separate.
+
+Use [existing reports and comparisons](integration_with_molsyssuite.md#existing-routes-to-check-before-implementing)
+directly when Sabueso already answers the question. MolSysMT applies
+edits. BindingMT and AlloMT retain partner-specific and allosteric
+interpretation respectively. Keep [observations and forecasts](variants_and_proteoforms.md#observed-and-predicted-effects)
+independent and retain repeated requests. A combined variant is one
+occurrence. Additivity requires separate evidence.
+
+## Representations
+
+| Scientific question | Candidate and inputs | Result and limiting case |
+| --- | --- | --- |
+| Which positions contributed to this representation (R1)? | `get_representation` with a subject, method, layer and pooling | Array, token map and mask. Recover [3/5 versus 5/5 positions](protein_representations.md#worked-position-control) after pooling. |
+| Can these representations be compared? | `compare_representations` with two arrays, effective inputs and a specified comparison | Compatible axes, exclusions and limits. Equal dimensions alone cannot establish compatibility. |
+
+Expose a representation only when a caller needs the array independently.
+Praxis owns the evaluation protocol. For R2, assess the additional
+scientific value on held-out families before making a claim of transfer.
 
 ## Protein proposals and design
 
-| Proposed operation | Required input | Expected result |
+| Scientific question | Candidate and inputs | Result and independent check |
 | --- | --- | --- |
-| `propose_sequences(backbone, *, constraints, engine, budget)` | A mapped backbone and permission to propose protein identities | A bounded set of sequence proposals, each linked to the backbone and verified constraints. |
-| `redesign_protein(parent, *, brief, engine, budget)` | An exact parent, permitted changes and desired properties | A parent control, independent candidates, ancestry, edits, failed attempts and unresolved constraints. |
-| `design_protein(brief, *, engine, budget)` | An explicit general protein design question and resource bounds | New candidate identities, any associated structures and evidence for fulfilled, violated and unevaluated requirements. Permit a genuinely parentless proposal. |
-| `assess_design(candidate, *, brief, evidence)` | An existing protein candidate and stated requirements | A per-requirement assessment with a witness, method reference and limitations. Preserve both generator and independent evaluations. |
+| Does this proposal meet the brief (D1)? | `assess_design` with a supplied candidate, brief and evidence | A finding per requirement. Distinguish a violation from an untested property without invoking generation. |
+| Which identities could fit a supplied structural reference (D2)? | `propose_sequences` with a referenced backbone and brief | Proposed protein identities and their relationship to the reference. Review structural support independently. |
+| Could an existing protein or region serve a revised purpose (D4)? | `redesign_protein` with an exact parent, scope and brief | Proposals with ancestry. Check scope, intended effect and retained properties separately. |
+| What new protein or enzyme could serve this purpose (D2)? | `design_protein` with a brief, including the case without any parent | Candidate identities, unmet requirements and unsuccessful attempts. Test an absolute requirement independently of parent comparisons. |
 
-A target, when relevant, has its own immutable identity, occurrence and
-allowed use. A supplied complex with no new identity request routes to
-BindingMT. Do not add a second public entry point for every provider or
-an all-purpose function that silently changes the task.
+For every design task, distinguish the [scientific problem, computational
+plan and execution](protein_design.md#anatomy-of-a-brief). [Assessment](protein_design.md#candidate-ledger)
+stands alone. Proposals
+need a separately reviewed method and bounded resource use. For a
+[regional redesign](protein_design.md#regional-redesign), a correct region
+does not by itself establish an effect. A proposed ModelMT exchange
+concerns structures of supplied identities. BindingMT assesses specified
+partners (D3). PeptideMT owns peptide design and functional evaluation.
+Use [the complete product case](protein_design.md#collaboration-with-peptidemt)
+to test D5 with `assess_design` before adding a product-specific operation.
 
-## Three user journeys
+## Shared checks
 
-The following sketches express scientific intent. They are **not runnable**.
-
-```python
-first = proteinmt.load_result("sequence-result/manifest.json")
-second = proteinmt.load_result("structure-result/manifest.json")
-comparison = proteinmt.compare_predictions(
-    first, second, question="evidence_for_same_term"
-)
-```
-
-Return both occurrences, show the common term and reference digest, name
-the result that depends on the structural map and explain missing checkpoint
-evidence. A changed structure affects the structural result independently.
-
-```python
-effects = proteinmt.predict_variant_effects(
-    reference,
-    supplied_variants,
-    endpoint=defined_endpoint,
-    engine=selected_provider,
-    conditions=measurement_context,
-)
-```
-
-Preserve the input order, including repeats. A reference mismatch must
-identify the exact position and expected and observed symbols. A combined
-variant is one occurrence. Additivity requires separate justification.
-
-```python
-review = proteinmt.assess_design(
-    supplied_candidate, brief=original_brief, evidence=independent_results
-)
-```
-
-A verified identity constraint may coexist with an unassessed functional
-requirement. Return both findings and any unresolved checks. The study
-owner chooses what to advance.
-
-## Common behavior under review
-
-- One scientific result is the primary return value. Use optional
-  `return_report=True` for operational detail and `return_recorda=True`
-  for the owning operation's journal reference, following the reviewed
-  suite convention. Keep report fields and scientific payload distinct.
-- Validate units, requested positions and required context before execution.
-  Reject malformed requests with actionable argument errors. Preserve
-  independent per-item failures within a valid batch.
-- Declare deterministic ordering and explicit occurrence keys. A partial
-  batch is useful even if every candidate is unevaluated. Preserve the reason
-  for each outcome and any unused budget.
-- Separate inspection, local execution and explicit remote access. No
-  fallback may silently change evidence route, checkpoint, participant,
-  input length, unit or score definition.
-
-See [records](records.md) for the semantics and [roadmap](roadmap.md)
-for which operations to prototype first.
+Attach units, coverage, provenance, diagnostics and limitations to the
+scientific results that need them. Use the [existing studies](evidence/README.md)
+to test identity and [verification scope](public_api_design.md#verification-scope).
+A general reader, evidence index and change tracker are outside the
+proposed scientific interface.

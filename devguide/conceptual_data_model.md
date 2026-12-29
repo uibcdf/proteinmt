@@ -1,9 +1,28 @@
 # Conceptual data model
 
-**Proposed semantics for review.** These are roles in a result, not a
-list of Python classes to implement. Reuse stable references and public
-types from the owner whenever possible. A ProteinMT result has no reason
-to own a second molecular topology or a separate copy of a project log.
+**Proposed semantics for review.** These roles describe scientific answers.
+Reuse the owner's public types and keep the primary result small.
+
+## Molecular context and family views
+
+A [region result](protein_characterization.md) needs the identity of the
+protein copy, frame, assignment and ordered group path, the supported
+extent with evidence at each end, and a separate ordered list of requested
+positions. Repeating a request for the same group preserves both uses.
+A region can exist without an alignment or a design project.
+
+A [family result](protein_families_and_evolution.md) adds three relationships.
+
+| Relationship | Meaning |
+| --- | --- |
+| Family row to sample | A repeated occurrence contributes according to the declared counting rule. Molecular copies never add rows. |
+| Alignment column to ungapped reference | A gap has no reference position. An unresolved reference letter still occupies one. |
+| Reference position to selected molecular copies | A supported pair points to the original group in one copy. Each copy has independent placement and coordinate evidence. |
+
+The [profile](public_api_design.md#one-calculation-two-views) preserves
+the first two relationships without any molecular system. A designer
+can supply a brief before any of them exist. Neither case requires a
+parallel topology or project log.
 
 ## Entities and relationships
 
@@ -12,14 +31,22 @@ to own a second molecular topology or a separate copy of a project log.
 | Protein subject | One occurrence of a sequence, construct or molecular form in a study | Caller, with a reference to the exact molecular context |
 | Sequence reference | Versioned source plus exact letters or verified local artifact and digest | Provider of the sequence, optionally Sabueso |
 | Protein family | One membership revision and one or more row occurrences, with an optional designated reference | Membership source or explicit ProteinMT interpretation |
+| Molecular placement | One correspondence between a reference position and an original group or an explicit reason for missing placement | MolSysMT for correspondence, ProteinMT for the associated scientific value |
 | Protein annotation | One source or derived assertion about a subject or region | Original source for retrieved assertions, scientific provider for derived ones |
 | Protein representation | One effective input, layer, mapping and array reference | Producing method |
 | Variant | A reference, a set of edits and the verified alternative or its failure | Source or caller for the request, MolSysMT for applied molecular edits |
 | Prediction | One task and attempt with one or more named outcomes, potentially partial | Predicting provider |
 | Experimental observation | Measurement and assay identity with conditions and origin | Experimental source, preserved through its owner |
-| Design specification | Immutable revision of a brief with individually named requirements | Requesting study |
+| Scientific problem | A brief revision with named requirements, subjects, constraints and evidence criteria | Requesting study |
+| Computational plan | One choice of methods, settings and resource limits for a problem revision | Caller or protocol owner |
+| Execution | An actual attempt under a plan, with effective inputs, status, deviations and outputs | Executing provider, with optional Recorda capture |
 | Design candidate | One emitted or supplied identity with zero or more parent references and an explicit origin | Producer or depositor |
 | Assessment | Method, subject, evidence links, per-question determination and limitations | Assessing provider, separately from project selection |
+
+One [design problem](protein_design.md#anatomy-of-a-brief) can have several
+plans. One plan can have several executions or remain unexecuted. A
+candidate from another study may have no known plan. Assess it on its
+own identity and applicable requirements.
 
 A subject may have many predictions. A family may contain two occurrences
 of the same sequence. A prediction may depend on several sources, and
@@ -64,9 +91,13 @@ A new result using a corrected map is P3, never an in-place replacement
 of P2. If the issue concerns only a display label, preserve the earlier
 label and record a metadata correction separately.
 
-## Proposed first serialization
+## Optional export for a scientific consumer
 
-Use a local manifest with a versioned schema identifier, run identity,
+The [offline index](evidence/evidence_index.md) and [snapshot](evidence/snapshot.md)
+exercise the checkout studies. Their scope stops at these examples.
+Revisit the following proposal when an operation needs portable artifacts.
+
+Consider a local manifest with a versioned schema identifier, run identity,
 subject table, evidence table, occurrences and typed dependency references.
 Store small finite values inline. Store arrays, structures and large tables
 by relative reference with byte length, media type, content hash and the

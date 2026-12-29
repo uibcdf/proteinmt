@@ -1,77 +1,456 @@
-# Implementation plan for contributors
+# Implementation plan
 
-The [roadmap](roadmap.md) sets priorities. This plan breaks each phase
-into reviewable deliveries. Issue IDs belong to owning repositories.
-The labels below are planning references only. Before opening an
-implementation queue entry, follow the [reporting protocol](reporting_protocol.md).
+Use the [roadmap](roadmap.md) for priorities and the
+[capability map](scientific_capabilities.md) for the identifiers below.
+Each delivery needs a scientific question, a responsible owner, a useful
+answer and a test that can disprove it. The phase numbers and identifiers
+are planning references. Follow the [reporting protocol](reporting_protocol.md)
+for independently closable work.
 
-## Current work · phase 0
+## Phase 0 · Identity, architecture and admission
 
 | Work | Owner and exit condition |
 | --- | --- |
-| Scope | [MolSysSuite #145](https://git.uibcdf.org/MolI/MolSysSuite/issues/145) records the independent use cases and ownership boundaries. |
+| Scope | [MolSysSuite #145](https://git.uibcdf.org/MolI/MolSysSuite/issues/145) records independent uses and responsibilities. |
+| Admission | [MolSysSuite #149](https://git.uibcdf.org/MolI/MolSysSuite/issues/149) registered ProteinMT in [20166aa](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/20166aa343637df56fb214ebada4d941edb8f626/suite.toml). [MolI #110](https://git.uibcdf.org/MolI/MolI/issues/110) tracks the responsibility map under delegated governance. |
 | Project receiving | [ProteinMT #1](https://git.uibcdf.org/MolI/proteinmt/issues/1) retains evidence, review state and unresolved requirements. |
-| Repository census | [MolI-git PR #54](https://git.uibcdf.org/MolI/MolI-git/pulls/54) records the private project. Verify current scope and role topics against the registry. |
-| Foundation | [MolSysSuite #149](https://git.uibcdf.org/MolI/MolSysSuite/issues/149) registered ProteinMT. The common guide and [reporting tools](reporting_protocol.md#local-reports) are in place. Review the license, first manifest, optional tools and environments with the package owner. |
+| Repository census | [MolI-git PR #54](https://git.uibcdf.org/MolI/MolI-git/pulls/54) records the project. Check current scope and role topics against the registry. |
+| Foundation | The official starter, reporting tools and first local manifest are present. Review the [direct dependencies](optional_engine_review.md), licensing, guide relationships and tested environments with the owners. |
 
-Review the first root manifest with MolSysSuite on arrival or by 31 January
-2027. Do not create an importable placeholder, install a provider or imply
-admission through a version number.
+**Local implementation · 28 December 2026.** The [experimental package](../docs/api.md)
+owns scientific calculations. The [course register](../docs/cookbook/README.md#benchmark-register)
+connects executed studies to lessons. On receipt of the first manifest,
+coordinate the central dependency graph and retire the missing-manifest
+exception by 31 January 2027. Keep public distribution and independent
+qualification open.
 
-## Phase 1 · deliver a real evidence reader
+**API review · 28 December 2026.** The [public API audit](public_api_design.md#public-api-audit)
+records group lookup, scalar frame handling, notebook display, type
+inspection and coverage of the original 15 functions. The
+[domain review](public_api_design.md#domain-intervals-and-source-positions),
+[functional review](public_api_design.md#functional-claims),
+[single-sequence review](public_api_design.md#single-sequence-profiles)
+and [measurement comparison](public_api_design.md#comparing-measured-properties)
+bring the total to 19. Keep the first independent
+review focused on a protein loaded in MolSysMT. Ask the reader to find
+a residue, its full region, a missing assignment and the source frames
+behind a contact before introducing family or folding evidence.
 
-**First decision.** Agree with a consumer on one versioned saved export,
-a supported function claim and an independently retained reference.
-If only printed examples exist, continue the study without claiming
-provider format support.
+## Work that can proceed in parallel
 
-| Unit of work | Depends on | Deliverable and proof |
+Each line has its own dependency. A missing resource blocks only work
+that needs it. For a new case, supply a reproducible lesson, sources,
+expected answer, negative control and limitations. Test the lesson
+against the public operation. Keep fixture readers and independent
+review prompts outside the runtime package.
+
+| Work | Needed to start | First item to review | What can wait |
+| --- | --- | --- | --- |
+| Foundations and integration | A local molecular example and owner APIs | M1 context, selection and correspondence checks | A predictor or family database |
+| Direct characterization | One protein and coordinate assignments | C1 boundaries, coverage and a clipped selection | A second copy or family |
+| Families and evolution | Aligned rows and one reference | F1 counts and reference frequency | Molecular placement requires M1. F2 and F3 have separate reviews. |
+| [Folding and stability](#folding-and-stability-on-a-loaded-protein) | A loaded protein and a supplied kinetic or protection record | Map the measured residue or interval and recover the form, conditions and coverage | A family, paired ΔΔG and a new predictor can each be added independently. |
+| Variants and proteoforms | Two supplied forms | V1 identity and processing differences | V3 needs a matched endpoint and readings. V2 needs its own method review. |
+| Prediction | An agreed question and a consumer | Eligibility, baseline and independent reference for one position task | Execution requires the provider review. R1 and R2 need a separate use. |
+| Design | A scientific brief | D1 and D4 assessment of supplied proposals, including incomplete evidence | D2 needs an independent assessment and its own method review. |
+| Biotechnology | A product question and the relevant component records | D5 for a peptide in a protein reagent, D3 for specified partners | A new generator or any unrelated specialist |
+
+## First reviews
+
+**Checkout controls · 27 December 2026.** Three reviews now have
+executable starting points. Use the baseline and the additional
+interpretation separately. Keep the examples and expected answers out
+of the initial independent assessment.
+
+| Control | Reproduce | Decision still open |
 | --- | --- | --- |
-| 1A · Input agreement | Named consumer and source | Record schema, version, source rights, sample, units, occurrence semantics and explicit unsupported fields. |
-| 1B · Identity | 1A | Bind source and effective inputs, IDs, dependency references and original axes. Reject swapped payloads, duplicate IDs and conflicting maps before rendering. |
-| 1C · Persistence | 1B and admitted foundation | Implement one writer and reader for the reviewed manifest. Reopen from a relocated directory without model imports, network or external lookup. Reject modified and unsafe references. |
-| 1D · Comparison | 1C | Describe evidence routes, incompatible endpoints and unavailable context. Return a reason for every blocked interpretation. |
-| 1E · Correction | 1C and 1D | Revisit one changed structure map. Preserve the old result and independently unaffected observations. |
-| 1F · Receiving | 1B–1E | Run installed tests and documentation examples with capture off and on. Have a consumer reopen artifacts in a fresh process, record exact revisions and verify limitations. |
+| C1 and M1 | [Stored and incomplete connectivity in 181L](protein_characterization.md#start-from-a-loaded-protein) and [copy agreement in 1TCD](protein_characterization.md#inspect-a-region-in-context) | Can a reviewer explain why identical assignments can support different conclusions about a region? Does the interpretation prevent a selection or boundary error? |
+| F1 | [Reference frequencies](evidence/family_profile.md#what-was-checked) under both counting rules and [residue profiles](evidence/family_profile.md#family-and-structure-controls) | Can a scientist explain the effect of sampling in a permitted family alignment? |
+| V1 and V3 | [Declared differences and matched readings](evidence/form_review.md#compare-two-readings-with-an-archived-forecast) with an additional processing change | Can a reviewer distinguish a whole-form contrast from an effect attributed to one change? |
 
-Keep the file reader independent of Praxis. Its role in the current
-demonstration is that of a consumer. Verify that ordinary imports stay
-light and no model is fetched. A usable reader is a legitimate release
-candidate for review even when a live provider remains unavailable.
+For each case, ask an independent scientist to write an answer key
+before seeing the proposed result. Include a positive conclusion, one
+unsupported interpretation and the missing fact that would resolve it.
+Compare the steps and errors using the existing tools and the proposed
+answer. Apply the [utility criteria](validation.md#does-the-operation-help-a-scientist)
+independently and retain the decision with
+[ProteinMT #1](https://git.uibcdf.org/MolI/proteinmt/issues/1).
 
-## Phases 2 and 3 · first scientific capability
+1. **One protein.** Compare the [two 181L inputs](protein_characterization.md#start-from-a-loaded-protein)
+   and the separate capped model. Distinguish stored chemical ends from
+   biological ends. Repeat with the [two 1TCD copies](protein_characterization.md#inspect-a-region-in-context).
+   Inspect [residue accessibility](protein_characterization.md#inspect-residue-accessibility)
+   first by changing the output selection and then by extracting the
+   protein. Explain which change alters the occluding atoms.
+   [Compare neighbors and exposure](protein_characterization.md#compare-residue-environments)
+   in two Trp-Cage models with the same helix. Reverse the comparison
+   and change the cutoff independently. Repeat the 181L
+   contact query with incomplete evidence for chain continuity.
+   Compare [two loaded forms](protein_characterization.md#compare-two-loaded-forms)
+   using their own indices. Ask which regions have changed boundaries
+   despite agreement at every position in the original region.
+   Across [multiple structures](protein_characterization.md#compare-regions-across-structures),
+   ask how often the complete region recurs and which frames support
+   the answer. [Follow the residue environment](protein_characterization.md#follow-a-residue-environment-across-structures)
+   through the same series. Separate a recurring neighbor from a
+   recurring set of neighbors and from shared region membership.
+   Decide whether C1 removes a recurring error beyond what
+   MolSysMT already provides.
+2. **A family.** Use the [five-column control](protein_families_and_evolution.md#what-does-a-color-mean).
+   Hold the panel fixed while changing the reference. Then change the
+   counting rule. [Inspect the positions on a loaded system](protein_families_and_evolution.md#inspect-conserved-residues-on-a-loaded-protein).
+   Repeat with the [Pfam TIM excerpt](evidence/tim_family.md) on
+   [two copies](reference_use_cases.md#one-family-two-molecular-copies).
+   Ask a reviewer to recover the column from the deposited label on
+   each copy and explain why changing the weights changes the result.
+3. **Different forms.** Review [two forms](variants_and_proteoforms.md#observed-and-predicted-effects)
+   without measurements first. Add matched readings, then change one assay
+   condition. Recover the supported contrast and state the limit on
+   attribution. No predictive provider is needed.
 
-- **2A · Supplied family.** Review F1 with a real user. Implement only
-  the agreed descriptive statistics and mappings after checking existing
-  public tools. Require exact agreement on the [reference example](protein_families_and_evolution.md#first-worked-example)
-  and an independent projection onto an original molecular axis.
-- **2B · Inference.** Choose one A1 or A2 endpoint using applicability,
-  independent data, cost and the [provider review](engine_integration_policy.md).
-  Compare a transparent baseline, evaluate coverage and publish the
-  limitations. If no provider qualifies, preserve the negative decision.
-- **2C · Representation.** Implement R1 only if an independent consumer
-  needs it. Test unknown input symbols, truncation and mixed lengths.
-- **3A · Context.** Choose one B1/V2 endpoint. Complete the reference,
-  state, units, uncertainty and sign controls before comparing methods.
-- **3B · Generalization.** Extend to a second assay, family or representation
-  only after recording the failure modes and independent validation of the
-  first. Reassess ambiguous maps and domain exclusions.
+**Parallel design and method reviews.** Bring these examples to the
+same discussions where applicable. Keep the problem, proposed plan
+and actual observations distinct.
 
-## Phases 4 and 5 · candidate evidence and integration
+| Bring | Ask the reviewer to explain | Decision this informs |
+| --- | --- | --- |
+| A new sequence with no accession or relatives and a supplied position profile | Which positions were assessed and which have no estimate? | The minimum standalone input and coverage contract for phases 3 and 5 |
+| A [historical enzyme brief](scientific_vision.md#first-design-review), parent, two proposals and one withheld observation | Which difference is observed, predicted or confounded? Which requirement changes after disclosure? | The reference, endpoint and requirement links for phases 4 and 6 |
+| A brief without a parent and an independently supplied candidate | Which requirements make sense without a reference? | Absolute assessments in phase 6 and a distinct parentless task in phase 7 |
+| One saved PeptideMT assessment, two placements and a whole-reagent measurement | What remains supported when the whole-product measurement is withdrawn? | The [exchange with PeptideMT](integration_with_molsyssuite.md#peptide-assessments) for phase 8 |
 
-Start with D1 and a supplied candidate ledger. Review constraints and
-dispositions independently. D2 depends on a separately reviewed provider
-and resource policy. D3 adds explicit partner evidence and consumer
-receiving. Keep target-free and peptide routing controls. Review the
-[handoffs](integration_with_molsyssuite.md) before proposing any new
-shared capability.
+The [form and reagent examples](evidence/form_review.md) cover selected
+questions with synthetic readings. A real case and independent scientist
+review remain open.
+
+## Folding and stability on a loaded protein
+
+**Checkout control · 27 December 2026.** The [residue and interval
+report](folding_and_stability.md#trace-an-experiment-on-two-copies)
+connects the first three steps below in Python. The [two-copy controls](evidence/test_folding_review.py)
+use synthetic observations and a separate structural check on 1TCD.
+The supplied measurements exercise interpretation only.
+
+**Published control · 28 December 2026.** The [TC5b example](folding_and_stability.md#inspect-native-exchange-in-tc5b)
+links individual native exchange measurements to the named protons in
+1L2Y. The [assignment checks](scientific_benchmarks.md#tc5b-exchange-assignments)
+compare the source labels with BMRB assignments and PDB serials. These
+checks address correspondence and scope within one study.
+
+**Regional interpretation · 28 December 2026.** The [single-frame
+view](folding_and_stability.md#regional-scope-of-an-observation) connects
+C1 and M1 to the supplied observations on one copy. The [controls](scientific_benchmarks.md#regional-evidence-on-one-copy)
+cover repeated frames, changing selection and partial intervals. For
+independent review, ask the reader to report the regional extent and the
+groups supported by each source before opening the worked solution.
+
+**Early protection · 28 December 2026.** The [apomyoglobin control](folding_and_stability.md#inspect-early-protection-in-apomyoglobin)
+places three published amide profiles at two discrete refolding delays.
+The [checks](scientific_benchmarks.md#apomyoglobin-pulse-profiles)
+retain the difference between the assayed apo form and the oxygenated
+structure. No rate was extracted from the reported classes.
+
+**Barrier evidence · 28 December 2026.** The [TC10b case](folding_and_stability.md#inspect-reported-phi-in-tc10b)
+retains the reported Φ values, uncertainty and unresolved form metadata.
+
+**Equilibrium evidence · 28 December 2026.** The [second TC10b study](scientific_benchmarks.md#tc10b-equilibrium-energy)
+places a reported ΔΔG and its uncertainty on 2JOF. Unresolved preparation
+details limit attribution. The [bound control](../docs/cookbook/04_forms.md)
+checks normalization with complete synthetic declarations. A next
+experimental comparison needs independently documented form identities
+and an explicit uncertainty definition.
+
+**Next independent review.** Give a scientist the sources and questions
+for [TC5b](evidence/tc5b_review.md), [apomyoglobin](evidence/apomyoglobin_review.md)
+or [the two TC10b studies](evidence/tc10b_review.md)
+first. Compare the recorded answer and position map with the checkout
+report. Ask which [folding question](folding_and_stability.md#what-would-a-folding-hotspot-mean)
+each experiment can answer.
+Keep each source observation available when several records cover the
+same position. A single score would hide disagreements between endpoints.
+
+### Proposed sequence of work
+
+1. **Reuse the existing context (M1, C1, F1, F3).** Show original group
+   indices, region, exposure and recurring contacts. Where a family is
+   supplied, show the alignment column, reference frequency, consensus,
+   sample counts and exclusions. Repeat under a second sampling rule or
+   alignment and identify which conclusions change. The [checkout controls](evidence/family_profile.md#sampling-and-energy-controls)
+   use synthetic panels. The [1TCD lesson](../docs/cookbook/07_tim_family.md)
+   adds a real alignment excerpt with an independent check of residue
+   labels. Review with a scientist's own curated panel remains open.
+2. **Trace the experimental evidence (B1).** Follow the early and native
+   exchange controls with a reported Φ for a specified substitution.
+   Preserve the actual time points or window, resolution, assay,
+   construct, conditions and uncertainty. Keep early
+   protection, native protection and transition-state evidence distinct.
+   For Φ retain the perturbation, kinetic model and underlying quantities
+   when supplied. Link each covered residue to the original interval
+   and report the measurement once at its actual resolution.
+3. **Review a single substitution (B2, V1, V3).** Link the exact forms and
+   show the original and normalized [folding ΔΔG](folding_and_stability.md#free-energy-of-a-single-substitution).
+   Use folding free energy of the alternate minus that of the reference.
+   Retain units, bounds and uncertainty. Check state definitions and
+   conditions before comparing studies. Keep folded fraction, folding
+   rates, ΔTm and binding ΔΔG on separate records. Withhold attribution
+   when other differences between the forms remain unresolved.
+4. **Evaluate predictions independently (B1, V2).** Start with saved
+   predictions. Use the [method reviews below](#method-reviews) and the
+   [qualification record](validation.md#qualification-record) to decide
+   whether each method merits integration for its stated domain.
+5. **Revisit a supplied proposal (D1, D4, D5).** Link the evidence to the
+   folding or stability requirement in the brief. A later assay can revise
+   that assessment while preserving the original prediction. Check whether
+   the assay concerns the complete product, an isolated domain or a
+   peptide component. For a parentless proposal an absolute property
+   question can still be meaningful. A ΔΔG requires a specified comparison.
+
+**Acceptance for the independent review.** A reviewer can follow a
+selected group back to the original experiment, recover its measured
+proton, interval or substitution and explain one unsupported conclusion.
+Repeat with two copies, an ambiguous position and a withdrawn observation.
+Use the [worked acceptance case](scientific_benchmarks.md#folding-evidence-on-a-loaded-protein)
+as a separate regression control. Record the independent answer key
+before showing the reviewer the checkout result.
+This review can succeed before a predictor is available.
+
+### Method reviews
+
+| Question | Candidates for review | Decision evidence |
+| --- | --- | --- |
+| Where does early protection appear? | EFoldMine and compatible exchange observations such as those catalogued by Start2Fold | Check measurement resolution, training overlap, assessed coverage and precision and recall on independent proteins. |
+| Which positions have evidence for participation in the folding barrier? | Kinetic records and Φ values such as those in K-Pro, contact-network hypotheses and transition-path analyses | Compare against independently measured perturbations under a compatible kinetic model. Check uncertainty, assay selection bias and what exposure and contact count alone explain. |
+| How much does folding free energy change for a specified substitution? | First compare saved DDGun and structure-based estimates. Review FoldX, Rosetta, RaSP, ThermoMPNN, SPURS and alchemical estimates as distinct alternatives. | Use compatible independent observations and a zero-change baseline. Report signed bias, absolute error, within-protein ranking, reversal consistency and coverage. Check for shared training labels, homologs and reverse pairs. |
+
+The [source review](folding_and_stability.md#proposed-first-reviews)
+describes data limitations and dependencies. No provider has been selected.
+Use the [component responsibilities](folding_and_stability.md#responsibility-within-molsyssuite)
+throughout. ProteinMT interprets evidence for a protein form. MolSysMT
+owns reusable molecular operations, Sabueso owns retrieval and
+PyUnitWizard supplies unit conversion. Keep ensemble analysis with
+LandscapeMT and binding energetics with BindingMT.
+
+## Phase 1 · Molecular integration and characterization
+
+**M1.** Accept a native MolSysMT system and use the
+[context and selection contract](public_api_design.md#context-and-selection).
+Reuse the [public molecular operations](integration_with_molsyssuite.md#first-exchange-with-a-molecular-system).
+Check each of the following where relevant.
+
+| From | To | Check |
+| --- | --- | --- |
+| Selected positions | Complete context and requested output groups | Select groups in reverse order, repeat one and omit a middle group. Require the same underlying assignments and distinct copies. |
+| Loaded structure index | [Stored ID and associated chemical state](protein_characterization.md#trace-the-contributing-structures) | Request structures out of order and repeat one. Preserve missing and duplicate labels without reweighting a region. |
+| Reference position | MolSysMT correspondence per copy | Retain identical, substituted, ambiguous, gap and unresolved outcomes. A budget limit gives no certified pairs. |
+| Assigned group | Coordinate evidence in this system | Distinguish observed, reconstructed, unavailable and unknown origin using independent records. |
+| Family reference, when supplied | Original alignment columns | Row order preserves each reference position. Insertions remain in the table. |
+
+**C1.** Review the [region answer](protein_characterization.md#expected-answer-for-review)
+on a single protein. Ask which end is supported, clipped or unknown. Check
+two disjoint selections in the same region. Repeat with an unassigned
+position, a chain boundary and a second copy. The [loaded-system controls](protein_characterization.md#additional-controls-on-loaded-systems)
+cover automatic chain assessment. Use the [MolSysMT segment result](protein_characterization.md#receiving-molsysmt-segments)
+as the baseline for assessing the value of the protein-level comparison,
+residue environment and recurrence counts. A separately documented construct
+is still needed to assess biological boundaries. Decide whether to expose
+the proposed operation or retain the MolSysMT example.
+
+**Acceptance.** Run [M1](scientific_benchmarks.md#m1-molecular-correspondence)
+and [C1](scientific_benchmarks.md#c1-structural-regions) separately.
+Preserve the original system and distinguish a malformed selection from
+a valid request with insufficient evidence. Require no viewer, Sabueso,
+Praxis, prediction provider or family alignment for the direct review.
+
+## Phase 2 · Family analysis and molecular projection
+
+| Work | Depends on | Delivery and acceptance |
+| --- | --- | --- |
+| F1 descriptive profile | Supplied rows and reference | Reuse the [tested calculation](evidence/family_profile.md). Keep all columns, counts, missingness, ties and row identities. Reproduce the [duplicate control](reference_use_cases.md#can-a-repeated-observation-change-the-apparent-consensus) in both counting modes. Check coverage, most frequent fraction and reference frequency separately. |
+| F1 on a system | F1 and M1 | Join the result to each selected copy. Require identical statistics with and without a system. Preserve the table on an unevaluable map. Recover a displayed group, its source column and contributors. Leave unsupported placements explicit. |
+| Optional MolSysViewer example | A verified projection | Supply only eligible groups in receiving order. Recheck after reordering. Test a real zero and an unknown separately. Record Python state and browser checks separately. |
+| F2 domains | A fragment and a repeated region | Preserve alternative placements and distinguish regional support from whole-protein membership. |
+| F3 robustness | Comparable panels or alignments | [Change sampling](protein_families_and_evolution.md#check-sensitivity-to-sampling) and [alignment](protein_families_and_evolution.md#compare-panels-or-alignment-revisions) separately. Recover changed, unchanged and incomparable reference positions. Require ancestry evidence for an evolutionary conclusion. |
+
+**Current evidence · 28 December 2026.** The [synthetic controls](evidence/family_profile.md#family-and-structure-controls)
+are now paired with [eight rows of the full Pfam TIM alignment](evidence/tim_family.md).
+Both 1TCD copies recovered the expected 244 labels. Changing weights
+preserved the source rows. The optional viewer check recovered a true
+zero and omitted an unknown after reordering and restoring Python state.
+
+**Domain and alignment follow-up · 28 December 2026.** The
+[F2 and F3 study](evidence/tim_alignments.md) retains conflicting
+placements of a repeated fragment, reads back overlapping intervals
+and checks the reported Pfam span on the represented sequence of B.
+The same eight samples now have two archived multiple alignments.
+The [course](../docs/cookbook/08_domains.md) also follows a change of
+source position that leaves the letter counts unchanged.
+
+**Partial construct · 28 December 2026.** The [5IP4 study](evidence/dcx_domains.md)
+compares both annotated repeats of human doublecortin with the deposited
+construct and two chain maps. [Lesson 9](../docs/cookbook/09_doublecortin.md)
+changes only the interval source. The second Pfam interval fits in the
+construct. The UniProt interval extends three positions past its end.
+The reported coordinate omissions explain additional losses on D and E.
+
+**Next review.** Have an independent reviewer [work from the inputs](evidence/tim_family.md#before-reading-the-results)
+and repeat the exercise on their own curated family. Check why complete
+agreement can fail a coverage requirement and why the most common amino
+acid can differ from the reference. Use the [doublecortin questions](evidence/dcx_domains.md#before-opening-the-lesson)
+to check whether a reader can separate annotation boundaries, construct
+limits and represented groups. The two annotations leave physical
+boundary validation open. Browser inspection remains a separate review.
+
+**Family delivery review.** A scientist should be able to run the F1
+example in an installed environment from local inputs and explain the
+[expected table](scientific_benchmarks.md#f1-family-projection).
+Treat F2, F3 and graphical interaction as separate reviews. A new
+inference provider is unnecessary for this delivery.
+
+## Phase 3 · Functional and biophysical characterization
+
+**First A1 and A2 control · 28 December 2026.** The [experimental API](../docs/api.md#function)
+reviews a supplied claim on a source form, another construct and its
+loaded copies. [Lesson 10](../docs/cookbook/10_function.md) uses illustrative
+records and the real 5IP4 inputs. It separates explicit contradiction,
+an untested claim, uncertainty and incomplete coverage. The [local checks](optional_engine_review.md#functional-scope-follow-up)
+cover the installed package and the molecular exercise. Inference and
+independent validation remain open.
+
+**Single-sequence control · 28 December 2026.** The [profile review](../docs/api.md#single-sequence-profiles)
+retains the original axis, effective input, mask, scale and supplied
+uncertainties. [Lesson 11](../docs/cookbook/11_position_profile.md)
+checks a repeated letter without a structure, then follows an illustrative
+profile on the two 5IP4 copies. Both examples use supplied values.
+The [local checks](optional_engine_review.md#single-sequence-profile-follow-up)
+include the standalone lesson with molecular and model imports blocked.
+
+**Two measured properties · 28 December 2026.** The [comparison](../docs/api.md#compare-two-measurements)
+checks the forms, assay, endpoint definition and named experimental
+conditions. [Lesson 12](../docs/cookbook/12_properties.md) uses synthetic
+measurements to distinguish a point, a limit and an unavailable difference.
+The [B2 controls](scientific_benchmarks.md#b2-property-and-variant-comparisons)
+also check the effect of a declared error correlation. The [local checks](optional_engine_review.md#property-comparison-follow-up)
+cover the installed client and a separate run with the minimum declared
+versions of the three support libraries.
+
+- **A1 and A2.** Give a second reader the [scope questions](functional_annotation.md#review-a-supplied-claim).
+  Repeat with independently supplied records whose exact effective
+  inputs, vocabulary releases and contexts are known. Use Sabueso for
+  existing annotations and their published support.
+- **B1 and B2.** Give a second reader the [signed example](biophysical_properties.md#worked-comparison)
+  and an incompatible measurement. Repeat with independently supplied
+  readings and the original protocol. Check which conditions apply,
+  how the states were defined and whether error correlation is known.
+  For [folded fractions](biophysical_properties.md#review-observed-folding-changes),
+  review observed changes separately from conservation and from prospective
+  stability estimates. Require evidence for the specific endpoint.
+- **Single sequence.** Ask a second reader to repeat the [sequence control](scientific_benchmarks.md#single-sequence-profile).
+  Review an independently supplied method output with a documented
+  position map and score definition. Assess a method for new predictions
+  separately under phase 5.
+- **Folding evidence.** Use the [joint review](#folding-and-stability-on-a-loaded-protein)
+  to test how incomplete assay coverage limits a claim about a folding
+  nucleus. Check that the report still works without a family alignment.
+
+## Phase 4 · Variants and proteoforms
+
+**V1** requires two specified forms. Establish reference, processing,
+chemical state and correspondence using the owning tools. Exercise a
+reference mismatch and a coordinate gap. **V3** requires comparable
+observations under the phase 3 measurement definition. Recover the
+[matched contrast](variants_and_proteoforms.md#observed-and-predicted-effects),
+its limitations and an earlier forecast if available. Change the assay,
+withhold the comparator and introduce a second form difference separately.
+Verify which comparison survives and when attribution must remain open.
+
+**Folding stability.** [Check the reported difference](biophysical_properties.md#review-a-reported-folding-energy-change)
+for state direction, form order, units and censoring. Then check
+comparability of independently supplied observations, including conditions,
+state definitions and uncertainty. The two-reading controls use synthetic
+measurements. Independent study-level validation remains open.
+
+## Phase 5 · Prediction and representation
+
+| Review separately | Evidence needed to proceed | Independent check |
+| --- | --- | --- |
+| Position profile, then other A1, A2 or B1 tasks | Consumer, precise endpoint, lawful local provider, explicit limits and suitable reference data | Compare a baseline, missing coverage and an independent set. Distinguish the sequence prediction from the coordinate measurement. |
+| V2 variant prediction | V1 context and an independently defined endpoint | Compare with V3 after reserving observations from the prediction step. Check applicability, direction, uncertainty and unsupported cases. |
+| B1 folding profiles and V2 folding ΔΔG | [Separate method reviews](#method-reviews) and supplied estimates | Assess each endpoint against its own independent observations. Compare a sequence and a structure method for ΔΔG using the [review design](folding_and_stability.md#proposed-first-reviews). |
+| R1 and R2 representations | Independent consumer and a defined use for the array | Recover [token coverage](protein_representations.md#worked-position-control), then test additional value on held-out families. |
+
+Follow the [provider review](engine_integration_policy.md) and record a
+[qualification decision](validation.md#qualification-record) per method.
+A well-documented negative result concludes a review. A saved method
+output alone cannot qualify its execution or scientific performance.
+
+**Disorder · 28 December 2026.** [Lesson 13](../docs/cookbook/13_disorder.md)
+compares [archived submissions](evidence/caid_disorder.md) on a common
+reference. [Lesson 14](../docs/cookbook/14_installed_disorder.md) checks
+the [local CPU build](evidence/metapredict_check.md), the V3 checkpoint,
+two readings of 5IP4 and the U/C case. Execution is reproducible on
+this construct. The public API still handles supplied profiles only.
+
+Next, evaluate the installed revision on an independent labelled panel.
+Document potential training overlap and group related sequences before
+evaluating generalization. Reuse the paired coverage and ranking rules
+from the archival study, with explicit counts for unsupported inputs.
+Resolve model and output terms before provider adoption. Require an
+explicit source for the complete sequence if a selected molecular copy
+lacks coordinates. Recheck identity after any preprocessing.
+
+## Phase 6 · Assess supplied designs
+
+Apply the [three design questions](protein_design.md#anatomy-of-a-brief)
+to a fixed problem and two different computational plans. Check that a
+budget change alone leaves the problem intact, actual attempts retain
+their own outcomes and a new requirement revises the problem.
+
+Use [D1](scientific_benchmarks.md#d1-candidate-review) on a supplied brief
+and proposals with and without a parent. Recover ancestry when applicable,
+requirements, independent evidence, missing checks and any conflicts.
+Use [D4](protein_design.md#regional-redesign) to verify the permitted
+region, intended effect and retained properties independently. Revise a
+map and inspect only the affected assertions in this result. Repeat
+without access to any generator.
+
+## Phase 7 · Design and redesign
+
+Review D2 and D4 by task. Distinguish proposals on a supplied backbone,
+redesign of an existing protein or region and design without a parent.
+Each requires the corresponding phase 6 assessment and a separate method
+review. Check identity, origin, duplicates, failed or interrupted work and
+the case with no usable proposal. Require [independent evidence of utility](scientific_benchmarks.md#evidence-of-design-utility)
+before claiming success for any task.
+
+## Phase 8 · Complete products and collaboration
+
+- **D5.** Repeat the [three-format review](scientific_vision.md#one-purpose-three-molecular-formats)
+  with PeptideMT. Link a single isolated assessment to two placements.
+  Withdraw the product measurement, then change the brief. Check which
+  conclusions concern each component and the complete product.
+- **D3.** Review the [proposed ModelMT exchange](integration_with_molsyssuite.md#working-with-modelmt)
+  and BindingMT assessments for specified partners independently. Account
+  for shared evidence. Verify a product with no specified partner.
+  Test a second product class before generalizing a requirement.
+
+These exchanges can be checked with supplied records independently of
+phase 7. Verify one public handoff at a time with its owner.
 
 ## Done for each delivery
 
-Record the scientific question, owner, input and output contracts, failure
-cases, applicable dependencies, validation population, exact revisions
-and limitations. Add user-facing examples and reproducible positive and
-negative tests. Check installation, artifact identity, scientific attribution
-and the Recorda boundary. Name environmental gaps and what would change
-the assessment. Preserve the artifact reference needed for independent
-review and remove disposable caches after the last run.
+- State the scientific question, scope, consumer, existing tools and
+  added result. Record exact inputs and revisions, axes, units, uncertainty,
+  applicable domain, exclusions and one positive and one negative control.
+- Check the [support libraries](architecture.md#recorda-and-supporting-tools)
+  where applicable. Exercise installed examples, argument diagnostics,
+  optional dependencies, offline behavior, attribution and Recorda
+  capture. Preserve the scientific answer when optional services are absent.
+- Apply E1 and E2 to the results actually used. Reuse the
+  [revision](evidence/README.md#review-a-map-revision),
+  [index](evidence/evidence_index.md), [snapshot](evidence/snapshot.md)
+  and [correction](evidence/impact_review.md) controls when relevant.
+  Keep a new general reader, project dependency graph or evidence service
+  outside the delivery. Require a concrete scientific use for a new format.
+- Provide a runnable example, an independent review and the remaining
+  limitations. Keep executed controls, scientific qualification and
+  release decisions separate. Report each outcome to its owner.

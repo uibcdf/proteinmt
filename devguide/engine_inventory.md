@@ -7,7 +7,33 @@ The [offline study](evidence/README.md) used published DeepFRI examples and
 ProteinGym metadata. The [integration policy](engine_integration_policy.md)
 defines what a runtime evaluation must add.
 
-## Decisions for the first cycle
+## Current priority · 27 December 2026
+
+The [roadmap](roadmap.md#what-to-do-first) supersedes the order in the
+original survey. Review [structural regions](protein_characterization.md),
+family statistics and differences between supplied forms independently.
+No predictive model or export format is required. For the
+first new prediction review, consider a [single-sequence position profile](scientific_benchmarks.md#single-sequence-profile)
+once the endpoint, independent reference, consumer and rights are clear.
+The historical entries below record candidate uses at the time of review.
+Use the [capability map](scientific_capabilities.md) for current tasks.
+
+The [folding and stability review](folding_and_stability.md) adds
+candidate evidence from K-Pro and Start2Fold, early protection from
+EFoldMine, and [alternative approaches to ΔΔG](folding_and_stability.md#methods-worth-comparing).
+This is a literature comparison. No new provider or dataset was acquired.
+
+## Disorder prediction follow-up · 28 December 2026
+
+The [CAID3 comparison](evidence/caid_disorder.md) uses archived
+Metapredict-v3 and AIUPred outputs. The exact sequence check found
+a U/C difference affecting one entire profile. After the [initial review](evidence/caid_disorder.md#local-provider-decision),
+the [installed CPU check](evidence/metapredict_check.md) reproduced
+one profile from two sources of the same 5IP4 construct and verified
+the direct and FASTA behavior for U. Independent evaluation of this
+build remains open. The package has no dependency on either method.
+
+## Original first cycle · 15 December 2026
 
 1. Prioritize a verified local read of an agreed function prediction
    export. Keep the printed 1S3P example as a limited control.
@@ -20,6 +46,11 @@ defines what a runtime evaluation must add.
 4. Keep structure generation for supplied sequences in MolSysMT. Defer
    design execution, remote services and shared frameworks until the
    proposal and evidence contracts are independently reviewed.
+
+**Subsequent scope review.** Item 4 records the original proposal.
+[ModelMT is now under review](integration_with_molsyssuite.md#working-with-modelmt)
+for structure generation and assessment. The current MolSysMT reader
+retains its existing scope. No provider transfer is assumed.
 
 ## Repository survey
 
