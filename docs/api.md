@@ -321,6 +321,7 @@ follows a brief across several disclosures.
 | `pmt.biophysics.compare_properties` | Two forms and their individual `PropertyReading` records. Check [conditions, bounds and uncertainty](#compare-two-measurements) in `PropertyComparison`. |
 | `pmt.biophysics.review_folded_fraction` | A pair of forms and readings on a folded-fraction scale. Inspect the original contrast, position, `delta` and limits on attribution. |
 | `pmt.biophysics.review_folding_ddg` | Two forms and one reported energy difference. Check the [whole-form and single-substitution results](#two-interpretations-of-a-reported-folding-energy) separately. |
+| `pmt.biophysics.review_proteoform_ddg` | One `ProteoformComparison` and reviewed `FoldingDDG` records. Inspect [measurements by pair](#folding-measurements-for-a-proteoform-pair), supported substitutions, uncertainties and exclusions. |
 | `pmt.biophysics.assess_folding_evidence` | A molecular system and a reference `ProteinForm`. Supply `Protection`, `PhiObservation`, reviewed folded fractions or ΔΔG records independently. Add `structure_form` for a different preparation and `family` for context. |
 
 For `assess_folding_evidence`, use `report.for_position(i)` for the reference axis and
@@ -367,6 +368,48 @@ lookups use `reference_position`. A known position can have issues.
 Identical sequences have no substitution position, even when the
 description names a modified site. [Lesson 16](cookbook/16_pin_ww.md)
 works through that distinction on two models of Pin WW.
+
+### Folding measurements for a proteoform pair
+
+`review_proteoform_ddg(comparison, folding_ddg, *, states=None, conditions=None)`
+returns a `ProteoformDDGReview`. Supply a [comparison of complete
+forms](#compare-two-proteoforms) and a single `FoldingDDG` or iterable
+from `review_folding_ddg`. For a loaded system, use `review.folding_ddg`
+from `assess_folding_evidence` to include measurements without a site.
+
+```python
+pair = pmt.variant.compare_proteoforms(reference, alternate)
+result = pmt.biophysics.review_proteoform_ddg(pair, review.folding_ddg)
+for entry in result.entries:
+    print(entry.record.source, entry.form_issues, entry.substitution_issues)
+```
+
+The ordered forms must match in ID and all declared fields. A reversed
+pair stays separate. Optional `states` and `conditions` select exact
+study labels. Omitting either filter leaves that label unrestricted.
+Each measurement still needs both labels. Records stay separate even
+when both meet the same filters.
+
+| Attribute of the review | What it retains |
+| --- | --- |
+| `comparison` | Original sequence maps, changes, declared context and alignment limitations |
+| `entries` | One `ProteoformDDGEntry` per input occurrence in order, including saved predictions and excluded measurements |
+| `form_measurements` | Eligible original records for the two forms. Read `form_value` with `form_relation` |
+| `substitution_measurements` | Subset also supported by a complete comparison at the same single substitution. Read `value` with `relation` |
+
+Read `entry.form_issues` and `entry.substitution_issues` separately.
+An exhausted alignment budget can prevent localization while leaving
+the measurement available for the whole pair. `entry.substitution` is
+the original `SequenceChange` when the assignment succeeds, otherwise
+`None`. A bound remains a bound in either view.
+
+`entry.record` retains the source, reported units and normalized
+quantities. Check `entry.uncertainty_issues` for `missing_uncertainty`
+or `unknown_uncertainty_definition`. These concern the source record
+independently of its eligibility. A reported zero is preserved.
+The review never combines uncertainties or estimates an energy.
+[Lesson 21](cookbook/21_proteoform_ddg.md) follows the same measurement
+through a sequence comparison and two structural models.
 
 ### Energy records at one position
 

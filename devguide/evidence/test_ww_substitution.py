@@ -110,6 +110,20 @@ def test_one_contrast_survives_both_local_assignments(review):
         assert region.folding_ddg[0] is row
 
 
+def test_join_the_experimental_pair_once_across_both_models(review):
+    pair = pmt.variant.compare_proteoforms(ww.REFERENCE, ww.ALTERNATE)
+    result = pmt.biophysics.review_proteoform_ddg(pair, review.folding_ddg)
+    (entry,) = result.entries
+    assert entry.record is review.for_group(12).measured_ddg[0]
+    assert entry.substitution is pair.changes[0]
+    assert entry.substitution.reference_span == (10, 11)
+    assert entry.uncertainty_issues == ()
+    structure = pmt.variant.compare_proteoforms(ww.REFERENCE, pin_ww.STRUCTURE)
+    other = pmt.biophysics.review_proteoform_ddg(structure, review.folding_ddg)
+    assert other.entries[0].form_issues == ("different_forms",)
+    assert other.form_measurements == ()
+
+
 def test_adjacent_ambiguity_and_structure_mismatch_are_not_measurements(review):
     for position in (11, 12):
         (copy,) = review.for_position(position).placements

@@ -176,6 +176,21 @@ For a matching family reference, pass the reports as `folding_ddg` to
 Use the [joint review](folding_and_stability.md#trace-an-experiment-on-two-copies)
 with or without a family. Folded fractions remain separate in `folding`.
 
+### Review several measurements against one comparison
+
+**29 December 2026.** Use [`review_proteoform_ddg`](../docs/api.md#folding-measurements-for-a-proteoform-pair)
+after comparing the exact experimental forms. The [WW review](../docs/cookbook/21_proteoform_ddg.md)
+links each reported error to its own experimental contrast. A change
+of chemical state can support a whole-form measurement. A separate
+pair supports a single-substitution assignment on both sequence axes.
+Requiring another study's conditions removes the match. Withholding
+the position map alone preserves the whole-form result.
+
+The original `FoldingDDG` remains accessible on each entry, including
+one-sided limits and excluded records. A source can lack an uncertainty
+or its definition even when the difference is usable. A second model of
+the structure adds no independent error estimate.
+
 ## Worked comparison
 
 **Experimental operation · 28 December 2026.** Use

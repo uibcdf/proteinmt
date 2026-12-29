@@ -593,6 +593,26 @@ and the [chemical contrast](#pin-ww-and-a-change-in-chemical-state).
 Only the present case permits assignment of a folding ΔΔG to one
 substitution. Independent review of the source interpretation remains open.
 
+### Two WW pairs and one structure
+
+**Executed control · 29 December 2026.** [Lesson 21](../docs/cookbook/21_proteoform_ddg.md)
+uses the same two records in reverse study order. Select each ordered
+pair independently. Recover the Pin WW and 30g whole-form measurement
+and the 5-F minus 5 coefficient with their respective standard errors.
+Only the second pair supports a single-substitution assignment. Selecting
+the structural form as the alternate must leave both measurements out.
+
+The [pair tests](evidence/test_proteoform_measurements.py) withhold the
+map, add a processing difference and exercise a partly ambiguous repeat.
+With [TC10b](evidence/tc10b_review.md#equilibrium-review), recover the
+position and printed uncertainty while withholding both normalized
+results and any interpretation of the uncertainty as a standard error.
+The [molecular test](evidence/test_ww_substitution.py) follows one source
+through two models of 2KCF. The [core tests](../tests/test_proteoform_ddg.py)
+preserve input occurrences, bound direction and uncertainty under a
+different PyUnitWizard policy. These controls assess attribution and
+record handling. Independent validation of the assays remains open.
+
 ### Retrospective folding errors
 
 **B2 and V2 · 29 December 2026.** [Lesson 18](../docs/cookbook/18_ddg_benchmark.md)

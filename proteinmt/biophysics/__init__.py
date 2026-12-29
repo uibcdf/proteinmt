@@ -32,6 +32,11 @@ from proteinmt.biophysics._properties import (
     PropertyReading,
     compare_properties,
 )
+from proteinmt.biophysics._proteoform_ddg import (
+    ProteoformDDGEntry,
+    ProteoformDDGReview,
+    review_proteoform_ddg,
+)
 
 __all__ = [
     "AssayConditions",
@@ -50,6 +55,8 @@ __all__ = [
     "ProfileReview",
     "PropertyComparison",
     "PropertyReading",
+    "ProteoformDDGEntry",
+    "ProteoformDDGReview",
     "Protection",
     "ProtonAssignment",
     "PulseProfile",
@@ -58,4 +65,5 @@ __all__ = [
     "review_folded_fraction",
     "review_folding_ddg",
     "review_position_profile",
+    "review_proteoform_ddg",
 ]

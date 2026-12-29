@@ -416,6 +416,14 @@ comparability of independently supplied observations, including conditions,
 state definitions and uncertainty. The two-reading controls use synthetic
 measurements. Independent study-level validation remains open.
 
+**B2, V1 and V3 · 29 December 2026.** [Lesson 21](../docs/cookbook/21_proteoform_ddg.md)
+connects the complete form comparison to supplied folding measurements
+and their uncertainty definitions. [Two WW pairs](scientific_benchmarks.md#two-ww-pairs-and-one-structure)
+exercise the distinction between a measured pair and a mapped site.
+The current operation requires exact study labels when selecting by
+conditions or states. It leaves cross-study equivalence and statistical
+combination of separate reports open.
+
 ## Phase 5 · Prediction and representation
 
 | Review separately | Evidence needed to proceed | Independent check |

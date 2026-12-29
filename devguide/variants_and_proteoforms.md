@@ -62,6 +62,13 @@ refer to the same variant. Give the scientist three separate answers.
 | What effect was observed? (V3) | Interpret supplied parent and variant observations under a named readout. Retain the original measurements, paired uncertainty where available, direction, context and exclusions. | A missing comparator leaves the difference unknown. Conflicting reports keep their individual scope. |
 | What does a method predict? (V2) | For an explicit question, return the estimate, method revision, applicability, uncertainty and unassessed cases. An archived estimate keeps its original date and inputs. | A score may have no physical units. A model estimate cannot fill an empty measurement field. |
 
+**Folding measurements · 29 December 2026.** [Lesson 21](../docs/cookbook/21_proteoform_ddg.md)
+connects V1 with V3 for a reported equilibrium ΔΔG. The
+[biophysics review](biophysical_properties.md#review-several-measurements-against-one-comparison)
+keeps the uncertainty with each ordered pair. The TC10b control shows
+why a fully mapped sequence difference may still leave the measured
+form comparison unresolved.
+
 **Illustrative review.** A parent and a variant have matched readings
 of 10 and 12 on a declared scale. The observed difference is +2 under
 the alternate-minus-reference convention. An earlier estimate predicted

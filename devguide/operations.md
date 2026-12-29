@@ -184,6 +184,10 @@ and inspect individual changes supported on both sequence axes.
 The [measurement review](../docs/api.md#variant) covers one named
 dimensionless readout at a time.
 
+**Available for V3.** [Review measured folding ΔΔG by pair](../docs/api.md#folding-measurements-for-a-proteoform-pair)
+with `biophysics.review_proteoform_ddg`. Follow an individual source,
+its uncertainty and the limits on assigning it to a substitution.
+
 For a folding ΔΔG, use the V2 or V3 question with an explicit
 [state and subtraction convention](folding_and_stability.md#free-energy-of-a-single-substitution).
 Keep binding energy, folding kinetics and thermal shifts separate.

@@ -191,6 +191,14 @@ The [published tables](evidence/ddg_benchmark.md) provide a separate
 retrospective comparison keyed to archive rows. Insufficient construct
 metadata precludes presenting those rows as reviewed form pairs.
 
+**Folding measurements by pair · 29 December 2026.**
+[`biophysics.review_proteoform_ddg`](../docs/api.md#folding-measurements-for-a-proteoform-pair)
+accepts an existing comparison and the complete `folding_ddg` series
+from a molecular review or separately reviewed records. Starting from
+a particular position would lose the chemical contrast in [lesson 21](../docs/cookbook/21_proteoform_ddg.md).
+The input comparison and every record remain accessible. Whole-form and
+single-substitution views refer to the same original measurements.
+
 ### Comparing forms and reviewing a supplied proposal
 
 **29 December 2026.** [`variant.compare_proteoforms`](../docs/api.md#compare-two-proteoforms)

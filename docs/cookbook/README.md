@@ -28,6 +28,7 @@ when substituting your own inputs.
 | [18. How much does the reference matter?](18_ddg_benchmark.md) | A prediction error, paired coverage, a zero-change baseline and uncertainty across entries | Archived DDGun and DDGun3D values on S669 and S461 |
 | [19. Where did the difference occur?](19_proteoforms.md) | A deletion, an ambiguous repeat, an incomplete comparison and a chemical difference | Artificial forms and both WW studies from lessons 16 and 17 |
 | [20. Which requirements can we assess?](20_design_review.md) | The permitted region, an observed change, a saved forecast and a separate retention check | Two synthetic proposals and successive disclosures |
+| [21. Which folding measurement belongs to this pair?](21_proteoform_ddg.md) | Whole-form and single-substitution measurements, uncertainty definitions and a structural reference | Both WW studies, two models of 2KCF and a TC10b control |
 
 ## Setup
 
@@ -68,8 +69,10 @@ needs Python 3.12 or later and two local CSV files.
 
 Lessons 19 and 20 use MolSysMT with Biopython and the local form
 records from the checkout. They need no coordinate files.
+Lesson 21 uses the molecular setup, PyUnitWizard and the local 2KCF
+file from lessons 16 and 17.
 
-To check all twenty lessons in a prepared checkout, run the following
+To check all twenty-one lessons in a prepared checkout, run the following
 tests. Each lesson starts with a fresh namespace and shares variables
 between its own cells. A separate check looks for direct calls to each
 public function in the Python cells. The command register covers the
@@ -109,6 +112,7 @@ Keep an independent answer key separate from the worked lessons.
 | B2 and V2, retrospective error | [18](18_ddg_benchmark.md), [study protocol](../../devguide/evidence/ddg_benchmark.md#comparison-protocol) | Separate coverage, sample composition and revised observations with predictions held fixed. Count inverse checks separately. |
 | V1, complete forms | [19](19_proteoforms.md), [sequence controls](../../devguide/variants_and_proteoforms.md#compare-complete-sequences) | Reverse a deletion, preserve ambiguity in a repeat and recover the independently located change. |
 | D1, supplied proposals | [20](20_design_review.md), [brief and readings](../../devguide/protein_design.md#reviewing-an-enzyme-brief) | Retrieve the out-of-region change and each observation independently. Keep earlier assessments intact. |
+| V1, V3, B2 and M1, folding measurements by pair | [21](21_proteoform_ddg.md), [two WW pairs](../../devguide/scientific_benchmarks.md#two-ww-pairs-and-one-structure) | Match each energy and uncertainty to its pair. Withhold only the site assignment when the map is unavailable. |
 | B1 and B2, measured properties | [12](12_properties.md), [comparison controls](../../devguide/scientific_benchmarks.md#b2-property-and-variant-comparisons) | Name the blocking condition, preserve bounds under reversal and require a correlation before combining standard uncertainties. |
 | M1, F3, B1 and B2 together | [5](05_folding.md#test-whether-two-records-concern-the-same-change) | Keep one interval and two distinct perturbations across copies. |
 | E1 and E2, evidence changes | [6](06_evidence.md), [saved records](../../devguide/evidence/README.md) | Recover the same occurrences and revisit affected conclusions only. |

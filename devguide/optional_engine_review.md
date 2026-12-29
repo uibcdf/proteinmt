@@ -499,3 +499,23 @@ On CPython 3.12.12 and 3.14.10, isolated type inspection without site
 packages covered 21 functions, 87 records and 119 public methods or
 properties. A complete suite run and package build still require a
 coordinated Ixtlilton turn.
+
+### Folding measurements by proteoform pair
+
+**29 December 2026.** [The pair review](../docs/api.md#folding-measurements-for-a-proteoform-pair)
+consumes `ProteoformComparison` and `FoldingDDG` records. ArgDigest
+checks the input types and optional labels. MolSysMT owns the original
+maps. PyUnitWizard handles units when the original measurement is
+reviewed. [Core checks](../tests/test_proteoform_ddg.py) block both
+provider calls during the joint review and preserve limits, zeros and
+uncertainties under a non-default unit policy. No new provider, unit
+conversion or interchange format was added.
+
+With the preceding scientific pins, CPython 3.14.10 and Pytest Receptor
+1.2.2, 138 selected tests passed. They covered public imports and API
+contracts, proteoform maps, folding records and molecular reviews, the
+two WW studies, TC10b, archived energy comparisons, core cookbook
+examples, course registration and lessons 16, 17, 19 and 21. Isolated
+type inspection on CPython 3.12.12 and 3.14.10 covered 22 functions,
+89 records and 122 public methods or properties. The full suite and
+package build remain pending a coordinated Ixtlilton turn.
