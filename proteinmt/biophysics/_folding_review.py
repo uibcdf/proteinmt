@@ -18,6 +18,7 @@ from proteinmt.biophysics._positions import CopyPosition, _copy_positions
 from proteinmt.characterization import Region, RegionEnvironment
 from proteinmt.family._family_environment import (
     FamilyEnvironment,
+    FamilyPosition,
     FamilySite,
     project_family_environment,
 )
@@ -273,6 +274,7 @@ class FoldingPosition:
     folding: tuple[FoldedFractionChange, ...]
     folding_ddg: tuple[FoldingDDG, ...]
     structure_comparison: FormComparison | None = None
+    conservation: FamilyPosition | None = None
 
     def _repr_pretty_(self, printer, cycle):
         _summary(
@@ -280,6 +282,7 @@ class FoldingPosition:
             self,
             reference_position=self.reference_position,
             symbol=self.reference_symbol,
+            family_column=self.conservation.column_index if self.conservation else None,
             placements=len(self.placements),
             protection=len(self.protection),
             phi=len(self.phi),
@@ -571,9 +574,9 @@ class FoldingReview:
         return tuple(placements)
 
     def for_position(self, position: int) -> FoldingPosition:
-        """Include unsupported copies and distinguish groups outside the selection."""
+        """Keep family evidence on the complete reference independently of copy maps."""
         sequence = self.reference.sequence
-        _check_position(position, sequence)
+        conservation = self.environment.conservation_at(position)
         return FoldingPosition(
             position,
             sequence[position],
@@ -589,6 +592,7 @@ class FoldingReview:
                 if p.reference_position == position
             ),
             self.structure_comparison,
+            conservation,
         )
 
 

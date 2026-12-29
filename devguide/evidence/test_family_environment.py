@@ -202,6 +202,13 @@ def test_no_family_values_for_a_different_or_unresolved_symbol(
     excluded, neighbor = result.rows
     assert excluded.status == expected and excluded.reference_position == 4
     assert excluded.reference_frequency is excluded.column is None
+    support = result.conservation_at(4)
+    assert support.column is family.columns[4]
+    if expected == "substitution":
+        assert support.reference_frequency == 1
+    else:
+        assert support.reference_frequency is None
+        assert support.issues == ("unresolved_reference",)
     comparison = compare_conservation_profiles(
         family, family, min_observed=1, min_coverage=1
     )

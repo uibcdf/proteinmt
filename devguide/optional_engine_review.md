@@ -519,3 +519,23 @@ examples, course registration and lessons 16, 17, 19 and 21. Isolated
 type inspection on CPython 3.12.12 and 3.14.10 covered 22 functions,
 89 records and 122 public methods or properties. The full suite and
 package build remain pending a coordinated Ixtlilton turn.
+
+### Family evidence and structural copies for a measured position
+
+**29 December 2026.** The [position lookup](../docs/api.md#conservation-at-a-reference-position)
+uses the original profile, family interval and column counts. A loaded
+`FoldingReview` can now supply the records and copy maps for the
+[pair review](../docs/api.md#structural-and-family-context-for-a-measurement).
+ArgDigest checks that the complete reference forms agree. The
+[core control](../tests/test_proteoform_ddg.py) blocks new calls to
+the molecular and quantity providers while inspecting the stored
+results. The extension adds no runtime dependency or external service.
+
+Using the preceding scientific pins, CPython 3.14.10 and Pytest Receptor
+1.2.2, 157 selected tests passed. They covered public contracts, family
+profiles, fragments, sampling, projection, folding evidence, the
+proteoform review, myoglobin, both WW studies, core cookbook examples,
+course registration and lessons 5, 15, 21 and 22. Isolated type checks
+on CPython 3.12.12 and 3.14.10 resolved 22 functions, 91 records and
+128 public methods or properties. The full suite and package build
+still await a coordinated Ixtlilton turn.

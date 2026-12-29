@@ -30,6 +30,7 @@ COURSE = ROOT / "docs" / "cookbook"
         "19_proteoforms.md",
         "20_design_review.md",
         "21_proteoform_ddg.md",
+        "22_folding_context.md",
     ],
 )
 def test_checkout_lesson(lesson):

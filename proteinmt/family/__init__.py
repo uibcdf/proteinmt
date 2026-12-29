@@ -19,6 +19,7 @@ from proteinmt.family._family_comparison import (
 from proteinmt.family._family_environment import (
     ChainPlacement,
     FamilyEnvironment,
+    FamilyPosition,
     FamilySite,
     project_family_environment,
 )
@@ -42,6 +43,7 @@ __all__ = [
     "DomainMatch",
     "DomainWitness",
     "FamilyEnvironment",
+    "FamilyPosition",
     "FamilySite",
     "PositionChange",
     "PositionEstimate",

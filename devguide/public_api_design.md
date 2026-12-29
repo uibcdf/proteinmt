@@ -105,6 +105,14 @@ observation on the complete form. A residue outside the interval keeps
 its molecular context and measurements. Support for discontinuous
 intervals or inferred placement is outside this contract.
 
+**Measured position follow-up · 29 December 2026.**
+[`FamilyEnvironment.conservation_at`](../docs/api.md#conservation-at-a-reference-position)
+and `FoldingPosition.conservation` expose the original family evidence
+on the full reference, even outside the molecular selection. Passing a
+`FoldingReview` to [`review_proteoform_ddg`](../docs/api.md#structural-and-family-context-for-a-measurement)
+links one supported substitution to its family column and all copy
+outcomes. Passing the energy records alone keeps the existing behavior.
+
 ### Functional claims
 
 **28 December 2026.** The fifth namespace, `pmt.function`, opens with

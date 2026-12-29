@@ -61,6 +61,7 @@ replay the full studies from the checkout.
 | A family alignment | How common is the residue in my protein, and how does it compare with the majority? | [Change the reference](devguide/protein_families_and_evolution.md#what-does-a-color-mean) or repeat a sample below |
 | An unevenly sampled family | Does the most frequent amino acid depend on how the samples are counted? | [Compare sampling rules](#check-for-sampling-bias) |
 | A family and a loaded protein | Which residues are conserved, where are they and which have comparable folding measurements? | [Inspect conservation and folding evidence](#inspect-conservation-and-folding-evidence) |
+| A folding measurement and a family profile | Which alignment column and which copies describe this position? | [Follow a measurement across copies](docs/cookbook/22_folding_context.md) |
 | A protection interval or a reported Φ | Which copies contain the position, and which substitution was measured? | [Trace an experiment on two copies](devguide/folding_and_stability.md#trace-an-experiment-on-two-copies) |
 | An NMR exchange measurement | Which proton in the loaded structure does the measurement describe? | [Inspect the published TC5b example](devguide/folding_and_stability.md#inspect-native-exchange-in-tc5b) |
 | A measurement and several models | Which observations fall in the selected part of a particular helix in each model? | [Trace a region across models](docs/cookbook/05_folding.md#locate-measurements-within-a-region) |

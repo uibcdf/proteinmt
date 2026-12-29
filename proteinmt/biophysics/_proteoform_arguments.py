@@ -5,6 +5,7 @@ from collections.abc import Iterable, Mapping
 from argdigest import arg_digest
 
 from proteinmt._folding_evidence import FoldingDDG
+from proteinmt.biophysics._folding_review import FoldingReview
 from proteinmt.variant import ProteoformComparison, _require_text
 
 
@@ -15,6 +16,8 @@ def _comparison(value, context):
 
 
 def _records(value, context):
+    if isinstance(value, FoldingReview):
+        return value
     if isinstance(value, FoldingDDG):
         return (value,)
     if not isinstance(value, Iterable) or isinstance(value, (str, bytes, Mapping)):
@@ -39,4 +42,8 @@ def _label(value, context):
     conditions={"kind": "proteinmt", "rules": [_label]},
 )
 def proteoform_ddg_request(comparison, folding_ddg, states, conditions):
-    return folding_ddg
+    if isinstance(folding_ddg, FoldingReview):
+        if folding_ddg.reference != comparison.forms.reference:
+            raise ValueError("the loaded review must use the same reference form")
+        return folding_ddg.folding_ddg, folding_ddg
+    return folding_ddg, None

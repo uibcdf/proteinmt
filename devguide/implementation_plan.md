@@ -424,6 +424,14 @@ The current operation requires exact study labels when selecting by
 conditions or states. It leaves cross-study equivalence and statistical
 combination of separate reports open.
 
+**Family and molecular context · 29 December 2026.** [Lesson 22](../docs/cookbook/22_folding_context.md)
+links the supplied measurements to the original family columns and
+existing molecular placements. The [joint controls](scientific_benchmarks.md#family-and-structure-at-a-measured-position)
+distinguish a failed sequence comparison, an unavailable molecular map
+and partial family coverage. Independent review with a measured ΔΔG
+series, a corresponding curated family and an identified structural
+form from the same case remains open.
+
 ## Phase 5 · Prediction and representation
 
 | Review separately | Evidence needed to proceed | Independent check |

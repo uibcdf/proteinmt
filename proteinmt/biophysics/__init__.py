@@ -35,6 +35,7 @@ from proteinmt.biophysics._properties import (
 from proteinmt.biophysics._proteoform_ddg import (
     ProteoformDDGEntry,
     ProteoformDDGReview,
+    SubstitutionContext,
     review_proteoform_ddg,
 )
 
@@ -60,6 +61,7 @@ __all__ = [
     "Protection",
     "ProtonAssignment",
     "PulseProfile",
+    "SubstitutionContext",
     "assess_folding_evidence",
     "compare_properties",
     "review_folded_fraction",

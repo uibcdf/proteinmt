@@ -92,6 +92,25 @@ outside the selection. A missing index requires checking `status`.
 pair. Inspect `report.environment.for_group(16)` for the unmapped group's
 own structure. Use `site.environment` for regions, exposure and contacts.
 
+**Follow the measured pair · 29 December 2026.** Continue with the same
+`report` and `energy`. [Lesson 22](../docs/cookbook/22_folding_context.md)
+also checks the result with a partial alignment and with no family.
+
+```python
+import proteinmt as pmt
+
+pair = pmt.variant.compare_proteoforms(reference, energy.forms.alternate)
+measured = pmt.biophysics.review_proteoform_ddg(pair, report)
+context = measured.substitution_context
+assert context.conservation.column is point.conservation.column
+assert [s.group_index for s in context.selected_sites] == [5, 15]
+assert measured.substitution_measurements == (energy,)
+```
+
+Each site retains its original structural environment. Use the
+measurement tuple on `measured` for the pair. The source position
+also carries a Φ observation for a different alternate.
+
 **Count at the source.** Supply a unique source row ID within each
 endpoint. Keep the same reference form ID, sequence, background,
 processing and chemical state on every record. Keep each alternate ID

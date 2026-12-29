@@ -2,11 +2,12 @@
 
 from collections import defaultdict
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from numbers import Integral
 
 from proteinmt._display import _summary
 from proteinmt._folding_evidence import FoldedFractionChange, FoldingDDG
+from proteinmt._sequence import _check_position
 from proteinmt.characterization import (
     EnvironmentProfile,
     EnvironmentSeries,
@@ -30,6 +31,81 @@ class ChainPlacement:
     chain: ProteinPath | UnassessedChain
     positions: PositionEvidence | None
     issue: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class FamilyPosition:
+    """One complete reference position, independent of any molecular copy."""
+
+    profile: ConservationProfile = field(repr=False)
+    reference_position: int
+    reference_symbol: str
+    family_position: int | None
+
+    def _repr_pretty_(self, printer, cycle):
+        column = self.column
+        _summary(
+            printer,
+            self,
+            reference_position=self.reference_position,
+            family_position=self.family_position,
+            column=self.column_index,
+            count_by=self.profile.count_by,
+            observed=column.observed if column else None,
+            requested=column.requested if column else None,
+            reference_frequency=self.reference_frequency,
+            issues=self.issues,
+        )
+
+    @property
+    def column_index(self) -> int | None:
+        """Original alignment column, even when sample counting failed."""
+        if self.family_position is None:
+            return None
+        return self.profile.reference_columns[self.family_position]
+
+    @property
+    def column(self) -> Column | None:
+        """Counts in the requested unit, without a fallback to occurrences."""
+        index = self.column_index
+        if index is None or self.profile.columns is None:
+            return None
+        return self.profile.columns[index]
+
+    @property
+    def reference_frequency(self) -> float | None:
+        """Share of resolved observations matching the reference letter."""
+        column = self.column
+        return (
+            None
+            if column is None
+            else column._reference_frequency(self.reference_symbol)
+        )
+
+    @property
+    def issues(self) -> tuple[str, ...]:
+        """Explain absent indices, counts or a missing reference frequency."""
+        if self.family_position is None:
+            return ("outside_family_interval",)
+        reasons = []
+        if self.profile.columns is None:
+            reasons.append("sample_counts_unavailable")
+        if self.reference_symbol not in RESOLVED_SYMBOLS:
+            reasons.append("unresolved_reference")
+        return tuple(reasons)
+
+
+def _conservation_at(family, start, sequence, position):
+    if family is None or position is None:
+        return None
+    if start is None:
+        if family.reference_sequence != sequence:
+            raise ValueError("a family fragment requires an explicit family_start")
+        start = 0
+    offset = position - start
+    if not 0 <= offset < len(family.reference_columns):
+        offset = None
+    return FamilyPosition(family, position, sequence[position], offset)
 
 
 @dataclass(frozen=True, slots=True)
@@ -84,6 +160,17 @@ class FamilyEnvironment:
             if row.group_index == group_index:
                 return row
         raise ValueError("group outside the requested selection")
+
+    def conservation_at(self, position: int) -> FamilyPosition | None:
+        """Read the family at a complete sequence position, including unselected sites.
+
+        Return None only when no profile was supplied. A position beyond
+        the aligned fragment has a FamilyPosition with no column.
+        """
+        _check_position(position, self.reference_sequence)
+        return _conservation_at(
+            self.family, self.family_start, self.reference_sequence, position
+        )
 
     def for_structure(self, structure_index: int) -> tuple[FamilySite, ...]:
         """Recover the requested group order and repetitions in a loaded frame."""
@@ -256,16 +343,10 @@ def project_family_environment(
         for g in overlap:
             matches[g] = mapped.get(g, (None, placement.issue or "unpaired_group"))
 
-    frequencies = family.reference_frequencies if family is not None else None
     sites = []
     for group, row in selected.items():
         position, status = matches.get(group, (None, "outside_paths"))
-        family_position = column = None
-        if position is not None and start is not None:
-            offset = position - start
-            if 0 <= offset < len(family.reference_columns):
-                family_position = offset
-                column = family.reference_columns[offset]
+        support = _conservation_at(family, start, sequence, position)
         if position is not None and sequence[position] not in RESOLVED_SYMBOLS:
             status = "unresolved_reference"
         identical = status == "identical"
@@ -278,14 +359,12 @@ def project_family_environment(
                 molecule_index=row.molecule_index,
                 status=status,
                 reference_position=position,
-                family_position=family_position,
+                family_position=support.family_position if support else None,
                 reference_symbol=sequence[position] if position is not None else None,
-                column_index=column,
-                column=family.columns[column]
-                if identical and column is not None and family.columns is not None
-                else None,
-                reference_frequency=frequencies[column]
-                if identical and column is not None and frequencies is not None
+                column_index=support.column_index if support else None,
+                column=support.column if identical and support else None,
+                reference_frequency=support.reference_frequency
+                if identical and support
                 else None,
                 environment=series.for_group(group),
                 folding=tuple(by_position[position]) if identical else (),

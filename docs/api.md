@@ -130,6 +130,30 @@ still have both indices. A profile comparison's `for_group` returns
 `None` for a residue outside the interval. See the
 [worked myoglobin example](cookbook/15_myoglobin.md).
 
+### Conservation at a reference position
+
+`environment.conservation_at(i)` uses the zero-based position on the
+complete reference sequence. A `FoldingReview` exposes the same data
+through `review.for_position(i).conservation`. This lookup works even
+when the selection excludes the residue or a copy has an ambiguous map.
+Use `review.for_group(g)` to start at a selected, identically paired
+MolSysMT group.
+
+With no profile the result is `None`. Otherwise the returned
+`pmt.family.FamilyPosition` retains the original `profile`. Inspect its
+`reference_position`, `reference_symbol`, `family_position`, `column_index`,
+`column` and `reference_frequency`. Read `column.observed`,
+`column.requested` and `column.coverage` alongside the frequency.
+The denominator for frequency is the number of resolved observations.
+The denominator for coverage is the number of requested units in
+`profile.count_by`.
+
+| Reason in `issues` | What remains available |
+| --- | --- |
+| `outside_family_interval` | Full position and symbol, with no alignment column |
+| `sample_counts_unavailable` | Both family indices and the original `profile.issues`. Counts by occurrence remain separate |
+| `unresolved_reference` | Alignment indices and any available column counts. Reference frequency is undefined |
+
 ### Supplied domain intervals
 
 Create `DomainMatch(match_id, family_id, source, start, stop, complete=None)`.
@@ -374,8 +398,10 @@ works through that distinction on two models of Pin WW.
 `review_proteoform_ddg(comparison, folding_ddg, *, states=None, conditions=None)`
 returns a `ProteoformDDGReview`. Supply a [comparison of complete
 forms](#compare-two-proteoforms) and a single `FoldingDDG` or iterable
-from `review_folding_ddg`. For a loaded system, use `review.folding_ddg`
-from `assess_folding_evidence` to include measurements without a site.
+from `review_folding_ddg`. Pass a complete `FoldingReview` from
+`assess_folding_evidence` to reuse its structural and family context.
+Pass `review.folding_ddg` for the records alone. Both include original
+measurements without a site.
 
 ```python
 pair = pmt.variant.compare_proteoforms(reference, alternate)
@@ -396,6 +422,7 @@ when both meet the same filters.
 | `entries` | One `ProteoformDDGEntry` per input occurrence in order, including saved predictions and excluded measurements |
 | `form_measurements` | Eligible original records for the two forms. Read `form_value` with `form_relation` |
 | `substitution_measurements` | Subset also supported by a complete comparison at the same single substitution. Read `value` with `relation` |
+| `substitution_context` | One [family and structural context](#structural-and-family-context-for-a-measurement) for that substitution when a loaded review is available |
 
 Read `entry.form_issues` and `entry.substitution_issues` separately.
 An exhausted alignment budget can prevent localization while leaving
@@ -410,6 +437,37 @@ independently of its eligibility. A reported zero is preserved.
 The review never combines uncertainties or estimates an energy.
 [Lesson 21](cookbook/21_proteoform_ddg.md) follows the same measurement
 through a sequence comparison and two structural models.
+
+### Structural and family context for a measurement
+
+```python
+result = pmt.biophysics.review_proteoform_ddg(pair, review)
+context = result.substitution_context
+if context is not None:
+    print(context.substitution.reference_span, context.conservation)
+    for site in context.selected_sites:
+        print(site.group_index, site.environment.regions.counts)
+```
+
+The loaded review and the pair must have the same reference form,
+including its ID, processing and chemical state. A mismatch raises
+`ValueError`. Without a loaded review or an eligible measured
+substitution, `substitution_context` is `None`. A chemical difference
+alone can still have a measured whole-form result.
+
+`SubstitutionContext` retains one `substitution`, the [family
+position](#conservation-at-a-reference-position) in `conservation`
+and any declared `structure_comparison`. Read `placements` for every
+assessed copy, including gaps and ambiguous assignments. A known group
+index with `site=None` falls outside the selection. `selected_sites`
+contains only the selected identical matches in copy order.
+
+These sites are the original `FamilySite` records. Their observations
+can include other assays or alternate forms at the same position.
+Use `result.substitution_measurements` for the requested experimental
+pair and filters. Additional copies and frames do not increase the
+sample count or the number of experimental records.
+[Lesson 22](cookbook/22_folding_context.md) checks all three axes.
 
 ### Energy records at one position
 

@@ -5,7 +5,10 @@ from dataclasses import dataclass
 
 from proteinmt._display import _summary
 from proteinmt._folding_evidence import FoldingDDG
-from proteinmt.variant import ProteoformComparison, SequenceChange
+from proteinmt.biophysics._folding_review import FoldingReview
+from proteinmt.biophysics._positions import CopyPosition
+from proteinmt.family import FamilyPosition, FamilySite
+from proteinmt.variant import FormComparison, ProteoformComparison, SequenceChange
 
 
 @dataclass(frozen=True, slots=True)
@@ -28,6 +31,35 @@ class ProteoformDDGEntry:
 
 
 @dataclass(frozen=True, slots=True)
+class SubstitutionContext:
+    """One measured substitution on the family axis and each loaded copy."""
+
+    substitution: SequenceChange
+    conservation: FamilyPosition | None
+    placements: tuple[CopyPosition, ...]
+    structure_comparison: FormComparison | None
+
+    @property
+    def selected_sites(self) -> tuple[FamilySite, ...]:
+        """Selected, identically mapped reference residues in copy order."""
+        return tuple(
+            copy.site
+            for copy in self.placements
+            if copy.status == "identical" and copy.site is not None
+        )
+
+    def _repr_pretty_(self, printer, cycle):
+        _summary(
+            printer,
+            self,
+            reference_position=self.substitution.reference_span[0],
+            column=self.conservation.column_index if self.conservation else None,
+            copies=len(self.placements),
+            selected_sites=len(self.selected_sites),
+        )
+
+
+@dataclass(frozen=True, slots=True)
 class ProteoformDDGReview:
     """Measurements for an ordered pair, retaining every supplied occurrence."""
 
@@ -35,6 +67,7 @@ class ProteoformDDGReview:
     states: str | None
     conditions: str | None
     entries: tuple[ProteoformDDGEntry, ...]
+    substitution_context: SubstitutionContext | None = None
 
     @property
     def form_measurements(self) -> tuple[FoldingDDG, ...]:
@@ -109,15 +142,18 @@ def _entry(comparison, record, states, conditions):
 
 def review_proteoform_ddg(
     comparison: ProteoformComparison,
-    folding_ddg: FoldingDDG | Iterable[FoldingDDG],
+    folding_ddg: FoldingDDG | Iterable[FoldingDDG] | FoldingReview,
     *,
     states: str | None = None,
     conditions: str | None = None,
 ) -> ProteoformDDGReview:
     """Check reported folding measurements against the same ordered forms.
 
-    Supply the result of variant.compare_proteoforms and one or more records
-    from review_folding_ddg, or the folding_ddg tuple of a FoldingReview.
+    Supply the result of variant.compare_proteoforms and records from
+    review_folding_ddg or a FoldingReview on the same reference form.
+    With a FoldingReview, a supported measurement at a single substitution
+    also exposes the original family column and structural placements in
+    substitution_context. Pass only its folding_ddg tuple for records alone.
     Optional states and conditions select exact study labels. Omitting them
     retains eligible measurements across contexts without pooling them.
 
@@ -129,10 +165,16 @@ def review_proteoform_ddg(
     """
     from proteinmt.biophysics._proteoform_arguments import proteoform_ddg_request
 
-    records = proteoform_ddg_request(comparison, folding_ddg, states, conditions)
-    return ProteoformDDGReview(
-        comparison,
-        states,
-        conditions,
-        tuple(_entry(comparison, row, states, conditions) for row in records),
+    records, loaded = proteoform_ddg_request(
+        comparison, folding_ddg, states, conditions
     )
+    entries = tuple(_entry(comparison, row, states, conditions) for row in records)
+    context = None
+    if loaded is not None and any(entry.substitution is not None for entry in entries):
+        # A single supported change is shared by all eligible measurements.
+        (change,) = comparison.changes
+        point = loaded.for_position(change.reference_span[0])
+        context = SubstitutionContext(
+            change, point.conservation, point.placements, point.structure_comparison
+        )
+    return ProteoformDDGReview(comparison, states, conditions, entries, context)

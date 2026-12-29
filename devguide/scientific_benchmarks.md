@@ -335,6 +335,24 @@ python -m devguide.evidence.folding_example
 python -m pytest --receptor=llm devguide/evidence/test_folding_review.py devguide/evidence/test_folding_evidence.py
 ```
 
+### Family and structure at a measured position
+
+**Executed controls · 29 December 2026.** [Lesson 22](../docs/cookbook/22_folding_context.md)
+starts with an existing measurement and keeps the family sampling unit,
+structural placements and experimental records separate.
+
+| Input | Expected observation |
+| --- | --- |
+| [Two-copy panel](evidence/test_folding_review.py) | Groups 5 and 15 share the same column 6 and one ΔΔG. Weighting by stratum changes the reference frequency from 2/5 to 2/3. The Φ record concerns another pair. |
+| Limited molecular map | The comparison between experimental forms still resolves the position. Both copy maps report the cell limit. Family counts remain available at the reference. |
+| [Myoglobin](evidence/test_myoglobin_family.py) | Position 65 maps to family position 40 and column 276, with 22 matches among 124 resolved samples. Positions 9 and 142 retain the assay and structure outside the fragment. |
+| [WW forms 5 and 5-F](evidence/test_ww_substitution.py) | Group 12 has two model assignments. One coefficient and its error survive. No family profile was supplied. |
+| [Pin WW and 30g](evidence/test_pin_ww.py) | Retain the whole-form result without a substitution context. |
+
+The joint ΔΔG and family example uses synthetic records. The myoglobin
+and WW studies test complementary parts of the interpretation. None
+of these checks establishes an effect from conservation alone.
+
 ### Regional evidence on one copy
 
 **C1, M1 and B1 control · 28 December 2026.** Start with the

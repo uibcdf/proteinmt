@@ -59,6 +59,10 @@ def test_structure_is_a_different_form_and_does_not_duplicate_the_report():
     )
     assert "sequence" in review.structure_comparison.differences
     assert review.folding_ddg == (record,)
+    pair = pmt.variant.compare_proteoforms(pin_ww.REFERENCE, pin_ww.ALTERNATE)
+    joined = pmt.biophysics.review_proteoform_ddg(pair, review)
+    assert joined.form_measurements == (record,)
+    assert joined.substitution_context is None
     assert review.environment.for_group(0).status == "unpaired_group"
     site = review.environment.for_group(26)
     assert (site.group_name, site.group_id, site.status) == ("ASN", "27", "identical")

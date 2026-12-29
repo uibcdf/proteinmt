@@ -163,3 +163,80 @@ def test_no_map_for_unknown_sequence_and_no_silent_coercion_of_inputs():
     for invalid in ({"states": " "}, {"conditions": 1}):
         with pytest.raises(ValueError, match="study label"):
             b.review_proteoform_ddg(pair, row, **invalid)
+
+
+def _loaded(rows=(), family=None):
+    environment = pmt.family.FamilyEnvironment(
+        family,
+        pmt.characterization.EnvironmentSeries((), None),
+        (),
+        (),
+        (),
+        REF.sequence,
+        folding_ddg=rows,
+        family_start=0 if family else None,
+    )
+    return b.FoldingReview(REF, environment, (), ())
+
+
+def test_one_context_for_multiple_matched_measurements_and_no_selected_chain(
+    monkeypatch,
+):
+    from proteinmt import _providers
+
+    row = pmt.family.AlignedRow
+    family = pmt.family.get_conservation_profile(
+        [
+            row("r", "A-CD", "s1"),
+            row("second", "A-TD", "s2"),
+            row("copy", "A-TD", "s2"),
+        ],
+        reference="r",
+        count_by="sample",
+    )
+    first = measured()
+    second = measured(source="another", conditions="assay B", relation="<")
+    other = measured(source="another form", alternate=replace(ALT, form_id="other"))
+    loaded = _loaded((other, first, second), family)
+
+    def unexpected():
+        pytest.fail("the loaded review already contains the maps and quantities")
+
+    monkeypatch.setattr(_providers, "molecular_tools", unexpected)
+    monkeypatch.setattr(_providers, "quantities", unexpected)
+    review = b.review_proteoform_ddg(PAIR, loaded)
+    assert review.substitution_measurements == (first, second)
+    assert review.entries[0].form_issues == ("different_forms",)
+    context = review.substitution_context
+    assert isinstance(context, b.SubstitutionContext)
+    assert context.substitution is PAIR.changes[0]
+    assert context.placements == context.selected_sites == ()
+    support = context.conservation
+    assert support.profile is family
+    assert support.column is family.columns[2]
+    assert support.reference_frequency == 1 / 2
+    assert family.occurrence_columns[2].observed == 3
+    assert support == loaded.for_position(1).conservation
+    assert (
+        b.review_proteoform_ddg(PAIR, loaded.folding_ddg).substitution_context is None
+    )
+    filtered = b.review_proteoform_ddg(PAIR, loaded, conditions="assay B")
+    assert filtered.substitution_context == context
+    assert filtered.substitution_measurements == (second,)
+    absent = b.review_proteoform_ddg(PAIR, loaded, conditions="assay C")
+    assert absent.substitution_context is None and not absent.form_measurements
+
+
+def test_loaded_reference_identity_and_measurement_are_required_for_context():
+    original = measured()
+    saved = measured(source="saved", kind="prediction")
+    for records in ((), (saved,), (measured(conditions=None),)):
+        assert (
+            b.review_proteoform_ddg(PAIR, _loaded(records)).substitution_context is None
+        )
+    review = b.review_proteoform_ddg(PAIR, _loaded((original,)))
+    assert review.substitution_context.conservation is None
+    assert review.substitution_measurements == (original,)
+    unrelated = replace(_loaded(), reference=replace(REF, chemical_state="other"))
+    with pytest.raises(ValueError, match="same reference form"):
+        b.review_proteoform_ddg(PAIR, unrelated)

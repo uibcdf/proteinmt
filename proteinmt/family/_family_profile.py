@@ -68,6 +68,11 @@ class Column:
     def coverage(self) -> float:
         return self.observed / self.requested
 
+    def _reference_frequency(self, symbol: str) -> float | None:
+        if not self.observed or symbol not in RESOLVED_SYMBOLS:
+            return None
+        return self.counts[symbol] / self.observed
+
 
 @dataclass(frozen=True, slots=True)
 class SampleIssue:
@@ -173,9 +178,7 @@ class ConservationProfile:
 
     def _frequencies(self, columns):
         return tuple(
-            col.counts[symbol] / col.observed
-            if col.observed and symbol in RESOLVED_SYMBOLS
-            else None
+            col._reference_frequency(symbol)
             for col, symbol in zip(columns, self.reference_row.aligned, strict=True)
         )
 

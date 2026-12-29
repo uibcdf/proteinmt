@@ -15,8 +15,9 @@ from proteinmt.biophysics import (
     assess_folding_evidence,
     review_folded_fraction,
     review_folding_ddg,
+    review_proteoform_ddg,
 )
-from proteinmt.variant import ProteinForm, Reading, Readout
+from proteinmt.variant import ProteinForm, Reading, Readout, compare_proteoforms
 
 
 @pytest.fixture(scope="module")
@@ -163,6 +164,20 @@ def test_family_sampling_changes_only_the_family_view(system, inputs):
     )
     point = review.for_position(5)
     a, b = point.placements
+    pair = compare_proteoforms(reference, energy.forms.alternate)
+    paired = review_proteoform_ddg(pair, review)
+    context = paired.substitution_context
+    assert paired.substitution_measurements == (energy,)
+    assert context.substitution is pair.changes[0]
+    assert context.selected_sites == (a.site, b.site)
+    assert context.conservation == point.conservation
+    assert context.conservation.reference_frequency == 2 / 5
+    assert context.conservation.column is a.site.column
+    assert context.placements == point.placements
+    edge = review.for_position(6)
+    assert edge.placements[0].site is None and edge.placements[0].group_index == 6
+    assert edge.placements[1].status == "ambiguous"
+    assert edge.conservation.column is sampling.before.columns[7]
     assert a.site.column is b.site.column is sampling.before.columns[6]
     assert a.site.column.observed == a.site.column.requested == 5
     result = sampling.for_group(review.environment, 5)
@@ -173,6 +188,31 @@ def test_family_sampling_changes_only_the_family_view(system, inputs):
     assert result.after.reference_frequency == Fraction(2, 3)
     assert review.protection == (interval,) and point.phi == (phi,)
     assert point.folding_ddg == (energy,)
+
+
+def test_molecular_map_limit_preserves_the_pair_and_family_at_the_reference(
+    system, inputs
+):
+    reference, _, _, energy = inputs
+    profile = illustrative_sampling().before
+    pair = compare_proteoforms(reference, energy.forms.alternate)
+    review = assess_folding_evidence(
+        system,
+        reference,
+        molecule_type="peptide",
+        family=profile,
+        selection=[5, 15],
+        folding_ddg=[energy],
+        max_alignment_cells=1,
+    )
+    result = review_proteoform_ddg(pair, review)
+    assert result.substitution_measurements == (energy,)
+    context = result.substitution_context
+    assert context.selected_sites == ()
+    assert [copy.status for copy in context.placements] == ["alignment_cell_budget"] * 2
+    assert context.conservation.column is profile.columns[6]
+    assert review.for_group(5) is None
+    assert review.environment.for_group(5).column is None
 
 
 def test_withdrawal_and_prediction_leave_measurement_absent(report, inputs):

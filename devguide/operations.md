@@ -123,6 +123,12 @@ with `review_family_sampling`. [Compare supplied panels or alignments](protein_f
 with `compare_conservation_profiles`. Keep the raw counts and source
 positions, including when the frequencies agree.
 
+**Available on the complete reference.** Use
+[`environment.conservation_at(i)`](../docs/api.md#conservation-at-a-reference-position)
+for an original sequence position, including one outside the molecular
+selection. [Lesson 22](../docs/cookbook/22_folding_context.md) follows
+the same counts from a measured position to its copies.
+
 **Proposed membership assessment.** A future `assess_family_membership`
 needs an explicit family definition and independent evidence supporting
 the decision rule. A supplied fragment alone leaves whole-protein

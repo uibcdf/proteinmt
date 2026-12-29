@@ -96,6 +96,33 @@ def test_boundaries_exclude_flanks_without_losing_measurements(review):
     assert env.for_group(9).column_index is None
 
 
+def test_protection_and_partial_family_coverage_survive_selection(review):
+    point = review.for_group(65)
+    support = point.conservation
+    assert point.protection[0].exchange.source_label == "V66"
+    assert support.profile is review.environment.family
+    assert support.issues == ()
+    assert (
+        support.reference_position,
+        support.family_position,
+        support.column_index,
+    ) == (65, 40, 276)
+    assert support.column is point.placements[0].site.column
+    assert support.reference_frequency == 22 / 124
+    for index in (9, 142):
+        uncovered = review.for_position(index)
+        assert uncovered.protection and uncovered.conservation.issues == (
+            "outside_family_interval",
+        )
+    unselected = review.for_position(66)
+    assert unselected.placements[0].site is None
+    assert unselected.conservation.family_position == 41
+    assert (
+        unselected.conservation.column
+        is support.profile.columns[support.profile.reference_columns[41]]
+    )
+
+
 def test_comparisons_use_family_positions_and_the_full_molecular_map(review):
     env = review.environment
     comparison = pmt.family.compare_conservation_profiles(
@@ -128,4 +155,9 @@ def test_explicit_repeat_and_missing_sample_counts(system):
     selected = env.for_group(position)
     assert (selected.family_position, selected.column_index) == (0, 1)
     assert selected.column is selected.reference_frequency is None
+    missing = env.conservation_at(position)
+    assert missing.issues == ("sample_counts_unavailable",)
+    assert missing.column_index == 1 and missing.column is None
+    assert missing.reference_frequency is None
+    assert env.conservation_at(9).issues == ("outside_family_interval",)
     assert env.family.issues[0].reason == "missing_sample_id"

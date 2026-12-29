@@ -118,6 +118,16 @@ def test_join_the_experimental_pair_once_across_both_models(review):
     assert entry.substitution is pair.changes[0]
     assert entry.substitution.reference_span == (10, 11)
     assert entry.uncertainty_issues == ()
+    loaded = pmt.biophysics.review_proteoform_ddg(pair, review)
+    assert loaded.entries == result.entries and result.substitution_context is None
+    context = loaded.substitution_context
+    assert context.conservation is None and context.substitution is entry.substitution
+    assert context.structure_comparison is review.structure_comparison
+    (site,) = context.selected_sites
+    assert site is review.environment.for_group(12)
+    assert site.environment.requested == 2
+    assert site.environment.regions.counts == {"C": 1, "E": 1}
+    assert loaded.substitution_measurements == (entry.record,)
     structure = pmt.variant.compare_proteoforms(ww.REFERENCE, pin_ww.STRUCTURE)
     other = pmt.biophysics.review_proteoform_ddg(structure, review.folding_ddg)
     assert other.entries[0].form_issues == ("different_forms",)
