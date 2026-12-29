@@ -353,6 +353,18 @@ The joint ΔΔG and family example uses synthetic records. The myoglobin
 and WW studies test complementary parts of the interpretation. None
 of these checks establishes an effect from conservation alone.
 
+### Two myoglobin studies on 1MBO
+
+**Executed controls · 29 December 2026.** [Lesson 23](../docs/cookbook/23_myoglobin_contrasts.md)
+extends the preceding controls to two published thermal contrasts.
+The [source review](evidence/myoglobin_contrasts.md) distinguishes
+the directly reported values from a conditional construct map.
+The [tests](evidence/test_myoglobin_contrasts.py) follow Val66 across
+two reference positions and one family column, retain Leu149 outside
+the alignment and reject both a mismatching interval and an apo
+observation on the thermal reference. Independent sample verification
+and row-level uncertainties remain unavailable.
+
 ### Regional evidence on one copy
 
 **C1, M1 and B1 control · 28 December 2026.** Start with the

@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from math import isfinite
 from numbers import Real
 
+from proteinmt._display import _summary
 from proteinmt._measurements import _REVERSE_RELATION, _scalar_quantity
 from proteinmt._sequence import RESOLVED_SYMBOLS
 from proteinmt.variant import (
@@ -43,6 +44,17 @@ class FoldedFractionChange:
     contrast: Contrast
     reference_position: int | None
     issues: tuple[str, ...]
+
+    def _repr_pretty_(self, printer, cycle):
+        _summary(
+            printer,
+            self,
+            reference=self.forms.reference.form_id,
+            alternate=self.forms.alternate.form_id,
+            reference_position=self.reference_position,
+            delta=self.delta,
+            issues=self.issues,
+        )
 
     @property
     def forms(self) -> FormComparison:
@@ -134,6 +146,24 @@ class FoldingDDG:
     form_value: object | None = None
     form_relation: str | None = None
     form_issues: tuple[str, ...] = ()
+
+    def _repr_pretty_(self, printer, cycle):
+        _summary(
+            printer,
+            self,
+            reference=self.forms.reference.form_id,
+            alternate=self.forms.alternate.form_id,
+            kind=self.kind,
+            form_relation=self.form_relation,
+            form_value=self.form_value,
+            form_issues=self.form_issues,
+            reference_position=self.reference_position,
+            relation=self.relation,
+            value=self.value,
+            issues=self.issues,
+            uncertainty=self.uncertainty,
+            uncertainty_definition=self.uncertainty_definition,
+        )
 
     def comparison_issues(self, other: "FoldingDDG") -> tuple[str, ...]:
         """Identify barriers to comparing two single-substitution reports."""

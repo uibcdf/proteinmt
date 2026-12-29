@@ -111,6 +111,12 @@ Each site retains its original structural environment. Use the
 measurement tuple on `measured` for the pair. The source position
 also carries a Φ observation for a different alternate.
 
+**One structure, two experiments.** [Lesson 23](../docs/cookbook/23_myoglobin_contrasts.md)
+uses separate reviews for early apo protection and thermal measurements
+of ligand-bound myoglobin. Group 65 provides the common structural
+landmark. The [source notes](evidence/myoglobin_contrasts.md) explain
+which reference positions require an assumption about processing.
+
 **Count at the source.** Supply a unique source row ID within each
 endpoint. Keep the same reference form ID, sequence, background,
 processing and chemical state on every record. Keep each alternate ID

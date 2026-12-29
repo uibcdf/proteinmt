@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 from types import SimpleNamespace
-from typing import get_type_hints
+from typing import get_args, get_type_hints
 
 import pytest
 
@@ -32,8 +32,15 @@ def test_public_names_are_resolvable_and_owned_by_the_package():
         for operation in area.__all__:
             assert not operation.startswith("_")
             assert getattr(area, operation).__module__.startswith("proteinmt.")
-            if inspect.isfunction(getattr(area, operation)):
+            function = getattr(area, operation)
+            if inspect.isfunction(function):
                 assert f"`pmt.{name}.{operation}`" in reference
+                assert inspect.getdoc(function)
+                result = get_type_hints(function)["return"]
+                for report in get_args(result) or (result,):
+                    assert report.__name__ in area.__all__
+                    assert getattr(area, report.__name__) is report
+                    assert callable(report._repr_pretty_)
 
 
 def test_import_and_family_profile_need_no_optional_provider(tmp_path):
@@ -93,12 +100,13 @@ def test_annotations_identify_the_public_frame_and_observation_types():
     assert get_type_hints(b.FoldingRegion)["environment"] is c.RegionEnvironment
 
 
-def test_notebook_text_keeps_missing_values_and_frame_counts_without_expanding_rows():
-    def show(report):
-        chunks = []
-        report._repr_pretty_(SimpleNamespace(text=chunks.append), False)
-        return "".join(chunks)
+def show(report):
+    chunks = []
+    report._repr_pretty_(SimpleNamespace(text=chunks.append), False)
+    return "".join(chunks)
 
+
+def test_notebook_text_keeps_missing_values_and_frame_counts_without_expanding_rows():
     profile = pmt.family.get_conservation_profile(
         [pmt.family.AlignedRow("ref", "AC" * 100)], reference="ref", count_by="sample"
     )
@@ -114,6 +122,54 @@ def test_notebook_text_keeps_missing_values_and_frame_counts_without_expanding_r
     assert "frames=2, distinct_structures=1" in show(series)
     assert "requested=1, observed=0" in show(series.for_group(1))
     assert frame.for_group(1).issue == "unassigned"
+
+
+def test_notebook_form_summaries_distinguish_missing_readings_from_zero_change():
+    v = pmt.variant
+    left = v.ProteinForm("first", "AC" * 200, "control", "intact", "apo")
+    right = v.ProteinForm("second", "AS" + "AC" * 199, "control", "intact", "apo")
+    readout = v.Readout("test", "folded_fraction", "same", "fraction")
+    reading = v.Reading("a", "first", readout, 0.5, None)
+    contrast = v.review_contrast(
+        left, right, readout=readout, reference_reading=reading, alternate_reading=None
+    )
+    change = pmt.biophysics.review_folded_fraction(
+        left,
+        right,
+        readout=readout,
+        reference_reading=reading,
+        alternate_reading=v.Reading("b", "second", readout, 0.5, None),
+    )
+    for result in (contrast.forms, contrast.alternate, contrast, change):
+        assert "ACAC" not in show(result) and "ACAC" in repr(result)
+    assert "differences=('sequence',)" in show(contrast.forms)
+    assert "value=None" in show(contrast.alternate)
+    assert "difference=None" in show(contrast)
+    assert "alternate_issues=('missing_reading',)" in show(contrast)
+    assert "agreement=None" in show(contrast)
+    assert "reference_position=1" in show(change) and "delta=0.0" in show(change)
+
+
+def test_notebook_energy_retains_the_bound_and_distinguishes_form_and_site():
+    pytest.importorskip("pyunitwizard")
+    v = pmt.variant
+    row = pmt.biophysics.review_folding_ddg(
+        v.ProteinForm("first", "AC", "control", "intact", "apo"),
+        v.ProteinForm("second", "AC", "control", "intact", "holo"),
+        source="control",
+        kind="measurement",
+        states="F, U",
+        conditions="test",
+        process="unfolding",
+        order="alternate_minus_reference",
+        value="-1 kcal/mol",
+        relation="<",
+    )
+    text = show(row)
+    assert "ProteinForm(" not in text and "kind='measurement'" in text
+    assert "form_relation='>'" in text and f"form_value={row.form_value!r}" in text
+    assert "relation=None, value=None" in text and "different_chemical_state" in text
+    assert "uncertainty=None" in text and row.reported_relation == "<"
 
 
 def test_empty_environment_series_has_no_implicit_structure():

@@ -44,6 +44,17 @@ class ProteinForm:
     processing: str | None
     chemical_state: str | None
 
+    def _repr_pretty_(self, printer, cycle):
+        _summary(
+            printer,
+            self,
+            form_id=self.form_id,
+            length=None if self.sequence is None else len(self.sequence),
+            background=self.background,
+            processing=self.processing,
+            chemical_state=self.chemical_state,
+        )
+
     def __post_init__(self):
         _require_text("form_id", self.form_id)
         for name in _FORM_FIELDS:
@@ -57,6 +68,16 @@ class FormComparison:
     alternate: ProteinForm
     differences: tuple[str, ...]
     unresolved: tuple[str, ...]
+
+    def _repr_pretty_(self, printer, cycle):
+        _summary(
+            printer,
+            self,
+            reference=self.reference.form_id,
+            alternate=self.alternate.form_id,
+            differences=self.differences,
+            unresolved=self.unresolved,
+        )
 
     @property
     def sequence_only_issues(self) -> tuple[str, ...]:
@@ -334,6 +355,16 @@ class Observation:
     reading: Reading | None
     issues: tuple[str, ...]
 
+    def _repr_pretty_(self, printer, cycle):
+        _summary(
+            printer,
+            self,
+            form=self.form.form_id,
+            endpoint=self.readout.endpoint,
+            value=self.value,
+            issues=self.issues,
+        )
+
     @property
     def value(self):
         return None if self.issues else self.reading.value
@@ -365,6 +396,20 @@ class Contrast:
     difference: float | None
     forecast: Forecast | None
     forecast_issues: tuple[str, ...]
+
+    def _repr_pretty_(self, printer, cycle):
+        _summary(
+            printer,
+            self,
+            reference=self.forms.reference.form_id,
+            alternate=self.forms.alternate.form_id,
+            endpoint=self.reference.readout.endpoint,
+            difference=self.difference,
+            reference_issues=self.reference.issues,
+            alternate_issues=self.alternate.issues,
+            agreement=self.agreement,
+            forecast_issues=self.forecast_issues,
+        )
 
     @property
     def agreement(self) -> bool | None:

@@ -4,8 +4,10 @@ Use `import proteinmt as pmt`. The six namespaces below are public
 and experimental. Import the record types from the same namespaces.
 Use `help(pmt.biophysics.assess_folding_evidence)` or the corresponding
 function for full parameter names and defaults. In IPython and Jupyter,
-large reports show a short summary. Inspect the attributes for all
-observations and reasons for missing values. The [cookbook](cookbook/README.md)
+evaluate a result on its own line for a short summary. For example,
+`review.entries` shows why specific comparisons were excluded.
+Read `review.entries[0].record` for the energy and its relation.
+Use `repr(result)` for the ordinary Python representation. The [cookbook](cookbook/README.md)
 includes an executable call to each public function.
 
 ## Characterization
@@ -468,6 +470,10 @@ Use `result.substitution_measurements` for the requested experimental
 pair and filters. Additional copies and frames do not increase the
 sample count or the number of experimental records.
 [Lesson 22](cookbook/22_folding_context.md) checks all three axes.
+[Lesson 23](cookbook/23_myoglobin_contrasts.md) compares two studies
+of myoglobin. Each has its own `FoldingReview` on the same loaded
+system. The same group can have different `reference_position` values
+when the experimental sequences differ.
 
 ### Energy records at one position
 

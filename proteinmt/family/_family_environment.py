@@ -128,6 +128,23 @@ class FamilySite:
     folding_ddg: tuple[FoldingDDG, ...] = ()
     family_position: int | None = None
 
+    def _repr_pretty_(self, printer, cycle):
+        _summary(
+            printer,
+            self,
+            group_index=self.group_index,
+            group_id=self.group_id,
+            group_name=self.group_name,
+            chain_index=self.chain_index,
+            status=self.status,
+            reference_position=self.reference_position,
+            family_position=self.family_position,
+            column_index=self.column_index,
+            reference_frequency=self.reference_frequency,
+            folding=len(self.folding),
+            folding_ddg=len(self.folding_ddg),
+        )
+
 
 @dataclass(frozen=True, slots=True)
 class FamilyEnvironment:

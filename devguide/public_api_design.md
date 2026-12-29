@@ -8,6 +8,12 @@ supplies runnable examples. This document also records future questions.
 
 ## Public API audit
 
+**Follow-up · 29 December 2026.** The [six-namespace review](notebook_review.md)
+tracks 78 calls across all 22 functions and follows one measurement into
+its supporting records. Ten additional IPython summaries expose form
+identity, exclusions and position mappings. The existing functions and
+record attributes remain the route to the complete data.
+
 **Local review · 28 December 2026.** At the time of the audit the
 working tree exposed 15 functions and 59 record types across four namespaces.
 The audit used

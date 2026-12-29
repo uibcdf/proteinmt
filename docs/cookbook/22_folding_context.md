@@ -187,3 +187,5 @@ assert record.uncertainty_definition == "standard error of the fitted coefficien
 
 The assignment varies across the two structural models. The original
 coefficient and its standard error still describe one experiment.
+
+[Next, compare two myoglobin studies on one structure](23_myoglobin_contrasts.md).

@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 
+from proteinmt._display import _summary
 from proteinmt._sequence import RESOLVED_SYMBOLS
 from proteinmt.family._family_environment import FamilySite, _check_chain_axis
 
@@ -14,6 +15,16 @@ class CopyPosition:
     status: str
     group_index: int | None
     site: FamilySite | None
+
+    def _repr_pretty_(self, printer, cycle):
+        _summary(
+            printer,
+            self,
+            chain_index=self.chain_index,
+            status=self.status,
+            group_index=self.group_index,
+            selected=self.site is not None,
+        )
 
 
 def _copy_positions(environment, position):

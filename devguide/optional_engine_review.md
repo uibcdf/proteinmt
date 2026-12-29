@@ -539,3 +539,23 @@ course registration and lessons 5, 15, 21 and 22. Isolated type checks
 on CPython 3.12.12 and 3.14.10 resolved 22 functions, 91 records and
 128 public methods or properties. The full suite and package build
 still await a coordinated Ixtlilton turn.
+
+### Two myoglobin studies and notebook inspection
+
+**29 December 2026.** [Lesson 23](../docs/cookbook/23_myoglobin_contrasts.md)
+reuses the verified structure and alignment. MolSysMT supplies molecular
+context and sequence correspondence. PyUnitWizard converts the two
+reported quantities. The [input fixture](evidence/myoglobin_contrasts.py)
+keeps the construct assumption local to the study. The [notebook review](notebook_review.md)
+uses IPython 9.18.1 as an external reader. The package retains its existing
+dependencies and ordinary Python representations.
+
+With the preceding pins on CPython 3.14.10 and Pytest Receptor 1.2.2,
+253 selected tests passed, including all 23 lessons, public contracts,
+forms, family evidence, folding, design interpretation and the myoglobin
+and WW controls. The IPython sample reproduced 78 direct calls with
+networking and model imports blocked. Isolated type checks on CPython
+3.12.12 and 3.14.10 resolved 22 functions, 91 records and 128 public
+methods or properties. The complete suite and package build remain
+pending a coordinated Ixtlilton turn under
+[ProteinMT #1](https://git.uibcdf.org/MolI/proteinmt/issues/1).

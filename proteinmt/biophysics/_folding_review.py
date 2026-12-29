@@ -120,6 +120,20 @@ class Protection:
     uncertainty: str | None = None
     exchange: ExchangeMeasurement | PulseProfile | None = None
 
+    def _repr_pretty_(self, printer, cycle):
+        _summary(
+            printer,
+            self,
+            source=self.source,
+            reference=self.reference.form_id,
+            first=self.first,
+            last=self.last,
+            phase=self.phase,
+            resolution=self.resolution,
+            result=self.result,
+            uncertainty=self.uncertainty,
+        )
+
     def __post_init__(self):
         _check_reference(self.reference)
         _require_text("source", self.source)

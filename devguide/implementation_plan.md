@@ -36,6 +36,12 @@ review focused on a protein loaded in MolSysMT. Ask the reader to find
 a residue, its full region, a missing assignment and the source frames
 behind a contact before introducing family or folding evidence.
 
+**Notebook follow-up · 29 December 2026.** The [current review](notebook_review.md)
+exercises all 22 public functions across six namespaces. The next
+interface decision needs a reader's account of where they lost track
+of a group, sample, sequence position or observation. Start with
+the molecular questions above, then try the [myoglobin case](evidence/myoglobin_contrasts.md#before-reading-the-results).
+
 ## Work that can proceed in parallel
 
 Each line has its own dependency. A missing resource blocks only work
@@ -431,6 +437,15 @@ distinguish a failed sequence comparison, an unavailable molecular map
 and partial family coverage. Independent review with a measured ΔΔG
 series, a corresponding curated family and an identified structural
 form from the same case remains open.
+
+**Two studies on one structure · 29 December 2026.** [Lesson 23](../docs/cookbook/23_myoglobin_contrasts.md)
+combines two published thermal contrasts, early protection, a curated
+alignment excerpt and 1MBO. The [source review](evidence/myoglobin_contrasts.md)
+records a conditional assignment for the recombinant samples. The next
+scientific check needs independently documented sample sequences and
+processing, row-specific uncertainty and a family reference that can
+be placed on the experimental form. Keep the present case as a control
+for missing information and different chemical states.
 
 ## Phase 5 · Prediction and representation
 

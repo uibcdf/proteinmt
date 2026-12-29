@@ -20,6 +20,19 @@ class ProteoformDDGEntry:
     substitution_issues: tuple[str, ...]
     substitution: SequenceChange | None
 
+    def _repr_pretty_(self, printer, cycle):
+        _summary(
+            printer,
+            self,
+            source=self.record.source,
+            reference=self.record.forms.reference.form_id,
+            alternate=self.record.forms.alternate.form_id,
+            kind=self.record.kind,
+            form_issues=self.form_issues,
+            substitution_issues=self.substitution_issues,
+            uncertainty_issues=self.uncertainty_issues,
+        )
+
     @property
     def uncertainty_issues(self) -> tuple[str, ...]:
         """Describe missing uncertainty information independently of the value."""
