@@ -1,0 +1,18 @@
+channels:
+  - uibcdf
+  - conda-forge
+dependencies:
+  - python=3.14
+  - pip
+  - setuptools >=77.0.3
+  - versioningit
+  - wheel
+  - argdigest >=0.17.1
+  - depdigest >=0.12.0
+  - pyunitwizard >=0.29.5
+  - molsysmt >=0.25.0
+  - mdtraj >=1.11.0
+  - biopython >=1.80
+  - pytest >=8
+  - pytest-receptor ==1.2.2
+  - ruff ==0.16.5

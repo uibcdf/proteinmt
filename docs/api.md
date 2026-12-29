@@ -1,0 +1,387 @@
+# ProteinMT Python API
+
+Use `import proteinmt as pmt`. The five namespaces below are public
+and experimental. Import the record types from the same namespaces.
+Use `help(pmt.biophysics.assess_folding_evidence)` or the corresponding
+function for full parameter names and defaults. In IPython and Jupyter,
+large reports show a short summary. Inspect the attributes for all
+observations and reasons for missing values. The [cookbook](cookbook/README.md)
+includes an executable call to each public function.
+
+## Characterization
+
+Pass a loaded MolSysMT system as the first argument. Selections specify
+the groups to show. Calculations use the surrounding system. A protein
+group is a residue. `group_index` is zero-based and local to the input.
+Keep the deposited `group_id` as a label.
+
+| Function | Input and result |
+| --- | --- |
+| `pmt.characterization.get_structural_regions` | One system. Inspect `regions`, `requested_positions` and `backbone`. Regions retain their full extent, overlap and boundary evidence. |
+| `pmt.characterization.get_residue_environment` | One system. Inspect `rows` for exposure and coverage, and set `contact_threshold="4 angstroms"` to include neighbors. |
+| `pmt.characterization.compare_structural_regions` | Query and reference systems. Choose one chain per side. `for_group(i)` distinguishes changes of assignment, extent and unresolved correspondence. |
+| `pmt.characterization.compare_residue_environments` | Query and reference systems, `selection` and a length threshold. Compare contacts and exposure. Set `with_distances=True` for pair distances. |
+| `pmt.characterization.compare_assignments` | An existing region report and a `PositionEvidence` from a MolSysMT correspondence report. Supply `reference_report` for a second system. Inspect matching, differing and unpaired groups. |
+
+For the two getters, `structure_index` selects one frame, defaulting to
+0. `structure_indices` requests a series, including for a single item.
+Supply only one of these arguments. Regions default to all groups.
+Environments default to amino acids of the chosen `molecule_type`.
+An explicit selection can retain other groups with their issues.
+Use `series.frames` for requested order, `series.for_group(i)` for an
+unweighted summary over distinct indices. For either comparison, the
+first system is the query. Each system has its own chain and structure
+indices. Either single-frame argument set to `None` selects frame 0
+on that side, even when both systems are the same object.
+
+### Look up one residue
+
+Pass the original **query group index** to `for_group(i)`. For example,
+after `selection=[9, 4, 9]` use `for_group(4)` to inspect the second row.
+Repetitions stay in the ordered result. A lookup reuses existing data.
+
+| Result | `for_group(i)` returns | Inspect |
+| --- | --- | --- |
+| `RegionReport` | `RegionObservation` | `region` with its complete extent, or `issue` such as `unassessed_chain` |
+| `EnvironmentReport` | `ResidueEnvironment` | `sasa`, `neighbors`, coverage and issues. Use `report.frame.for_group(i)` for the region observation. |
+| `RegionSeries` | `RegionProfile` | `counts`, `coverage` and `extents` for one chemical state |
+| `EnvironmentSeries` | `EnvironmentProfile` | `observations`, `sasa` and `contacts`. Use `series.frames[k].for_group(i)` for one requested frame. |
+| `RegionComparison` | `RegionMatch` or `None` | `differences` and `issues`. A group on the query chain can lack a region. |
+| `EnvironmentComparison` | `ResidueChange` | `query`, `reference`, `delta_sasa`, `contacts` and `issue` |
+
+Boolean and noninteger lookups raise `TypeError`. A group outside
+the requested selection or query chain raises `ValueError`, even if
+it contributed to the surrounding context. In a series, a group
+selected on some frames has `not_selected` entries on the others.
+If several chemical states occur, pass `chemical_state_index` to
+`series.for_group`. See [regions](cookbook/01_regions.md) and
+[models](cookbook/02_models.md).
+
+### Inspect one region in one structure
+
+Call `report.region_for_group(i)` on the result of
+`get_residue_environment`. For a series with several distinct structures,
+choose the loaded frame explicitly using
+`series.region_for_group(i, structure_index=j)`. A series of repeated
+requests for a single index needs no further choice.
+
+| `RegionEnvironment` field | Meaning |
+| --- | --- |
+| `anchor` | The original selected `ResidueEnvironment`, including its area and neighbors when available. |
+| `region` | The supported region. Check `groups`, `overlap`, `bounded` and the two boundaries. |
+| `rows` | All residues in the supported region in path order, once each. The full context may include residues omitted from the selection. |
+| `issue` | If the region is unavailable, this explains why `region` is `None` and `rows` is empty. Check the anchor's own coverage separately. |
+| `structure_index`, `structure_id`, `chemical_state_index`, `context`, `contact_threshold` | Original frame, optional label, state, area calculation context and contact cutoff. Physical quantities keep their units. |
+
+On a region or environment series, `for_structure(j)` returns the original
+frame report. With `structure_indices=[2, 0, 2]`, `for_structure(0)` is
+`frames[1]`. A missing index or a group outside the chosen frame's
+selection raises `ValueError`. Boolean and noninteger indices raise
+`TypeError`. These methods read the existing reports. See the
+[worked profile](cookbook/02_models.md#inspect-the-region-around-one-residue).
+
+## Family
+
+| Function | Input and result |
+| --- | --- |
+| `pmt.family.get_conservation_profile` | Supply aligned `AlignedRow(occurrence_id, aligned, sample_id)` records and `reference` naming one occurrence. Inspect columns, counts, coverage, `reference_columns` and `reference_frequencies`. |
+| `pmt.family.review_family_sampling` | A sample-counted profile and a mapping from sample ID to stratum. Inspect `for_position(i)` before and after giving each stratum equal weight. |
+| `pmt.family.compare_conservation_profiles` | Two profiles sharing the ungapped reference. Inspect changed frequencies and contributing source positions. |
+| `pmt.family.project_family_environment` | A loaded system and a profile, or `None` with `reference_sequence`. Inspect `placements` and `for_group(i)`. Only identical matches receive column values. |
+| `pmt.family.assess_domain_architecture` | A `pmt.variant.ProteinForm` and supplied `DomainMatch` records. Inspect `assessments`, `ordered`, `coverage`, `for_family(id)`, `for_position(i)` or `for_group(environment, group_index)`. |
+
+Each column index and ungapped reference position starts at zero.
+The last two axes can diverge at an insertion. Use `count_by="sample"`
+when the sampling IDs are known. Set explicit `min_observed` and
+`min_coverage` for sampling and profile comparisons. See the
+[family lesson](cookbook/03_family.md) and [Pfam on two copies of 1TCD](cookbook/07_tim_family.md).
+
+Use `profile.source_positions(column_index)` to recover the zero-based
+position within each ungapped occurrence. Gaps return `None` and
+unresolved letters retain their place. When comparing alignments,
+`review.changed_occurrences(position)` reports changed contributors
+even when the letter counts agree.
+
+### Supplied domain intervals
+
+Create `DomainMatch(match_id, family_id, source, start, stop, complete=None)`.
+Use a distinct match ID per observation, a versioned family label and
+a source `ProteinForm`. Both forms need exact ungapped uppercase sequences.
+The interval is zero-based and excludes `stop`. Record `complete=True`
+only if the source explicitly identifies a complete domain.
+
+MolSysMT aligns the complete forms and checks agreement for each source
+interval using its default scoring. Optional `max_alignments` and
+`max_alignment_cells` apply per match. `DomainAssessment.witnesses` holds
+the maps examined as evidence of agreement or conflict. Two conflicting
+maps need not exhaust the alternatives. An unfinished search can retain
+a witness. Only `agreed` assessments supply `covered_positions` and
+`interval_coverage`, using identical, resolved pairs.
+
+`ordered` lists supported matches by their first covered position.
+`coverage` measures their union on the subject. It is `None` if no map
+was agreed. `scope` describes a single supplied match. Only an explicitly
+complete match covering its entire interval and the entire subject can
+have `whole_form` scope. This operation makes no family assignment.
+
+Use a projection on the exact subject sequence. With a family profile,
+its reference occurrence ID must also match `subject.form_id`.
+`for_group` returns `None` if the position is unresolved and an empty
+tuple if a mapped position has no supported match. See
+[domain and alignment controls](cookbook/08_domains.md).
+
+### Domain coverage on a chain
+
+`architecture.for_chain(environment, chain_index)` returns one
+`pmt.family.DomainCoverage` per supplied match, in input order. Use
+the original integer chain index from `environment.for_group(i)`.
+The projection must include exactly one placement for that chain.
+The calculation reads the complete stored map, even if the display
+selection contains only one residue.
+
+| Attribute | Meaning |
+| --- | --- |
+| `interval_length` | Length of the supplied annotation on its source. |
+| `subject_count` | Resolved identities on the subject form. |
+| `represented_count` and `represented_groups` | Identities also paired identically on this chain, with original molecular group indices in subject order. |
+| `gap_positions` | Zero-based positions supported on the subject but always aligned to a gap in this chain. |
+| `assessment` and `placement` | Original interval and chain reports, including status, witnesses and reasons for stopping. |
+
+A failed interval comparison leaves both counts unknown. A failed chain
+comparison leaves the subject count intact. An evaluated map can give
+zero supported identities. Ambiguities and substitutions contribute to
+neither the represented groups nor the gap list. These are sequence
+correspondences. Coordinate origin requires separate evidence. See the
+[5IP4 exercise](cookbook/09_doublecortin.md).
+
+## Function
+
+`pmt.function.assess_functional_annotation` takes a subject `ProteinForm`,
+one `FunctionalHypothesis` and an optional iterable of `FunctionalEvidence`.
+It returns a `FunctionalAssessment`. [Lesson 10](cookbook/10_function.md)
+reviews one original claim on a fragment and two molecular copies.
+
+### Describe the source
+
+- `FunctionalHypothesis(source, term_id, vocabulary_release, context, interval=None)`
+  names the original `ProteinForm`, a term, its versioned label space and
+  a context identifier covering relevant conditions and organism. Use
+  `None` for unknown release or context. The default scope is the whole
+  form. An explicit `(start, stop)` is a nonempty zero-based interval
+  excluding `stop`. A region and a whole-form claim remain distinct even
+  if their bounds agree. Both forms require ungapped uppercase sequences.
+- `FunctionalEvidence(evidence_id, hypothesis, method, input_id, outcome,
+  reported_score=None, threshold=None)` describes one original observation.
+  Attach its own hypothesis. Use the original occurrence ID, including
+  for a local copy, a method with its revision when known and an identifier
+  for the effective input. Use `None` when that input is unknown. Keep
+  the printed score and cutoff as text. A `score_only` record requires
+  the score. ProteinMT applies no numerical cutoff.
+
+Each `EvidenceReview` in `rows` retains the original `evidence` in input
+order. Its `issues` name differing fields or missing context, release or
+input. Only rows with no issues contribute a direction. The call rejects
+duplicate observation IDs and inconsistent descriptions under one form ID.
+The caller supplies these identifiers and the evidence direction. The
+operation performs no lookup, ontology expansion or score calibration.
+
+### Read the evidence separately from the map
+
+| `source_status` | Meaning within the supplied records |
+| --- | --- |
+| `supported` or `contradicted` | The only explicit direction for the exact claim is `supports` or `contradicts`, respectively. |
+| `conflicting` | Both directions occur. Repeated support cannot outweigh a contradiction. |
+| `unresolved` | No comparable direction. The result depends on missing metadata or only `score_only`, `below_cutoff`, `unreported` or `unavailable` records remain. |
+| `untested` | No record addresses the question, or the eligible records say `outside_vocabulary`. |
+
+`subject_status` repeats this balance only on the declared source form.
+For another form it is `None`, even with complete sequence agreement.
+Read `form_comparison` for differences and unresolved facts. To review
+evidence for the other form directly, ask a question naming that form.
+
+On the source itself, `mapping` and `form_comparison` are `None`. No
+molecular provider is needed. Between forms, `mapping` is an
+`AnnotationMapping` with the [same MolSysMT search limits and witnesses](#supplied-domain-intervals)
+as a domain review. `mapping.status` concerns alignment agreement.
+`covered_positions` lists resolved identities on the subject and
+`interval_coverage` divides their count by the source interval length.
+An inconclusive map leaves both values unknown.
+
+Use `for_chain(projection, chain_index)` with a `FamilyEnvironment` on
+the subject. A family alignment is optional. The returned `FunctionalCoverage`
+has the [same fields and axes as domain coverage](#domain-coverage-on-a-chain)
+and retains the original assessment. Multiple copies add no observations.
+
+## Variant
+
+| Function | Input and result |
+| --- | --- |
+| `pmt.variant.compare_forms` | Two `ProteinForm` records. Inspect `differences` and `unresolved` separately for sequence, background, processing and chemical state. |
+| `pmt.variant.review_observation` | One form, a `Readout` and a `Reading` or `None`. Inspect the usable value and any issues. |
+| `pmt.variant.review_contrast` | Reference and alternate forms, readout, both readings and optionally a saved `Forecast`. Inspect `difference` and `agreement` independently. |
+
+Record a distinct identifier for each form. The reported difference
+is alternate minus reference for a matched endpoint. The [forms
+lesson](cookbook/04_forms.md) illustrates missing and mismatched readings.
+
+## Biophysics
+
+| Function | Input and result |
+| --- | --- |
+| `pmt.biophysics.review_position_profile` | One exact sequence and a supplied `PositionProfile`. Inspect [original positions, coverage and placements](#single-sequence-profiles) with `ProfileReview`. |
+| `pmt.biophysics.compare_properties` | Two forms and their individual `PropertyReading` records. Check [conditions, bounds and uncertainty](#compare-two-measurements) in `PropertyComparison`. |
+| `pmt.biophysics.review_folded_fraction` | A pair of forms and readings on a folded-fraction scale. Inspect the original contrast, position, `delta` and limits on attribution. |
+| `pmt.biophysics.review_folding_ddg` | Two forms and one supplied energy report. Keep `reported_value` and `reported_relation`. If `issues` is empty, read `value` in kJ/mol with `relation` for folding, alternate minus reference. |
+| `pmt.biophysics.assess_folding_evidence` | A molecular system and a reference `ProteinForm`. Supply `Protection`, `PhiObservation`, reviewed folded fractions or ΔΔG records independently. Add `structure_form` for a different preparation and `family` for context. |
+
+For `assess_folding_evidence`, use `report.for_position(i)` for the reference axis and
+`report.for_group(g)` for a selected group. Inspect `report.environment`
+for groups without a supported match. `point.phi` retains all supplied
+records at that position. `point.measured_phi` requires a resolved
+contrast, measurement and kinetic context. `point.predicted_phi`
+contains supplied predictions. The [folding lesson](cookbook/05_folding.md)
+shows how to distinguish missing observations, reported zeros and
+incomplete attribution. A [reported energy](cookbook/05_folding.md#trace-a-reported-equilibrium-energy)
+can have a known position and a printed uncertainty even when `value`
+is withheld. Check `uncertainty_definition` before interpreting the ± term.
+
+### Compare two measurements
+
+`compare_properties(reference, alternate, *, reference_reading,
+alternate_reading, order="alternate_minus_reference", correlation=None)`
+compares one measured scalar on each of two distinct `ProteinForm`
+records. Use PyUnitWizard for physical quantities. [Lesson 12](cookbook/12_properties.md)
+shows how to interpret an excluded comparison and a censored result.
+
+Build each `PropertyReading` with keyword arguments. Supply its original
+`form`, a distinct `source` observation ID, the `assay` protocol ID,
+`endpoint`, `definition`, `conditions` and `value`. Use `None` for a
+missing reading or missing value. Both observations must name the same
+assay and definition. Each measured form must match the corresponding
+requested form, including its metadata. The result compares the whole
+forms. Inspect `forms` for differences and unresolved attributes.
+
+| `endpoint` | Include in the study definition | Fixed difference and uncertainty unit |
+| --- | --- | --- |
+| `molar_energy` | Energy type, states and their subtraction convention | kJ/mol |
+| `transition_temperature` | Transition and criterion for locating it | K |
+| `molar_solubility` | Solubility definition and concentration basis | mol/L |
+
+Supply `AssayConditions` with the following keyword fields. Missing
+fields default to `None` and block the comparison even when missing on
+both sides. Use `"not_applicable"` on both records for an explicitly
+inapplicable condition. Include remaining protocol details in `assay`.
+
+| Fields | Expected input |
+| --- | --- |
+| `temperature` | Absolute temperature in K or a Celsius quantity such as `puw.quantity(25, "degC")`. The same rule applies to a measured transition. Use K for temperature uncertainty. |
+| `ph`, `buffer`, `cofactors` | Finite numeric pH and two study labels. Compare these exactly. |
+| `ionic_strength`, `concentration` | Molar ionic strength and protein concentration, convertible to mol/L |
+| `observation_time` | Elapsed time convertible to seconds |
+
+PyUnitWizard converts scalar conditions before comparison. The relative
+tolerance is `1e-12` with zero absolute tolerance for numerical conversion
+roundoff. It confers no experimental equivalence across different protocols.
+Bare physical numbers, wrong dimensions and invalid magnitudes raise an
+error. The original readings remain in `reference_reading` and
+`alternate_reading`, including the units and any uncertainty definition.
+
+Read `difference` with `relation`. Only `"="` denotes a point. Both
+strict and inclusive limits survive subtraction. Changing `order` to
+`"reference_minus_alternate"` reverses the sign and inequality. Two
+upper limits or two lower limits give `unbounded_difference`. Inspect
+`issues` for each reason the difference is unavailable, for example
+`different_temperature` or `reference_unknown_ph`.
+
+For two point measurements, use `uncertainty` and
+`uncertainty_definition="standard_uncertainty"` on each reading, with an
+explicit error `correlation` in [−1, 1], to obtain the combined standard
+uncertainty. `uncertainty_issues` describes any missing requirement
+independently of the central value. ProteinMT never infers a correlation
+from the two source IDs.
+
+### Single sequence profiles
+
+Use `review_position_profile(sequence, profile)` to inspect one saved
+series of dimensionless scores. Supply an ungapped uppercase sequence
+and a `PositionProfile` using keyword arguments. [Lesson 11](cookbook/11_position_profile.md)
+starts without a structure, family, accession or prediction engine.
+
+| `PositionProfile` field | Meaning |
+| --- | --- |
+| `method`, `endpoint`, `scale` | State the method and revision, the property and the score definition. No common numerical range is assumed. |
+| `effective_sequence`, `values` | Exact letters submitted to the method and one finite score or `None` per input letter. A zero counts as a score. |
+| `source_positions` | Optional strictly increasing zero-based indices into `sequence`, one per input letter. Required when the input length differs. Omitting the map declares the full axis in order. |
+| `uncertainties`, `uncertainty_definition` | Optional nonnegative magnitudes or `None` in effective order. A reported magnitude needs a score and a definition. |
+| `conditions`, `label` | Optional conditions and a display label. Neither selects a sequence. |
+
+The `ProfileReview` preserves the original `profile`. Its `rows`,
+`values` and `scored_mask` use the complete original axis.
+`input_coverage` is the fraction of original positions submitted.
+`coverage` is the fraction with usable scores, using the same denominator.
+`for_position(i)` returns a `ProfilePosition` including the original
+symbol, the effective index if submitted, the value and its uncertainty.
+
+| Row status | Meaning |
+| --- | --- |
+| `scored` | The method input agrees with the declared map and this position has a score. |
+| `unscored` | The input included this position and reported no value. |
+| `excluded` | The supplied map omits this original position. |
+| `incompatible` | A saved score is withheld because one or more input letters differ. |
+
+`mismatch_positions` names every disagreement on the original axis.
+Any mismatch can affect contextual scores anywhere in the sequence,
+so `values`, `coverage` and `scored_mask` become `None` together.
+Inspect `profile.values` for the saved data. The operation cannot
+detect an incorrect choice between identical letters from sequence
+text alone. Supply the original map.
+
+[Lesson 13](cookbook/13_disorder.md) uses this check on two archived
+disorder submissions. It distinguishes a missing target from an
+incompatible sequence before comparing their scores.
+[Lesson 14](cookbook/14_installed_disorder.md) follows the same check
+through a separate provider experiment. Live execution belongs to
+that fixed checkout study.
+
+To inspect a structure later, call `pmt.family.project_family_environment`
+with the loaded system, `family=None` and `reference_sequence=review.sequence`.
+Reuse that projection in the following two lookups.
+
+- `review.for_group(projection, group_index)` returns the original row for
+  an identical pair, including excluded and unscored positions. It returns
+  `None` for an unsupported match. The group must be selected.
+- `review.placements_for_position(projection, i)` returns one `CopyPosition`
+  per included chain. Read `status` and `group_index` even when `site` is
+  `None`. An identical pair outside the displayed selection still has a
+  group index. A gap has none.
+
+The molecular lookup checks the original reference sequence. It makes
+no claim about the sample identity, chemical state or origin of coordinates.
+
+### Find the observations in a region
+
+Use `review.region_for_group(i, structure_index=j)` on the
+`FoldingReview` returned by `assess_folding_evidence`. The same frame
+rules apply. The result is a `pmt.biophysics.FoldingRegion`.
+
+| Inspect | Meaning |
+| --- | --- |
+| `environment` and `region` | The single-frame `RegionEnvironment` and its structural region. |
+| `anchor_site` | The selected group's correspondence and optional family column. Its `environment` summarizes the series. |
+| `sites` | Selected groups in the region in path order, once each, including mapping failures. |
+| `reference_positions` | Only identical selected matches on this copy. These zero-based positions can differ from group indices. |
+| `protection`, `phi`, `folding`, `folding_ddg` | Original records intersecting those positions, once per record and in source order. Inspect each record's context and limitations. |
+| `groups_for(record)` | The original group indices matched by that record here. Pass an object from the four collections. Other inputs raise `ValueError`. |
+| `reference` and `structure_comparison` | The assayed reference and any declared comparison against the loaded form. |
+
+Check `issue` first. Missing continuity can preclude a region. A region
+with no identical selected match reports `no_identical_positions`.
+With `issue is None` an empty collection means no corresponding source
+record in the selected overlap. Other groups may have records even when
+`anchor_site.status` is unresolved. A partial overlap keeps the original
+interval intact. See [two models](cookbook/05_folding.md#locate-measurements-within-a-region)
+and [two copies](cookbook/05_folding.md#test-whether-two-records-concern-the-same-change).
+
+ProteinMT delegates molecular operations to MolSysMT. It performs no
+remote retrieval, prediction or molecule generation in these calls.
+The [study readers](cookbook/06_evidence.md) are checkout exercises.

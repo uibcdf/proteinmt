@@ -1,0 +1,5 @@
+recursive-include docs *.md
+include devtools/devguide_index.py devtools/devguide_reports.py
+recursive-include devguide/pending_bugs *.md
+recursive-include devguide/pending_proposals *.md
+recursive-include devguide/archive *.md
