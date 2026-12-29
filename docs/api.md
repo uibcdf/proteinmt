@@ -259,7 +259,7 @@ lesson](cookbook/04_forms.md) illustrates missing and mismatched readings.
 | `pmt.biophysics.review_position_profile` | One exact sequence and a supplied `PositionProfile`. Inspect [original positions, coverage and placements](#single-sequence-profiles) with `ProfileReview`. |
 | `pmt.biophysics.compare_properties` | Two forms and their individual `PropertyReading` records. Check [conditions, bounds and uncertainty](#compare-two-measurements) in `PropertyComparison`. |
 | `pmt.biophysics.review_folded_fraction` | A pair of forms and readings on a folded-fraction scale. Inspect the original contrast, position, `delta` and limits on attribution. |
-| `pmt.biophysics.review_folding_ddg` | Two forms and one supplied energy report. Keep `reported_value` and `reported_relation`. If `issues` is empty, read `value` in kJ/mol with `relation` for folding, alternate minus reference. |
+| `pmt.biophysics.review_folding_ddg` | Two forms and one reported energy difference. Check the [whole-form and single-substitution results](#two-interpretations-of-a-reported-folding-energy) separately. |
 | `pmt.biophysics.assess_folding_evidence` | A molecular system and a reference `ProteinForm`. Supply `Protection`, `PhiObservation`, reviewed folded fractions or ΔΔG records independently. Add `structure_form` for a different preparation and `family` for context. |
 
 For `assess_folding_evidence`, use `report.for_position(i)` for the reference axis and
@@ -272,6 +272,40 @@ shows how to distinguish missing observations, reported zeros and
 incomplete attribution. A [reported energy](cookbook/05_folding.md#trace-a-reported-equilibrium-energy)
 can have a known position and a printed uncertainty even when `value`
 is withheld. Check `uncertainty_definition` before interpreting the ± term.
+
+### Two interpretations of a reported folding energy
+
+Pass the original difference and its convention to `review_folding_ddg`.
+Use `process="folding"` or `"unfolding"`, and `order="alternate_minus_reference"`
+or `"reference_minus_alternate"`. Keep `source`, `kind`, `states` and
+`conditions` specific to the report. Use `None` for an unknown state
+definition, conditions, process, order or value. Any of these omissions
+blocks both normalized results.
+
+| Question for the returned `FoldingDDG` | Read together | Reasons to withhold the result |
+| --- | --- | --- |
+| What did the source report? | `reported_value`, `reported_relation`, `reported_uncertainty` and `uncertainty_definition` | Original quantities and limits survive an incomplete comparison |
+| What is the difference between the two forms? | `form_value`, `form_relation` and `form_issues` | Incomplete descriptions, unresolved letters or no declared difference beyond the IDs |
+| Can the comparison be assigned to one substitution? | `value`, `relation` and `issues` | Also requires exactly one changed residue and the same background, processing and chemical state |
+
+Both normalized results use kJ/mol for folding, alternate minus reference.
+A positive point value indicates less favorable folding for the alternate.
+Reversing either convention reverses the inequality for a bound. Always
+read the relation. The uncertainty is a nonnegative magnitude converted
+to kJ/mol once. Its definition is supplied by the caller.
+
+Use `a.form_comparison_issues(b)` for a comparison of two whole-form
+points or `a.comparison_issues(b)` for the stricter substitution question.
+Both check the ordered forms, state and condition labels, evidence kind
+and bounds. An empty tuple leaves study independence and the statistical
+interpretation of the uncertainties open.
+
+On a loaded system, `review.folding_ddg` retains the entire input series
+once, even for records with no substitution. Position, group and region
+lookups use `reference_position`. A known position can have issues.
+Identical sequences have no substitution position, even when the
+description names a modified site. [Lesson 16](cookbook/16_pin_ww.md)
+works through that distinction on two models of Pin WW.
 
 ### Compare two measurements
 

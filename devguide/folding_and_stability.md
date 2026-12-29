@@ -414,6 +414,17 @@ also challenged the general association. [Compare the sampling rules](protein_fa
 match controls for burial and report which positions were actually
 assayed. An unmeasured position supplies no negative label.
 
+## A folding energy change without a substitution
+
+**Executed · 29 December 2026.** In the [Pin WW study](evidence/pin_ww.md)
+one N-linked sugar distinguishes two forms with the same sequence.
+The reported folding difference is available through `form_value`.
+`FoldingReview.folding_ddg` keeps the measurement once. A group lookup
+cannot turn the label of a chemical modification into a substitution.
+The [lesson](../docs/cookbook/16_pin_ww.md) traces the original group
+on two models of 2KCF and checks the reported error separately from
+rounding of the printed values.
+
 ## Free energy of a single substitution
 
 The proposed reporting convention fixes both signs. F and U denote

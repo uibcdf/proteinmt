@@ -556,6 +556,26 @@ python -m devguide.evidence.tc10b_ddg
 python -m pytest --receptor=llm devguide/evidence/test_tc10b_ddg.py
 ```
 
+### Pin WW and a change in chemical state
+
+**B2 and V3 control · 29 December 2026.** The [archived comparison](evidence/pin_ww.md)
+checks a measured folding ΔΔG on a pair with fully described termini
+and a single documented difference in chemical state. The
+[molecular checks](evidence/test_pin_ww.py) retain one record across two
+models of 2KCF. They distinguish the site reported in the supplement
+from the separate Trp/Phe mismatch in the structure. The printed
+difference survives a check on the rounding of the individual values.
+The [source record](evidence/pin_ww.md#evidence-and-interpretation)
+explains the choice of solution label and interpretation of the ± term.
+
+The [installed controls](../tests/test_folding_forms.py) also check
+all four combinations of process and subtraction order under a
+non-default unit policy. Bounds, unknown conditions, indistinguishable
+forms and incomplete sequences must preserve the distinction between
+the two scopes. Compare with [TC10b](#tc10b-equilibrium-energy), where
+the substitution is known but the chemical state is unresolved.
+Independent scientific review remains open.
+
 ## V3 observed effects
 
 Check [folded fractions](biophysical_properties.md#review-observed-folding-changes)

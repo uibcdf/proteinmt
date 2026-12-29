@@ -464,6 +464,11 @@ class FoldingReview:
                     raise ValueError(f"duplicate {expected.__name__} source")
                 sources.add(source)
 
+    @property
+    def folding_ddg(self) -> tuple[FoldingDDG, ...]:
+        """All supplied ΔΔG records, including those without a substitution site."""
+        return self.environment.folding_ddg
+
     def for_group(self, group_index: int) -> FoldingPosition | None:
         """Only an identical pair supports lookup from the original group."""
         site = self.environment.for_group(group_index)

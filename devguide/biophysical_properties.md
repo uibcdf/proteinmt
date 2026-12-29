@@ -162,6 +162,15 @@ condition labels, evidence type and whether both normalized values are
 points. An empty tuple leaves study independence, assay compatibility
 and the statistical meaning of the uncertainties for review.
 
+**Whole forms · 29 December 2026.** Read `form_value` with
+`form_relation` and `form_issues` for the two fully described forms.
+The [Pin WW example](../docs/cookbook/16_pin_ww.md) has identical
+letters and a known difference in chemical state. It supports this
+comparison while leaving `value` and `reference_position` unavailable.
+Use `first.form_comparison_issues(second)` when both reports concern
+whole forms. The [API guide](../docs/api.md#two-interpretations-of-a-reported-folding-energy)
+lists the requirements for each result.
+
 For a matching family reference, pass the reports as `folding_ddg` to
 [`project_family_environment`](protein_families_and_evolution.md#inspect-conserved-residues-on-a-loaded-protein).
 Use the [joint review](folding_and_stability.md#trace-an-experiment-on-two-copies)

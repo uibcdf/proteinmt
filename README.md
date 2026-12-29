@@ -315,6 +315,15 @@ and inspect the uncertainty and limits on comparing preparations.
 python -m devguide.evidence.tc10b_ddg
 ```
 
+The [Pin WW lesson](docs/cookbook/16_pin_ww.md) compares two
+chemically distinct forms with identical amino acid sequences.
+Follow the reported folding ΔΔG and its standard error into a review
+of two models of [2KCF](https://www.rcsb.org/structure/2KCF).
+
+```bash
+python -m devguide.evidence.pin_ww
+```
+
 ## Explore the plan
 
 - Read the [scientific vision](devguide/scientific_vision.md), including

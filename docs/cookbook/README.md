@@ -23,6 +23,7 @@ when substituting your own inputs.
 | [13. Compare disorder predictions](13_disorder.md) | Exact sequence identity, masked residues, shared coverage, ranking and binary calls | Two archived CAID3 submissions against Disorder-PDB |
 | [14. Verify the input to a sequence predictor](14_installed_disorder.md) | Deposited and represented residues, changes during FASTA parsing and local reproducibility | Doublecortin in 5IP4 and a separate installed metapredict control |
 | [15. Does the alignment cover the measurement?](15_myoglobin.md) | An uncovered residue, a sparsely sampled column and an observed reference letter | Apomyoglobin NMR measurements, 1MBO and 125 aligned myoglobins |
+| [16. One sequence, two chemical forms](16_pin_ww.md) | A whole-form ΔΔG, a standard error, rounding and the scope of a residue assignment | Pin WW and 30g, with the 2KCF NMR ensemble |
 
 ## Setup
 
@@ -57,8 +58,9 @@ Lesson 14 uses the molecular setup and checkout from lesson 9. Only the
 explicit `--installed` command needs [metapredict and the CPU runtime](../../devguide/evidence/metapredict_check.md#environment).
 
 Lesson 15 uses the same checkout and molecular setup as lessons 5 and 7.
+Lesson 16 uses that setup, PyUnitWizard and the local 2KCF file.
 
-To check all fifteen lessons in a prepared checkout, run the following
+To check all sixteen lessons in a prepared checkout, run the following
 tests. Each lesson starts with a fresh namespace and shares variables
 between its own cells. A separate check looks for direct calls to each
 public function in the Python cells. The command register covers the
@@ -93,6 +95,7 @@ Keep an independent answer key separate from the worked lessons.
 | F1, M1 and B1, family interval and protection | [15](15_myoglobin.md), [source and controls](../../devguide/evidence/myoglobin_family.md) | Keep the three probes, distinguish a sparse column from an uncovered residue and recover the original counts. |
 | B1, barrier evidence | [5](05_folding.md#read-a-reported-phi), [blind review](../../devguide/evidence/tc10b_review.md) | Distinguish zero, absence and missing preparation details. |
 | B2, reported equilibrium energy | [5](05_folding.md#trace-a-reported-equilibrium-energy), [review questions](../../devguide/evidence/tc10b_review.md#equilibrium-review) | Preserve the sign, temperature, printed uncertainty and study identity on the same structure. |
+| V1, V3 and B2, a change of chemical state | [16](16_pin_ww.md), [review questions](../../devguide/evidence/pin_ww.md#before-opening-the-results) | Recover the two forms and the uncertainty definition. Distinguish the site of the chemical modification from a substitution. |
 | B1 and B2, measured properties | [12](12_properties.md), [comparison controls](../../devguide/scientific_benchmarks.md#b2-property-and-variant-comparisons) | Name the blocking condition, preserve bounds under reversal and require a correlation before combining standard uncertainties. |
 | M1, F3, B1 and B2 together | [5](05_folding.md#test-whether-two-records-concern-the-same-change) | Keep one interval and two distinct perturbations across copies. |
 | E1 and E2, evidence changes | [6](06_evidence.md), [saved records](../../devguide/evidence/README.md) | Recover the same occurrences and revisit affected conclusions only. |

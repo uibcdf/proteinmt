@@ -161,6 +161,15 @@ difference. The three operations reuse `variant.compare_forms`. The
 existing time and energy reviews. No operation assumes independence
 because two records have different identifiers.
 
+**29 December 2026.** A single [reported ΔΔG](../docs/api.md#two-interpretations-of-a-reported-folding-energy)
+has one source, convention and uncertainty. `FoldingDDG.form_issues`
+addresses the ordered forms. `FoldingDDG.issues` also checks whether
+one resolved substitution is the only difference. The molecular
+review exposes the original tuple through `FoldingReview.folding_ddg`,
+including records with no locatable substitution. In [Pin WW](evidence/pin_ww.md)
+the location of the modification comes from supporting Table S1.
+ProteinMT never parses site assignments from chemical state labels.
+
 ## One protein in context
 
 **Available now.** Start with a local MolSysMT object. No alignment,

@@ -168,9 +168,20 @@ checks normalization with complete synthetic declarations. A next
 experimental comparison needs independently documented form identities
 and an explicit uncertainty definition.
 
+**Equilibrium follow-up · 29 December 2026.** The [Pin WW control](scientific_benchmarks.md#pin-ww-and-a-change-in-chemical-state)
+uses a reported difference between two chemically distinct forms with
+identical letters. Supporting Table S1 documents both constructs.
+[Lesson 16](../docs/cookbook/16_pin_ww.md) checks the sign, printed
+precision, standard error and structural correspondence. It records
+the discrepancy between the general methods and the pair-specific
+solution label. A separate experimental control with one amino acid
+replacement, matching chemical state and fully specified uncertainty
+is still needed for the single-substitution result.
+
 **Next independent review.** Give a scientist the sources and questions
-for [TC5b](evidence/tc5b_review.md), [apomyoglobin](evidence/apomyoglobin_review.md)
-or [the two TC10b studies](evidence/tc10b_review.md)
+for [TC5b](evidence/tc5b_review.md), [apomyoglobin](evidence/apomyoglobin_review.md),
+[the two TC10b studies](evidence/tc10b_review.md) or
+[Pin WW](evidence/pin_ww.md#before-opening-the-results)
 first. Compare the recorded answer and position map with the checkout
 report. Ask which [folding question](folding_and_stability.md#what-would-a-folding-hotspot-mean)
 each experiment can answer.

@@ -21,6 +21,8 @@ def test_barua_equilibrium_record_preserves_the_printed_uncertainty():
     assert record.forms.alternate.sequence[13] == "A"
     assert record.issues == ("unknown_processing", "unknown_chemical_state")
     assert record.value is record.relation is None
+    assert record.form_issues == record.issues
+    assert record.form_value is record.form_relation is None
 
 
 def test_equilibrium_record_is_unique_across_models_and_specific_to_its_study():

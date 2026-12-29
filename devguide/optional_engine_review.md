@@ -415,3 +415,20 @@ a separate client. All 62 Python cells in 15 lessons ran against the
 installed package with Python networking blocked. Neither Sabueso nor
 the model providers were imported. Annotation checks on Python 3.12.12
 and 3.14.10 covered 19 functions, 78 records and 112 methods or properties.
+
+### Whole-form folding energy
+
+**29 December 2026.** The [Pin WW case](evidence/pin_ww.md) exercises
+the existing `review_folding_ddg` arguments. The two scopes share one
+PyUnitWizard conversion of each supplied quantity. The new result
+fields and point comparison introduce no new physical unit, scientific
+provider or runtime dependency. MolSysMT loads the local NMR deposit
+and supplies the group correspondence. The comparison uses no source
+retrieval in the package or lesson.
+
+On Linux with CPython 3.14.10, Pytest Receptor 1.2.2, MolSysMT
+`5a481668ffbcc8449a484d61b3b6359f0b124f5a` and Praxis
+`34f6c23ef485d294a06fc2aaba0aa5e8609cad85`, the checkout passed
+547 tests. The two existing MolSysMT `StructuralAttributeOffAxisWarning`
+warnings recurred during conversion. [MolSysMT #818](https://git.uibcdf.org/MolI/molsysmt/issues/818)
+covers a separate PDB input checked during the study.

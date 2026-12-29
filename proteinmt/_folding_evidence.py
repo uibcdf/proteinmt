@@ -1,4 +1,4 @@
-"""Review observations about folding for a single change on a declared form."""
+"""Review folding observations on declared forms and individual substitutions."""
 
 from dataclasses import dataclass
 from numbers import Real
@@ -106,7 +106,13 @@ def review_folded_fraction(
 
 @dataclass(frozen=True, slots=True)
 class FoldingDDG:
-    """One reported difference and its folding, alternate-minus-reference view."""
+    """One reported difference at whole-form and single-substitution scope.
+
+    Read form_value with form_relation for the two documented forms.
+    The stricter value and relation additionally require one resolved
+    substitution with matching background, processing and chemical state.
+    Both views use folding, alternate minus reference, in kJ/mol.
+    """
 
     forms: FormComparison
     reference_position: int | None
@@ -124,13 +130,25 @@ class FoldingDDG:
     reported_uncertainty: object | None = None
     uncertainty: object | None = None
     uncertainty_definition: str | None = None
+    form_value: object | None = None
+    form_relation: str | None = None
+    form_issues: tuple[str, ...] = ()
 
     def comparison_issues(self, other: "FoldingDDG") -> tuple[str, ...]:
-        """Identify barriers to comparing two normalized point values."""
+        """Identify barriers to comparing two single-substitution reports."""
+        return self._comparison_issues(other, whole_forms=False)
+
+    def form_comparison_issues(self, other: "FoldingDDG") -> tuple[str, ...]:
+        """Check two whole-form point reports for the same ordered pair."""
+        return self._comparison_issues(other, whole_forms=True)
+
+    def _comparison_issues(self, other, *, whole_forms):
         if not isinstance(other, FoldingDDG):
             raise TypeError("expected a reviewed FoldingDDG")
-        issues = [f"first_{item}" for item in self.issues]
-        issues.extend(f"second_{item}" for item in other.issues)
+        issues = []
+        for side, record in (("first", self), ("second", other)):
+            reasons = record.form_issues if whole_forms else record.issues
+            issues.extend(f"{side}_{item}" for item in reasons)
         if self.forms != other.forms:
             issues.append("different_forms")
         for field in ("states", "conditions", "kind"):
@@ -165,10 +183,18 @@ def review_folding_ddg(
 
     The caller identifies the original states, conditions and report. A
     positive normalized value means less favorable folding of the alternate.
+    A difference between two fully described forms may be available even
+    when the forms have identical sequences and distinct chemical states.
     A bound remains a bound. This operation never estimates an energy.
     """
     forms = compare_forms(reference, alternate)
-    position, issues = _substitution(forms)
+    position, site_issues = _substitution(forms)
+    form_issues = [f"unknown_{field}" for field in forms.unresolved]
+    if "unresolved_sequence" in site_issues:
+        form_issues.append("unresolved_sequence")
+    if not forms.differences and not form_issues:
+        form_issues.append("indistinguishable_forms")
+    issues = []
     if not isinstance(source, str) or not source.strip():
         raise ValueError("source must identify the measurement or prediction")
     if kind not in ("measurement", "prediction"):
@@ -207,26 +233,29 @@ def review_folding_ddg(
         issues.append("missing_value")
     else:
         quantity = _molar_energy(value)
-        if not issues:
+        if not issues and not form_issues:
             reverse = (process == "unfolding") != (order == "reference_minus_alternate")
             normalized = -quantity if reverse else quantity
             bound = _REVERSE_RELATION[relation] if reverse else relation
 
     return FoldingDDG(
-        forms,
-        position,
-        source,
-        kind,
-        states,
-        conditions,
-        process,
-        order,
-        value,
-        relation,
-        normalized,
-        bound,
-        tuple(issues),
-        uncertainty,
-        magnitude,
-        uncertainty_definition,
+        forms=forms,
+        reference_position=position,
+        source=source,
+        kind=kind,
+        states=states,
+        conditions=conditions,
+        process=process,
+        order=order,
+        reported_value=value,
+        reported_relation=relation,
+        value=None if site_issues else normalized,
+        relation=None if site_issues else bound,
+        issues=tuple(site_issues + issues),
+        reported_uncertainty=uncertainty,
+        uncertainty=magnitude,
+        uncertainty_definition=uncertainty_definition,
+        form_value=normalized,
+        form_relation=bound,
+        form_issues=tuple(form_issues + issues),
     )
