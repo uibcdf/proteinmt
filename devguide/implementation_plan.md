@@ -150,6 +150,14 @@ The [checks](scientific_benchmarks.md#apomyoglobin-pulse-profiles)
 retain the difference between the assayed apo form and the oxygenated
 structure. No rate was extracted from the reported classes.
 
+**Family coverage on the same protein · 28 December 2026.** In
+[lesson 15](../docs/cookbook/15_myoglobin.md), the three measurements
+remain on the complete sequence. The supplied Pfam interval covers one
+of them. The [executed checks](scientific_benchmarks.md#a-family-interval-and-three-apo-measurements)
+keep the two flanking observations visible and repeat the count after
+changing the sampling rule. Independent review of the correspondence
+and interpretation remains open.
+
 **Barrier evidence · 28 December 2026.** The [TC10b case](folding_and_stability.md#inspect-reported-phi-in-tc10b)
 retains the reported Φ values, uncertainty and unresolved form metadata.
 

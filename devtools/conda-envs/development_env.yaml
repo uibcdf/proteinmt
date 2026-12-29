@@ -8,7 +8,7 @@ dependencies:
   - versioningit
   - wheel
   - argdigest >=0.17.1
-  - depdigest >=0.12.0
+  - depdigest >=0.15.1
   - pyunitwizard >=0.29.5
   - molsysmt >=0.25.0
   - mdtraj >=1.11.0

@@ -7,7 +7,6 @@ from numbers import Integral
 
 from proteinmt._display import _summary
 from proteinmt._folding_evidence import FoldedFractionChange, FoldingDDG
-from proteinmt._sequence import _check_reference_sequence
 from proteinmt.characterization import (
     EnvironmentProfile,
     EnvironmentSeries,
@@ -35,7 +34,7 @@ class ChainPlacement:
 
 @dataclass(frozen=True, slots=True)
 class FamilySite:
-    """One original group. Only identical pairs receive family values."""
+    """One group with separate full-sequence and ungapped family positions."""
 
     group_index: int
     group_id: str | None
@@ -51,6 +50,7 @@ class FamilySite:
     environment: EnvironmentProfile
     folding: tuple[FoldedFractionChange, ...]
     folding_ddg: tuple[FoldingDDG, ...] = ()
+    family_position: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -64,6 +64,7 @@ class FamilyEnvironment:
     folding: tuple[FoldedFractionChange, ...]
     reference_sequence: str
     folding_ddg: tuple[FoldingDDG, ...] = ()
+    family_start: int | None = None
 
     def _repr_pretty_(self, printer, cycle):
         _summary(
@@ -173,7 +174,7 @@ def _observations_by_position(observations, expected, sequence):
             raise TypeError(f"expected a reviewed {expected.__name__}")
         if observation.forms.reference.sequence != sequence:
             raise ValueError(
-                "folding reference differs from the ungapped family reference"
+                "folding reference differs from the complete reference sequence"
             )
         if observation.reference_position is not None:
             by_position[observation.reference_position].append(observation)
@@ -185,6 +186,7 @@ def project_family_environment(
     family: ConservationProfile | None,
     *,
     reference_sequence: str | None = None,
+    family_start: int | None = None,
     selection=None,
     structure_indices=(0,),
     molecule_type="protein",
@@ -196,22 +198,19 @@ def project_family_environment(
 ) -> FamilyEnvironment:
     """Map a family or a supplied ungapped sequence in one chemical state.
 
+    For a contiguous fragment, supply the complete reference_sequence and
+    its zero-based family_start. The full ungapped family row must match
+    there. Without an explicit start, the two sequences must agree in full.
+    Uncovered residues retain their structural and experimental evidence.
+
     Each chain uses its complete supported path. A selection controls only
     which residues are returned. No structural copy or repeated frame adds
     a vote to the family. Folded fractions and free-energy reports remain
     separate, even when several copies share a reference position.
     """
-    if family is None:
-        _check_reference_sequence(reference_sequence)
-        sequence = reference_sequence
-    else:
-        if not isinstance(family, ConservationProfile):
-            raise TypeError("supply a ConservationProfile")
-        sequence = family.reference_sequence
-        if reference_sequence is not None and reference_sequence != sequence:
-            raise ValueError(
-                "reference sequence differs from the ungapped family reference"
-            )
+    from proteinmt.family._projection_arguments import family_axis
+
+    sequence, start = family_axis(family, reference_sequence, family_start)
     if structure_indices is None:
         raise ValueError("supply structure indices or use the default first structure")
     folding = tuple(folding)
@@ -236,7 +235,9 @@ def project_family_environment(
         for row in report.rows:
             selected.setdefault(row.group_index, row)
     if not selected:
-        return FamilyEnvironment(family, series, (), (), folding, sequence, folding_ddg)
+        return FamilyEnvironment(
+            family, series, (), (), folding, sequence, folding_ddg, start
+        )
 
     backbone = series.frames[0].frame.backbone
     reference_state = series.frames[0].context.reference_chemical_state_index
@@ -259,11 +260,12 @@ def project_family_environment(
     sites = []
     for group, row in selected.items():
         position, status = matches.get(group, (None, "outside_paths"))
-        column = (
-            family.reference_columns[position]
-            if position is not None and family is not None
-            else None
-        )
+        family_position = column = None
+        if position is not None and start is not None:
+            offset = position - start
+            if 0 <= offset < len(family.reference_columns):
+                family_position = offset
+                column = family.reference_columns[offset]
         if position is not None and sequence[position] not in RESOLVED_SYMBOLS:
             status = "unresolved_reference"
         identical = status == "identical"
@@ -276,13 +278,14 @@ def project_family_environment(
                 molecule_index=row.molecule_index,
                 status=status,
                 reference_position=position,
+                family_position=family_position,
                 reference_symbol=sequence[position] if position is not None else None,
                 column_index=column,
                 column=family.columns[column]
-                if identical and family is not None and family.columns is not None
+                if identical and column is not None and family.columns is not None
                 else None,
                 reference_frequency=frequencies[column]
-                if identical and frequencies is not None
+                if identical and column is not None and frequencies is not None
                 else None,
                 environment=series.for_group(group),
                 folding=tuple(by_position[position]) if identical else (),
@@ -290,5 +293,12 @@ def project_family_environment(
             )
         )
     return FamilyEnvironment(
-        family, series, tuple(placements), tuple(sites), folding, sequence, folding_ddg
+        family,
+        series,
+        tuple(placements),
+        tuple(sites),
+        folding,
+        sequence,
+        folding_ddg,
+        start,
     )

@@ -438,6 +438,28 @@ gaps described above remained. All 16 README examples and the three
 folding guide snippets ran with the offline guards. The [independent
 review](evidence/apomyoglobin_review.md) remains open.
 
+### A family interval and three apo measurements
+
+**Executed · 28 December 2026.** The [1MBO example](evidence/myoglobin_family.py)
+places the three observations above and the PF00042.29 myoglobin
+excerpt on a single copy. The [input record](evidence/myoglobin_family.md)
+includes the source digests and the numbering conventions.
+
+Can a reader reproduce the last covered residue from the source records?
+Which probe has a family column? How does counting distinct aligned
+strings affect the result? Compare the answers with
+[lesson 15](../docs/cookbook/15_myoglobin.md) only after the reader has
+recorded the positions and counts.
+
+The [molecular checks](evidence/test_myoglobin_family.py) place V66 at
+column 276, counting from zero. At that column 22 of 124 resolved
+accessions carry valine. The lesson gives each distinct aligned string
+one vote and recovers 20 of 101. V10 and A143 retain their observations
+outside the interval. The [argument checks](../tests/test_family_fragment.py)
+reject inconsistent placements before a molecular calculation. This
+single overlap cannot establish an association between conservation
+and early protection. Independent scientific review remains open.
+
 ### TC10b barrier evidence
 
 **Follow-up · 28 December 2026.** The [published case](folding_and_stability.md#inspect-reported-phi-in-tc10b)

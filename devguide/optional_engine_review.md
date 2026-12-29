@@ -383,3 +383,35 @@ the deposited sequence from represented groups and the FASTA input
 from the actual parsed letters. Independent accuracy, model and output
 terms, support for other environments and a public execution route
 remain open.
+
+### Family fragment on a full protein
+
+**28 December 2026.** The [myoglobin control](evidence/myoglobin_family.md)
+adds a contiguous family interval to the supplied full sequence. A
+lazy [ArgDigest pipeline](../proteinmt/family/_projection_arguments.py)
+checks `family_start` before any molecular work. MolSysMT still owns
+the correspondence with molecular groups and the structural calculations.
+The example reads a local alignment. No retrieval service or runtime
+dependency was added.
+
+Forcing DepDigest 0.12.0 into a molecular environment prevented
+`molsysmt.form` from importing `DeclaredRegistry`. Both MolSysMT 0.25.0
+and the tested revision `5a481668ffbcc8449a484d61b3b6359f0b124f5a`
+declare `depdigest>=0.15.1`. The forced combination violated that
+constraint. The [development environment](../devtools/conda-envs/development_env.yaml)
+now states the joint minimum. The core manifest and test environment
+retain the original minimum.
+
+With local builds of ArgDigest 0.17.1 (`c9c9ee6`), PyUnitWizard 0.29.5
+(`1783fab`) and DepDigest 0.12.0 (`0da46d9`), 96 core tests passed.
+Using DepDigest 0.15.1 (`13cc737`) with MolSysMT, the core and both
+myoglobin studies passed 106 tests in total.
+
+On CPython 3.14.10 with Pytest Receptor 1.2.2, the complete checkout
+passed 524 tests. Two existing MolSysMT `StructuralAttributeOffAxisWarning`
+warnings recurred during conversion. A temporary wheel built from the
+source archive passed 96 core tests and 233 tests including the core in
+a separate client. All 62 Python cells in 15 lessons ran against the
+installed package with Python networking blocked. Neither Sabueso nor
+the model providers were imported. Annotation checks on Python 3.12.12
+and 3.14.10 covered 19 functions, 78 records and 112 methods or properties.

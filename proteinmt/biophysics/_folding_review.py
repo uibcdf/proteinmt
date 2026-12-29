@@ -574,6 +574,7 @@ def assess_folding_evidence(
     protection: Iterable[Protection] = (),
     phi: Iterable[PhiObservation] = (),
     family: ConservationProfile | None = None,
+    family_start: int | None = None,
     folding: Iterable[FoldedFractionChange] = (),
     folding_ddg: Iterable[FoldingDDG] = (),
     selection=None,
@@ -584,6 +585,9 @@ def assess_folding_evidence(
     max_alignment_cells=None,
 ) -> FoldingReview:
     """Inspect evidence for the reference, keeping a distinct structural form visible.
+
+    Set family_start to the zero-based start of an exact family fragment
+    on reference.sequence. All observations stay in full reference order.
 
     If supplied, the structural form describes all assessed copies. Only its
     sequence can be verified here. Its chemical state and processing are
@@ -598,6 +602,7 @@ def assess_folding_evidence(
         molecular_system,
         family,
         reference_sequence=reference.sequence,
+        family_start=family_start,
         selection=selection,
         structure_indices=structure_indices,
         molecule_type=molecule_type,

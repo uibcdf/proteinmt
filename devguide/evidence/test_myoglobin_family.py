@@ -1,0 +1,131 @@
+"""Cross-check the alignment, deposited groups and published probe assignments."""
+
+from collections import Counter
+
+import pytest
+
+import proteinmt as pmt
+from devguide.evidence.apomyoglobin import (
+    APO_FORM,
+    OXY_FORM,
+    load_1mbo,
+    pulse_observations,
+)
+from devguide.evidence.myoglobin_family import (
+    FAMILY_START,
+    PANEL,
+    REFERENCE,
+    myoglobin_profile,
+)
+
+
+@pytest.fixture(scope="module")
+def system():
+    pytest.importorskip("molsysmt")
+    pytest.importorskip("Bio")
+    pytest.importorskip("mdtraj")
+    return load_1mbo()
+
+
+@pytest.fixture(scope="module")
+def review(system):
+    return pmt.biophysics.assess_folding_evidence(
+        system,
+        APO_FORM,
+        structure_form=OXY_FORM,
+        family=myoglobin_profile(),
+        family_start=FAMILY_START,
+        protection=pulse_observations(),
+        selection=[142, 9, 65, 24, 25, 141, 65],
+    )
+
+
+def test_raw_stockholm_reference_and_counts():
+    pytest.importorskip("Bio")
+    lines = PANEL.read_text(encoding="ascii").splitlines()
+    rows = [line.split() for line in lines if line.startswith("MYG_")]
+    assert len(rows) == len({name for name, _ in rows}) == 125
+    source = dict(rows)[REFERENCE]
+    assert len(source) == 698
+    letters = "".join(symbol.upper() for symbol in source if symbol.isalpha())
+    assert letters == APO_FORM.sequence[25:142] == OXY_FORM.sequence[25:142]
+    # P02185 residue 67 is PDB label 66, and residue 41 in the aligned interval.
+    assert sum(c.isalpha() for c in source[:276]) == 40
+    assert source[276].upper() == "V"
+    counts = Counter(seq[276].upper() for _, seq in rows)
+    assert counts.pop("B") == 1
+    family = myoglobin_profile()
+    assert family.reference_row.sample_id == "P02185.2"
+    assert len(set(r.sample_id for r in family.rows)) == 125
+    assert family.columns[276].counts == counts
+    assert counts["V"] == 22 and counts.total() == 124
+
+
+def test_boundaries_exclude_flanks_without_losing_measurements(review):
+    env = review.environment
+    assert env.reference_sequence == APO_FORM.sequence
+    assert env.family_start == 25
+    for group, local, column in [
+        (24, None, None),
+        (25, 0, 60),
+        (65, 40, 276),
+        (141, 116, 642),
+        (142, None, None),
+    ]:
+        site = env.for_group(group)
+        assert site.reference_position == group
+        assert (site.family_position, site.column_index) == (local, column)
+        assert site.status == "identical"
+        if local is None:
+            assert site.column is site.reference_frequency is None
+        else:
+            assert site.column is env.family.columns[column]
+            assert site.column.reference_position == local
+    assert env.for_group(65).reference_frequency == pytest.approx(22 / 124)
+    assert env.for_structure(0)[-1] is env.for_structure(0)[2]
+    assert len(review.protection) == 3
+    assert review.structure_comparison.differences == ("chemical_state",)
+    for group, label, result in [(9, "V10", "S"), (65, "V66", "W"), (142, "A143", "M")]:
+        (row,) = review.for_group(group).protection
+        assert (row.exchange.source_label, row.result) == (label, result)
+        region = review.region_for_group(group)
+        assert region.region.assignment == "H"
+        assert region.groups_for(row) == (group,)
+        assert region.anchor_site is env.for_group(group)
+    assert review.for_group(141).protection == ()
+    assert env.for_group(9).column_index is None
+
+
+def test_comparisons_use_family_positions_and_the_full_molecular_map(review):
+    env = review.environment
+    comparison = pmt.family.compare_conservation_profiles(
+        env.family, env.family, min_observed=1, min_coverage=0.8
+    )
+    assert comparison.for_group(env, 65) is comparison.for_position(40)
+    assert comparison.for_group(env, 141).status == "incomparable"
+    assert comparison.for_group(env, 142) is None
+    assert comparison.for_group(env, 9) is None
+    assert all(
+        site.family_position is not None
+        for site in env.ranked_residues(min_observed=1, min_coverage=0)
+    )
+
+
+def test_explicit_repeat_and_missing_sample_counts(system):
+    # Choose a later occurrence of a repeated letter explicitly.
+    position = APO_FORM.sequence.index("V", 10)
+    family = pmt.family.get_conservation_profile(
+        [pmt.family.AlignedRow("short", "-V")], reference="short", count_by="sample"
+    )
+    env = pmt.family.project_family_environment(
+        system,
+        family,
+        reference_sequence=APO_FORM.sequence,
+        family_start=position,
+        selection=[9, position],
+    )
+    assert env.for_group(9).family_position is None
+    selected = env.for_group(position)
+    assert (selected.family_position, selected.column_index) == (0, 1)
+    assert selected.column is selected.reference_frequency is None
+    assert env.family.issues[0].reason == "missing_sample_id"

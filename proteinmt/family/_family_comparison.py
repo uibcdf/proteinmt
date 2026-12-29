@@ -140,9 +140,9 @@ class ConservationComparison:
         ):
             raise ValueError("projection must use one of the compared profiles")
         site = environment.for_group(group_index)
-        if site.status != "identical":
+        if site.status != "identical" or site.family_position is None:
             return None
-        return self.for_position(site.reference_position)
+        return self.for_position(site.family_position)
 
     def changed_occurrences(self, position: int) -> tuple[str, ...]:
         """Recover added, removed or realigned source rows, independently of weights."""

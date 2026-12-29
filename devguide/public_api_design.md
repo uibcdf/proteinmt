@@ -92,6 +92,19 @@ provides the reasons for missing or ambiguous pairs without another
 alignment. The [installed control](../tests/test_family_intervals.py)
 also checks nonconsecutive indices and a projection without frames.
 
+### A family reference that covers part of the protein
+
+**28 December 2026.** In [myoglobin](../docs/cookbook/15_myoglobin.md)
+the experimental positions refer to the entire protein, while a
+family comparison uses the ungapped Pfam fragment. Both public
+[projection routes](../docs/api.md#an-aligned-fragment-on-a-complete-sequence)
+accept `family_start` for this case. The caller identifies an occurrence
+and ProteinMT verifies the entire interval. `FamilySite.family_position`
+selects a comparison row. `reference_position` still identifies the
+observation on the complete form. A residue outside the interval keeps
+its molecular context and measurements. Support for discontinuous
+intervals or inferred placement is outside this contract.
+
 ### Functional claims
 
 **28 December 2026.** The fifth namespace, `pmt.function`, opens with

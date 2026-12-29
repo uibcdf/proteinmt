@@ -28,8 +28,9 @@ before any public interface is fixed.
 question on a loaded protein (C1) and a standalone profile (F1). Share
 the molecular correspondence checks (M1) where needed. Each can advance
 on its own evidence. If the C1 review favors direct MolSysMT use, keep
-the example and deliver F1 independently. The real two-copy family study
-needs a compatible alignment. It cannot delay the single-protein review.
+the example and deliver F1 independently. The [TIM study](evidence/tim_family.md)
+now uses an excerpt of a Pfam alignment on two copies of 1TCD. Its
+independent review can proceed alongside the single-protein review.
 
 ## Folding and stability
 
@@ -46,7 +47,9 @@ The [published TC5b control](folding_and_stability.md#inspect-native-exchange-in
 follows the measured protons into a loaded NMR structure.
 The [apomyoglobin example](folding_and_stability.md#inspect-early-protection-in-apomyoglobin)
 keeps refolding times separate from the labeling pulse and the
-experimental form distinct from the crystal used for mapping. The
+experimental form distinct from the crystal used for mapping.
+[Lesson 15](../docs/cookbook/15_myoglobin.md) adds a family interval
+to the same crystal and checks which observations have a column. The
 [TC10b comparison](folding_and_stability.md#inspect-reported-phi-in-tc10b)
 connects published folding Φ values to the matching sequence. The
 [next review](implementation_plan.md#folding-and-stability-on-a-loaded-protein)

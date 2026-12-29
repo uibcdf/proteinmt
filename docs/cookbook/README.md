@@ -22,6 +22,7 @@ when substituting your own inputs.
 | [12. Compare two measurements](12_properties.md) | Compatible conditions, a signed difference, a one-sided limit and a combined uncertainty | Synthetic readings with different units |
 | [13. Compare disorder predictions](13_disorder.md) | Exact sequence identity, masked residues, shared coverage, ranking and binary calls | Two archived CAID3 submissions against Disorder-PDB |
 | [14. Verify the input to a sequence predictor](14_installed_disorder.md) | Deposited and represented residues, changes during FASTA parsing and local reproducibility | Doublecortin in 5IP4 and a separate installed metapredict control |
+| [15. Does the alignment cover the measurement?](15_myoglobin.md) | An uncovered residue, a sparsely sampled column and an observed reference letter | Apomyoglobin NMR measurements, 1MBO and 125 aligned myoglobins |
 
 ## Setup
 
@@ -55,7 +56,9 @@ replay reads two [local CAID3 files](../../devguide/evidence/caid_disorder.md#in
 Lesson 14 uses the molecular setup and checkout from lesson 9. Only the
 explicit `--installed` command needs [metapredict and the CPU runtime](../../devguide/evidence/metapredict_check.md#environment).
 
-To check all fourteen lessons in a prepared checkout, run the following
+Lesson 15 uses the same checkout and molecular setup as lessons 5 and 7.
+
+To check all fifteen lessons in a prepared checkout, run the following
 tests. Each lesson starts with a fresh namespace and shares variables
 between its own cells. A separate check looks for direct calls to each
 public function in the Python cells. The command register covers the
@@ -87,6 +90,7 @@ Keep an independent answer key separate from the worked lessons.
 | V1, V3 and B2, form and energy contrasts | [4](04_forms.md), [folded fractions](../../devguide/biophysical_properties.md#review-observed-folding-changes) | Retain unknowns, conditions, direction, units and bounds. |
 | B1, native exchange | [5](05_folding.md#locate-a-specific-proton), [blind review](../../devguide/evidence/tc5b_review.md) | Match the proton and preserve the original measurement count. |
 | B1, early protection | [5](05_folding.md#separate-the-pulse-from-the-refolding-time), [blind review](../../devguide/evidence/apomyoglobin_review.md) | Identify sampled delays and the difference between forms. |
+| F1, M1 and B1, family interval and protection | [15](15_myoglobin.md), [source and controls](../../devguide/evidence/myoglobin_family.md) | Keep the three probes, distinguish a sparse column from an uncovered residue and recover the original counts. |
 | B1, barrier evidence | [5](05_folding.md#read-a-reported-phi), [blind review](../../devguide/evidence/tc10b_review.md) | Distinguish zero, absence and missing preparation details. |
 | B2, reported equilibrium energy | [5](05_folding.md#trace-a-reported-equilibrium-energy), [review questions](../../devguide/evidence/tc10b_review.md#equilibrium-review) | Preserve the sign, temperature, printed uncertainty and study identity on the same structure. |
 | B1 and B2, measured properties | [12](12_properties.md), [comparison controls](../../devguide/scientific_benchmarks.md#b2-property-and-variant-comparisons) | Name the blocking condition, preserve bounds under reversal and require a correlation before combining standard uncertainties. |

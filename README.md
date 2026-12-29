@@ -289,6 +289,15 @@ oxygen. The report keeps that difference visible at each position.
 python -m devguide.evidence.apomyoglobin
 ```
 
+[Lesson 15](docs/cookbook/15_myoglobin.md) adds 125 myoglobin rows
+from Pfam. Only one of the three measured residues lies inside the
+aligned interval. Use `family_start` to keep all three observations
+on the complete sequence and inspect the original family column.
+
+```bash
+python -m devguide.evidence.myoglobin_family
+```
+
 In [TC10b](docs/cookbook/05_folding.md#read-a-reported-phi), follow
 two reported Φ values to [2JOF](https://www.rcsb.org/structure/2JOF).
 One value is approximately zero. A third residue has no observation

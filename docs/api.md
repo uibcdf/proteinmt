@@ -102,6 +102,34 @@ unresolved letters retain their place. When comparing alignments,
 `review.changed_occurrences(position)` reports changed contributors
 even when the letter counts agree.
 
+### An aligned fragment on a complete sequence
+
+When the family reference covers one contiguous interval, supply
+`reference_sequence=letters, family_start=start` to
+`pmt.family.project_family_environment`. For
+`pmt.biophysics.assess_folding_evidence`, pass the same `family` and
+`family_start`. Its complete sequence comes from the reference form.
+
+`family_start` is the zero-based position of the first ungapped
+family letter in the complete sequence. The whole ungapped row must
+match there. Specify the occurrence explicitly even for a repeated
+fragment. Omitting the start keeps the original full-match requirement
+when both sequences are provided. Without a separate reference sequence,
+the family row itself defines the complete axis.
+
+| Field on `environment.for_group(i)` | Meaning |
+| --- | --- |
+| `reference_position` | Position in the complete sequence, also used by folding and position profiles |
+| `family_position` | Position within the ungapped family reference, used by profile comparisons |
+| `column_index` | Original alignment column, including any preceding insertions |
+
+Outside the interval, a mapped residue can still be `identical` and have
+structural and experimental evidence. Its two family indices, column and
+frequency are `None`. Inside the interval, an unavailable count can
+still have both indices. A profile comparison's `for_group` returns
+`None` for a residue outside the interval. See the
+[worked myoglobin example](cookbook/15_myoglobin.md).
+
 ### Supplied domain intervals
 
 Create `DomainMatch(match_id, family_id, source, start, stop, complete=None)`.

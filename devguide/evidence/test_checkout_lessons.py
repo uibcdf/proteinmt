@@ -23,6 +23,7 @@ COURSE = ROOT / "docs" / "cookbook"
         "11_position_profile.md",
         "13_disorder.md",
         "14_installed_disorder.md",
+        "15_myoglobin.md",
     ],
 )
 def test_checkout_lesson(lesson):
