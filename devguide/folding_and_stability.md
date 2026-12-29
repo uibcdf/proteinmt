@@ -502,6 +502,13 @@ magnitude and test [reversal consistency](https://pubmed.ncbi.nlm.nih.gov/297228
 Two opposite predictions can still both be wrong. Separate a reverse
 value constructed by negation from an independent measurement.
 
+**First archive comparison · 29 December 2026.** The [S669 and S461
+replay](evidence/ddg_benchmark.md) keeps predictions fixed while changing
+the sample and the observations in separate steps. Compare the same
+434 paired rows in [lesson 18](../docs/cookbook/18_ddg_benchmark.md).
+The aggregate result does not establish independence for a new family.
+For two fully specified reports use [the prediction comparison](../docs/api.md#compare-a-saved-prediction-with-a-measurement).
+
 [Tsuboyama and colleagues](https://www.nature.com/articles/s41586-023-06328-6)
 reported a large collection from domains 40–72 residues long. Retain
 assay limits, inference assumptions and construct boundaries. Check

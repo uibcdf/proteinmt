@@ -147,7 +147,99 @@ def test_position_keeps_source_order_limits_and_incomplete_records_separate():
     assert point.measured_ddg == (limit, zero)
     assert point.measured_ddg[0].relation == "<"
     assert point.predicted_ddg == (prediction,)
+    bound, observed = point.measured_ddg
+    (saved,) = point.predicted_ddg
+    assert bound.compare_prediction(saved).issues == ("bounded_value",)
+    assert observed.compare_prediction(saved).issues == ()
     empty = replace(point, folding_ddg=())
     assert empty.measured_ddg == empty.predicted_ddg == ()
     misassigned = replace(point, reference_position=0, reference_symbol="A")
     assert misassigned.measured_ddg == misassigned.predicted_ddg == ()
+
+
+def test_saved_prediction_error_preserves_convention_sources_and_policy():
+    import pyunitwizard as puw
+
+    sub = replace(REF, form_id="sub", sequence="AGD")
+    observed = _review(sub, process="unfolding")
+    saved = _review(
+        sub,
+        kind="prediction",
+        source="saved",
+        value="6000 J/mol",
+        order="reference_minus_alternate",
+        uncertainty=None,
+        uncertainty_definition=None,
+    )
+    assert observed.comparison_issues(saved) == ("different_kind",)
+    with puw.context(default_form="pint", standard_units=["kcal/mol", "nm", "ps"]):
+        policy = puw.configure.get_standard_units()
+        result = observed.compare_prediction(saved)
+        assert isinstance(result, pmt.biophysics.FoldingPredictionComparison)
+        assert result.measurement is observed and result.prediction is saved
+        assert result.issues == ()
+        for field, expected in (
+            (result.signed_error, -1.816),
+            (result.absolute_error, 1.816),
+            (result.zero_change_error, 4.184),
+        ):
+            assert puw.check(field, unit="kJ/mol")
+            assert puw.get_value(field, to_unit="kJ/mol") == pytest.approx(expected)
+        assert puw.configure.get_standard_units() == policy
+    assert observed.uncertainty is not None and saved.uncertainty is None
+
+
+def test_exact_agreement_and_zero_are_not_missing_predictions():
+    import pyunitwizard as puw
+
+    sub = replace(REF, form_id="sub", sequence="AGD")
+    observed = _review(sub, value="0 kJ/mol")
+    saved = _review(sub, kind="prediction", source="saved", value="0 kcal/mol")
+    result = observed.compare_prediction(saved)
+    for value in (result.signed_error, result.absolute_error, result.zero_change_error):
+        assert puw.get_value(value, to_unit="kJ/mol") == 0
+
+
+def test_incompatible_or_bounded_reports_cannot_supply_a_prediction_error():
+    sub = replace(REF, form_id="sub", sequence="AGD")
+    observation = _review(sub)
+
+    def prediction(**options):
+        return _review(sub, source="saved", kind="prediction", **options)
+
+    saved = prediction()
+    for first, second, reason in (
+        (observation, observation, "expected_prediction"),
+        (saved, saved, "expected_measurement"),
+        (observation, prediction(conditions=None), "second_unknown_conditions"),
+        (observation, prediction(conditions="B"), "different_conditions"),
+        (observation, prediction(states="B"), "different_states"),
+        (observation, prediction(value=None, uncertainty=None), "second_missing_value"),
+        (observation, prediction(relation=">"), "bounded_value"),
+        (_review(sub, relation="<="), saved, "bounded_value"),
+        (_review(replace(sub, processing=None)), saved, "first_unknown_processing"),
+        (_review(replace(sub, form_id="other")), saved, "different_forms"),
+        (observation, replace(saved, reference_position=0), "different_position"),
+        (observation, replace(saved, value=None), "second_incomplete_record"),
+        (observation, replace(saved, relation="<"), "bounded_value"),
+        (_review(), _review(kind="prediction"), "first_same_sequence"),
+    ):
+        result = first.compare_prediction(second)
+        assert reason in result.issues
+        assert (
+            result.signed_error
+            is result.absolute_error
+            is result.zero_change_error
+            is None
+        )
+        assert result.measurement is first and result.prediction is second
+    with pytest.raises(TypeError, match="FoldingDDG"):
+        observation.compare_prediction(None)
+
+
+def test_nonfinite_prediction_difference_is_rejected():
+    sub = replace(REF, form_id="sub", sequence="AGD")
+    measured = _review(sub, value="-1e308 kJ/mol")
+    saved = _review(sub, kind="prediction", source="saved", value="1e308 kJ/mol")
+    with pytest.raises(ValueError, match="nonfinite"):
+        measured.compare_prediction(saved)

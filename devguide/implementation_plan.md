@@ -188,6 +188,15 @@ distinguishes the two model assignments from the one experiment.
 This establishes a worked example for step 3. The next method review
 needs separate saved predictions and a documented independent test set.
 
+**Archived estimates · 29 December 2026.** [Lesson 18](../docs/cookbook/18_ddg_benchmark.md)
+and the [retrospective comparison](evidence/ddg_benchmark.md) exercise
+step 4 on saved DDGun and DDGun3D values. On S461 the two methods
+share 434 observations. Separate the change in sample from the change
+in labels. Neither table qualifies a predictor. The next review needs
+an independent family panel with a verifiable development inventory
+and matched forms and assays. Resolve the direct DDGun error discrepancy
+before treating the archived table as a reproduction of the paper.
+
 **Next independent review.** Give a scientist the sources and questions
 for [TC5b](evidence/tc5b_review.md), [apomyoglobin](evidence/apomyoglobin_review.md),
 [the two TC10b studies](evidence/tc10b_review.md),
@@ -227,7 +236,9 @@ same position. A single score would hide disagreements between endpoints.
 4. **Evaluate predictions independently (B1, V2).** Start with saved
    predictions. Use the [method reviews below](#method-reviews) and the
    [qualification record](validation.md#qualification-record) to decide
-   whether each method merits integration for its stated domain.
+   whether each method merits integration for its stated domain. The
+   [initial decision](evidence/ddg_benchmark.md#qualification-decision)
+   leaves both methods under review.
 5. **Revisit a supplied proposal (D1, D4, D5).** Link the evidence to the
    folding or stability requirement in the brief. A later assay can revise
    that assessment while preserving the original prediction. Check whether

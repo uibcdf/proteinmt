@@ -1,0 +1,329 @@
+{
+  "s669_sha256": "def876c7515278aa05ba29b33edaad10417aa91cfdcab68d1bebfb09f2cd2eee",
+  "s461_sha256": "050ccca2631a848ed427d7ba5304d921a29142b50bd06970ebede51d2c44f456",
+  "resampling": {
+    "unit": "PDB entry",
+    "replicates": 5000,
+    "seed": 20261229
+  },
+  "changed": 57,
+  "opposite_sign": 12,
+  "original": {
+    "requested": 669,
+    "entries": 94,
+    "available": {
+      "DDGun": {
+        "count": 642,
+        "unit": "kcal/mol",
+        "mae": 1.266455,
+        "signed_bias": 0.135536,
+        "zero_mae": 1.460131
+      },
+      "DDGun3D": {
+        "count": 667,
+        "unit": "kcal/mol",
+        "mae": 1.109087,
+        "signed_bias": -0.183909,
+        "zero_mae": 1.430451
+      }
+    },
+    "reversal": {
+      "DDGun": {
+        "pairs": 642,
+        "inverse_only": 0,
+        "unit": "kcal/mol",
+        "mean_absolute_sum": 0.120405,
+        "mean_half_sum": 0.054439
+      },
+      "DDGun3D": {
+        "pairs": 667,
+        "inverse_only": 2,
+        "unit": "kcal/mol",
+        "mean_absolute_sum": 0.18096,
+        "mean_half_sum": 0.0494
+      }
+    },
+    "common": {
+      "DDGun": {
+        "count": 640,
+        "unit": "kcal/mol",
+        "mae": 1.265256,
+        "signed_bias": 0.130803,
+        "zero_mae": 1.462037
+      },
+      "DDGun3D": {
+        "count": 640,
+        "unit": "kcal/mol",
+        "mae": 1.132225,
+        "signed_bias": -0.181541,
+        "zero_mae": 1.462037
+      }
+    },
+    "common_entries": 93,
+    "largest_five_rows": 264,
+    "missing_original_context_rows": 10,
+    "multiple_original_contexts_entries": 7,
+    "at_most_half_kcal_mol": {
+      "DDGun": {
+        "count": 181,
+        "unit": "kcal/mol",
+        "mae": 0.895392,
+        "signed_bias": 0.537193,
+        "zero_mae": 0.254254
+      },
+      "DDGun3D": {
+        "count": 181,
+        "unit": "kcal/mol",
+        "mae": 0.599746,
+        "signed_bias": 0.263713,
+        "zero_mae": 0.254254
+      }
+    },
+    "above_half_kcal_mol": {
+      "DDGun": {
+        "count": 459,
+        "unit": "kcal/mol",
+        "mae": 1.411107,
+        "signed_bias": -0.029451,
+        "zero_mae": 1.938309
+      },
+      "DDGun3D": {
+        "count": 459,
+        "unit": "kcal/mol",
+        "mae": 1.3422,
+        "signed_bias": -0.35712,
+        "zero_mae": 1.938309
+      }
+    },
+    "paired_mae_3d_minus_sequence": {
+      "unit": "kcal/mol",
+      "by_row": -0.133031,
+      "by_entry": -0.08628,
+      "by_row_interval_95": [
+        -0.172492,
+        -0.090853
+      ]
+    },
+    "within_entry": {
+      "fewer_than_three": 44,
+      "constant": 0,
+      "usable": 49,
+      "median_spearman": {
+        "DDGun": 0.4,
+        "DDGun3D": 0.4
+      }
+    }
+  },
+  "retained": {
+    "requested": 461,
+    "entries": 48,
+    "available": {
+      "DDGun": {
+        "count": 434,
+        "unit": "kcal/mol",
+        "mae": 0.983323,
+        "signed_bias": 0.187747,
+        "zero_mae": 1.351355
+      },
+      "DDGun3D": {
+        "count": 461,
+        "unit": "kcal/mol",
+        "mae": 0.821894,
+        "signed_bias": -0.180909,
+        "zero_mae": 1.312137
+      }
+    },
+    "reversal": {
+      "DDGun": {
+        "pairs": 434,
+        "inverse_only": 0,
+        "unit": "kcal/mol",
+        "mean_absolute_sum": 0.149539,
+        "mean_half_sum": 0.068779
+      },
+      "DDGun3D": {
+        "pairs": 461,
+        "inverse_only": 0,
+        "unit": "kcal/mol",
+        "mean_absolute_sum": 0.204338,
+        "mean_half_sum": 0.064425
+      }
+    },
+    "common": {
+      "DDGun": {
+        "count": 434,
+        "unit": "kcal/mol",
+        "mae": 0.983323,
+        "signed_bias": 0.187747,
+        "zero_mae": 1.351355
+      },
+      "DDGun3D": {
+        "count": 434,
+        "unit": "kcal/mol",
+        "mae": 0.838147,
+        "signed_bias": -0.17723,
+        "zero_mae": 1.351355
+      }
+    },
+    "common_entries": 47,
+    "largest_five_rows": 242,
+    "missing_original_context_rows": 2,
+    "multiple_original_contexts_entries": 6,
+    "at_most_half_kcal_mol": {
+      "DDGun": {
+        "count": 128,
+        "unit": "kcal/mol",
+        "mae": 0.82307,
+        "signed_bias": 0.514836,
+        "zero_mae": 0.254898
+      },
+      "DDGun3D": {
+        "count": 128,
+        "unit": "kcal/mol",
+        "mae": 0.493758,
+        "signed_bias": 0.209367,
+        "zero_mae": 0.254898
+      }
+    },
+    "above_half_kcal_mol": {
+      "DDGun": {
+        "count": 306,
+        "unit": "kcal/mol",
+        "mae": 1.050356,
+        "signed_bias": 0.050925,
+        "zero_mae": 1.810003
+      },
+      "DDGun3D": {
+        "count": 306,
+        "unit": "kcal/mol",
+        "mae": 0.982206,
+        "signed_bias": -0.338944,
+        "zero_mae": 1.810003
+      }
+    },
+    "paired_mae_3d_minus_sequence": {
+      "unit": "kcal/mol",
+      "by_row": -0.145175,
+      "by_entry": -0.140343,
+      "by_row_interval_95": [
+        -0.19896,
+        -0.09832
+      ]
+    },
+    "within_entry": {
+      "fewer_than_three": 22,
+      "constant": 0,
+      "usable": 25,
+      "median_spearman": {
+        "DDGun": 0.495695,
+        "DDGun3D": 0.5
+      }
+    }
+  },
+  "revised": {
+    "requested": 461,
+    "entries": 48,
+    "available": {
+      "DDGun": {
+        "count": 434,
+        "unit": "kcal/mol",
+        "mae": 0.961233,
+        "signed_bias": 0.156334,
+        "zero_mae": 1.344288
+      },
+      "DDGun3D": {
+        "count": 461,
+        "unit": "kcal/mol",
+        "mae": 0.806217,
+        "signed_bias": -0.210482,
+        "zero_mae": 1.305484
+      }
+    },
+    "reversal": {
+      "DDGun": {
+        "pairs": 434,
+        "inverse_only": 0,
+        "unit": "kcal/mol",
+        "mean_absolute_sum": 0.149539,
+        "mean_half_sum": 0.068779
+      },
+      "DDGun3D": {
+        "pairs": 461,
+        "inverse_only": 0,
+        "unit": "kcal/mol",
+        "mean_absolute_sum": 0.204338,
+        "mean_half_sum": 0.064425
+      }
+    },
+    "common": {
+      "DDGun": {
+        "count": 434,
+        "unit": "kcal/mol",
+        "mae": 0.961233,
+        "signed_bias": 0.156334,
+        "zero_mae": 1.344288
+      },
+      "DDGun3D": {
+        "count": 434,
+        "unit": "kcal/mol",
+        "mae": 0.821495,
+        "signed_bias": -0.208643,
+        "zero_mae": 1.344288
+      }
+    },
+    "common_entries": 47,
+    "largest_five_rows": 242,
+    "missing_original_context_rows": 2,
+    "multiple_original_contexts_entries": 6,
+    "at_most_half_kcal_mol": {
+      "DDGun": {
+        "count": 128,
+        "unit": "kcal/mol",
+        "mae": 0.801742,
+        "signed_bias": 0.487883,
+        "zero_mae": 0.252945
+      },
+      "DDGun3D": {
+        "count": 128,
+        "unit": "kcal/mol",
+        "mae": 0.481023,
+        "signed_bias": 0.182414,
+        "zero_mae": 0.252945
+      }
+    },
+    "above_half_kcal_mol": {
+      "DDGun": {
+        "count": 306,
+        "unit": "kcal/mol",
+        "mae": 1.027948,
+        "signed_bias": 0.017647,
+        "zero_mae": 1.800797
+      },
+      "DDGun3D": {
+        "count": 306,
+        "unit": "kcal/mol",
+        "mae": 0.963915,
+        "signed_bias": -0.372222,
+        "zero_mae": 1.800797
+      }
+    },
+    "paired_mae_3d_minus_sequence": {
+      "unit": "kcal/mol",
+      "by_row": -0.139737,
+      "by_entry": -0.143851,
+      "by_row_interval_95": [
+        -0.188144,
+        -0.096586
+      ]
+    },
+    "within_entry": {
+      "fewer_than_three": 22,
+      "constant": 0,
+      "usable": 25,
+      "median_spearman": {
+        "DDGun": 0.494357,
+        "DDGun3D": 0.502157
+      }
+    }
+  }
+}

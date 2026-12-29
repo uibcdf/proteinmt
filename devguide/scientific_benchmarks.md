@@ -593,6 +593,20 @@ and the [chemical contrast](#pin-ww-and-a-change-in-chemical-state).
 Only the present case permits assignment of a folding ΔΔG to one
 substitution. Independent review of the source interpretation remains open.
 
+### Retrospective folding errors
+
+**B2 and V2 · 29 December 2026.** [Lesson 18](../docs/cookbook/18_ddg_benchmark.md)
+starts with the [installed API](../docs/api.md#compare-a-saved-prediction-with-a-measurement)
+on a controlled pair. The [archive check](evidence/ddg_benchmark.md)
+then holds the direct prediction columns fixed through two changes
+of reference. Of 461 revised observations, 434 have both estimates.
+Five PDB entries supply 242 of those pairs. Compare the zero-change
+baseline, signed errors, within-entry rank coverage and paired interval.
+The direct DDGun MAE differs from the paper on the initial archive.
+[Regression tests](evidence/test_ddg_benchmark.py) cover the join,
+reversal, omissions, reference changes and paired resampling. The
+archives do not establish method generalization to an unseen family.
+
 ## V3 observed effects
 
 Check [folded fractions](biophysical_properties.md#review-observed-folding-changes)

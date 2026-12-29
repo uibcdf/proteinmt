@@ -331,6 +331,36 @@ record before comparing them.
 [Lesson 17](cookbook/17_ww_substitution.md) traces a fitted contrast
 to a group that has different structural assignments in two models.
 
+### Compare a saved prediction with a measurement
+
+Call `measured.compare_prediction(saved)` with two `FoldingDDG` records
+from `review_folding_ddg`. The receiver must be a measurement and the
+argument a previously supplied prediction. Choose one specific pair
+from the available records. Matching a residue alone leaves the
+alternate, assay and conditions undecided.
+
+The result is a `FoldingPredictionComparison`. It preserves the original
+`measurement` and `prediction`, including each uncertainty and its
+definition. Check `issues` first. Both reports must describe a resolved
+single substitution on the same ordered forms with matching state and
+condition labels and two point values. An incomplete record, wrong
+evidence role, one-sided bound or context mismatch leaves all three
+errors at `None`. Passing another type raises `TypeError`.
+
+| Field | Meaning in kJ/mol |
+| --- | --- |
+| `signed_error` | Predicted minus measured folding ΔΔG after normalizing both reports |
+| `absolute_error` | Magnitude of the signed error |
+| `zero_change_error` | Absolute error of assuming ΔΔG equals zero on that observation |
+
+An exact zero is a value. A positive signed error means the estimate
+is higher on the folding scale. `comparison_issues` still flags
+`different_kind` when checking whether two records are of the same
+kind. Only `compare_prediction` explicitly asks for the two different
+roles. It does not combine uncertainties, establish test independence
+or run a predictor. [Lesson 18](cookbook/18_ddg_benchmark.md) exercises
+the method and the separate comparison of archived aggregate results.
+
 ### Compare two measurements
 
 `compare_properties(reference, alternate, *, reference_reading,

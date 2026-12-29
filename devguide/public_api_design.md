@@ -181,6 +181,16 @@ preserves the original records, including bounds and reported zeros.
 Only `folding_ddg` includes unresolved site comparisons. Each filtered
 result is a view of supplied data. Neither evaluates a method.
 
+**A saved estimate against one observation · 29 December 2026.**
+The [comparison method](../docs/api.md#compare-a-saved-prediction-with-a-measurement)
+requires a measurement followed by a prediction on the same forms and
+endpoint. It never pairs records by tuple order. The single-comparison
+result holds signed, absolute and zero-change errors or the reasons for
+withholding all three. The original same-kind checks remain in force.
+The [published tables](evidence/ddg_benchmark.md) provide a separate
+retrospective comparison keyed to archive rows. Insufficient construct
+metadata precludes presenting those rows as reviewed form pairs.
+
 ## One protein in context
 
 **Available now.** Start with a local MolSysMT object. No alignment,

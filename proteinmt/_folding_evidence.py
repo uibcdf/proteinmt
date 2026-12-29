@@ -1,6 +1,7 @@
 """Review folding observations on declared forms and individual substitutions."""
 
 from dataclasses import dataclass
+from math import isfinite
 from numbers import Real
 
 from proteinmt._measurements import _REVERSE_RELATION, _scalar_quantity
@@ -142,22 +143,85 @@ class FoldingDDG:
         """Check two whole-form point reports for the same ordered pair."""
         return self._comparison_issues(other, whole_forms=True)
 
-    def _comparison_issues(self, other, *, whole_forms):
+    def compare_prediction(
+        self, prediction: "FoldingDDG"
+    ) -> "FoldingPredictionComparison":
+        """Compare a saved prediction to this measured single substitution.
+
+        Require the same ordered forms, states and conditions. Report errors
+        in kJ/mol for folding, alternate minus reference. A bound or missing
+        context leaves the errors unavailable. The comparison does not
+        establish independence or combine the two reported uncertainties.
+        """
+        issues = self._comparison_issues(prediction, whole_forms=False, forecast=True)
+        signed = baseline = None
+        if not issues:
+            from proteinmt._providers import quantities
+
+            puw = quantities()
+            observed = float(puw.get_value(self.value, to_unit="kJ/mol"))
+            estimated = float(puw.get_value(prediction.value, to_unit="kJ/mol"))
+            error = estimated - observed
+            if not isfinite(error):
+                raise ValueError("nonfinite folding prediction error")
+            signed = puw.quantity(error, "kJ/mol")
+            baseline = puw.quantity(abs(observed), "kJ/mol")
+        return FoldingPredictionComparison(self, prediction, issues, signed, baseline)
+
+    def _comparison_issues(self, other, *, whole_forms, forecast=False):
         if not isinstance(other, FoldingDDG):
             raise TypeError("expected a reviewed FoldingDDG")
         issues = []
         for side, record in (("first", self), ("second", other)):
             reasons = record.form_issues if whole_forms else record.issues
             issues.extend(f"{side}_{item}" for item in reasons)
+            if (
+                forecast
+                and not reasons
+                and (
+                    record.reference_position is None
+                    or record.value is None
+                    or record.relation is None
+                )
+            ):
+                issues.append(f"{side}_incomplete_record")
         if self.forms != other.forms:
             issues.append("different_forms")
-        for field in ("states", "conditions", "kind"):
+        for field in ("states", "conditions"):
             a, b = getattr(self, field), getattr(other, field)
             if a is not None and b is not None and a != b:
                 issues.append(f"different_{field}")
-        if self.reported_relation != "=" or other.reported_relation != "=":
+        if forecast:
+            if self.kind != "measurement":
+                issues.append("expected_measurement")
+            if other.kind != "prediction":
+                issues.append("expected_prediction")
+            if self.reference_position != other.reference_position:
+                issues.append("different_position")
+        elif self.kind != other.kind:
+            issues.append("different_kind")
+        if any(
+            r.reported_relation != "=" or (forecast and r.relation not in (None, "="))
+            for r in (self, other)
+        ):
             issues.append("bounded_value")
         return tuple(issues)
+
+
+@dataclass(frozen=True, slots=True)
+class FoldingPredictionComparison:
+    """A retrospective error and the absolute error for a zero-change estimate."""
+
+    measurement: FoldingDDG
+    prediction: FoldingDDG
+    issues: tuple[str, ...]
+    signed_error: object | None
+    zero_change_error: object | None
+
+    @property
+    def absolute_error(self) -> object | None:
+        """Magnitude of the prediction error, including an exact zero."""
+        return None if self.signed_error is None else abs(self.signed_error)
 
 
 def _molar_energy(value):

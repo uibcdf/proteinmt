@@ -445,3 +445,29 @@ in the lesson and tests. No new dependency was introduced.
 
 The checkout passed 554 tests. The two existing MolSysMT
 `StructuralAttributeOffAxisWarning` warnings recurred during conversion.
+
+### A measurement and a saved prediction
+
+**29 December 2026.** The public [comparison](../docs/api.md#compare-a-saved-prediction-with-a-measurement)
+accepts one already reviewed `FoldingDDG` argument. The type check
+matches the existing comparison methods. It adds no argument conversion.
+PyUnitWizard reads and returns explicit kJ/mol quantities through the
+existing optional boundary. Source records retain their own uncertainty
+definitions. No provider, executable, remote lookup or installation
+route was added.
+
+The [archive study](evidence/ddg_benchmark.md) compares published
+columns. Its two exact inputs, original units, direction, omissions,
+limits of independence and unresolved discrepancy are recorded there.
+The checkout reader uses the standard library and rejects a different
+input digest. Reopening the study for provider integration requires
+separate checks of attribution, terms, revisions and numerical behavior.
+
+Using the preceding scientific pins with CPython 3.14.10 and Pytest
+Receptor 1.2.2, 120 selected checks passed. They covered the public
+API, folding forms, properties, cookbook registration and core examples,
+the folding evidence, TC10b, both WW studies, the archive comparison
+and lessons 17 and 18. On Python 3.12.12 and 3.14.10 both aggregate
+replays matched, and type inspection without site packages covered
+19 public functions, 79 records and 118 methods or properties.
+The full suite and a package build await a coordinated Ixtlilton turn.

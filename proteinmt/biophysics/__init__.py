@@ -3,6 +3,7 @@
 from proteinmt._folding_evidence import (
     FoldedFractionChange,
     FoldingDDG,
+    FoldingPredictionComparison,
     review_folded_fraction,
     review_folding_ddg,
 )
@@ -40,6 +41,7 @@ __all__ = [
     "FoldedFractionChange",
     "FoldingDDG",
     "FoldingPosition",
+    "FoldingPredictionComparison",
     "FoldingRegion",
     "FoldingReview",
     "PhiObservation",

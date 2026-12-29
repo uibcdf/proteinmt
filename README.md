@@ -333,6 +333,15 @@ why two NMR models contribute only one experimental record.
 python -m devguide.evidence.ww_substitution
 ```
 
+[Lesson 18](docs/cookbook/18_ddg_benchmark.md) compares a saved prediction
+with a measurement using `measurement.compare_prediction(prediction)`.
+Then explore how missing predictions and revised measurements change the
+errors in two published tables. This command reads the saved aggregates.
+
+```bash
+python -m devguide.evidence.ddg_benchmark
+```
+
 ## Explore the plan
 
 - Read the [scientific vision](devguide/scientific_vision.md), including

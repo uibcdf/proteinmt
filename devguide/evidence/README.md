@@ -15,6 +15,12 @@ question in [lesson 14](../../docs/cookbook/14_installed_disorder.md).
 It compares the complete letters supplied through two independent
 sources and the local score vectors on 5IP4.
 
+The [folding error study](ddg_benchmark.md) revisits two archived
+prediction columns on S669 and its revision S461. [Lesson 18](../../docs/cookbook/18_ddg_benchmark.md)
+compares a synthetic pair through the public API, then inspects saved
+aggregates on identical rows. The optional recalculation takes two
+local files.
+
 **Observed on 15 December 2026 · Linux · Python 3.14.10.** This is a
 software and interpretation study. It uses public examples and assay
 metadata. No model ran, no weights were requested and no sequence was
