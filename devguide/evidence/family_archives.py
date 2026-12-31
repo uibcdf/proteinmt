@@ -67,7 +67,27 @@ def _mean(values):
     return round(fmean(values), 6) if values else None
 
 
-def disorder(reference, archive):
+def _disorder_metrics(eligible, scores, assigned, blocks):
+    if scores.keys() != eligible.keys():
+        raise ValueError("different coverage of eligible targets")
+    _, _, aucs = target_ranks(eligible, scores)
+    per_target = {key: aucs[key] for key in assigned if key in aucs}
+    values = [
+        fmean(per_target[k] for k in block if k in per_target)
+        for block in blocks
+        if any(k in per_target for k in block)
+    ]
+    return {
+        "eligible_two_class": len(aucs),
+        "eligible_mean_auc": _mean(aucs.values()),
+        "assigned_two_class": len(per_target),
+        "scored_groups": len(values),
+        "assigned_mean_auc": _mean(per_target.values()),
+        "group_mean_auc": _mean(values),
+    }
+
+
+def disorder(reference, archive, *, installed_profiles=None):
     """Balance the archive by connected groups, retaining only two-class targets."""
     path = Path(verified_path(reference, caid.REFERENCE_SHA256))
     targets = caid._reference(path.read_text(encoding="ascii"))
@@ -83,23 +103,22 @@ def disorder(reference, archive):
             scores = {
                 k: profiles[k][0] for k in eligible if profiles.get(k) is not None
             }
-            if scores.keys() != eligible.keys():
-                raise ValueError("different coverage of eligible targets")
-            _, _, aucs = target_ranks(eligible, scores)
-            per_target = {key: aucs[key] for key in assigned if key in aucs}
-            values = [
-                fmean(per_target[k] for k in block if k in per_target)
-                for block in blocks
-                if any(k in per_target for k in block)
-            ]
-            metrics[method] = {
-                "eligible_two_class": len(aucs),
-                "eligible_mean_auc": _mean(aucs.values()),
-                "assigned_two_class": len(per_target),
-                "scored_groups": len(values),
-                "assigned_mean_auc": _mean(per_target.values()),
-                "group_mean_auc": _mean(values),
-            }
+            metrics[method] = _disorder_metrics(eligible, scores, assigned, blocks)
+            if installed_profiles is not None and method == "Metapredict-v3":
+                current = _disorder_metrics(
+                    eligible, installed_profiles, assigned, blocks
+                )
+                differences = [
+                    abs(x - y)
+                    for key in eligible
+                    for x, y in zip(installed_profiles[key], scores[key], strict=True)
+                ]
+                metrics["installed"] = dict(
+                    current,
+                    all_positions=len(differences),
+                    mean_absolute_difference=round(fmean(differences), 9),
+                    maximum_absolute_difference=round(max(differences), 9),
+                )
     return {
         "eligible": len(eligible),
         "unassigned": len(eligible) - len(assigned),

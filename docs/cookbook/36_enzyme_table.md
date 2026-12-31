@@ -34,6 +34,19 @@ a difference of +8.2 K. The two printed midpoints give +8.1 K.
 Retain both results. Rounding could account for the discrepancy.
 The unrounded values would be needed to decide.
 
+Check the printed precision explicitly. Allow half the last reported
+place on either side of each value. Include ties at both ends.
+
+```python
+from devguide.evidence.tim_table import compatible_range
+
+reported = Record("algoTIM", "reported", Decimal("67.2"), Decimal("8.2"))
+assert compatible_range(reference, reported) == (Decimal("8.15"), Decimal("8.20"))
+```
+
+The overlap permits a rounding explanation. It cannot identify the
+original unrounded difference or estimate experimental uncertainty.
+
 In the same row the displayed central activity equals that of the
 reference. The accompanying uncertainties differ. A comparison of
 central values alone cannot establish equivalence. Keep the two study

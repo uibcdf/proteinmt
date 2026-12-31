@@ -7,6 +7,29 @@ answer and a test that can disprove it. The phase numbers and identifiers
 are planning references. Follow the [reporting protocol](reporting_protocol.md)
 for independently closable work.
 
+## Current decisions on the ten milestones
+
+**31 December 2026.** Use the [study inputs and controls](evidence/combined_studies.md)
+and [lessons 40–45](../docs/cookbook/README.md#benchmark-register).
+The dated observations below preserve previous dependency and evidence states.
+
+| Milestone | Delivery | Remaining decision |
+| --- | --- | --- |
+| 1. Disorder | [Common positions](../docs/cookbook/40_common_positions.md) and a [separate installed comparison](../docs/cookbook/28_disorder_panel.md) with a fixed checkpoint and family counts | Withhold a public predictor pending exact development membership, independent families and reuse review. |
+| 2. Installation and provenance | [Seven operation boundaries](architecture.md#comparison-and-design-records) and the [local validation procedure](evidence/combined_studies.md#reproduction) | Check the wheel separately from source. MolSysSuite owns the central graph and Recorda inventory. |
+| 3. Independent reader | [Verified blank packet](../docs/cookbook/45_reader_packet.md) for 1TCD, Pfam and 1MBO | A different researcher must record a first pass and resolve differences with the sources. |
+| 4. Integrated measurements | [Three specimens](../docs/cookbook/42_ww_specimens.md), family counts and two 2KCF frames | Seek an independent reading of the site assignment and assay conditions. |
+| 5. ΔΔG methods | [Coverage and error API](../docs/cookbook/41_paired_errors.md) and [four S669 checks](evidence/combined_studies.md#s669-metrics) | Keep the DDGun discrepancy open. Obtain the original S461 family roster before a holdout claim. |
+| 6. Variant forecasts | [Audit by revision](../docs/cookbook/38_variant_effects.md), including chronology and exclusions | No method has qualified for `predict_variant_effects`. A forecast audit compares supplied records only. |
+| 7. Folding evidence | [Original labels](../docs/cookbook/34_early_archive.md) and leave-one-protein-out sensitivity of the summary | Obtain independent timed early-folding labels. Preserve native protection and kinetic Φ as separate endpoints. |
+| 8. Historical design | [TIM rounding intervals](../docs/cookbook/36_enzyme_table.md) and recorded criteria for supplied proposals | Seek raw midpoints, full experimental forms and missing conditions. |
+| 9. ModelMT | [Original deposit and crystal](../docs/cookbook/43_model_axes.md) with verified directional confidence | Repeat on an independent deposit before generalizing the reader. |
+| 10. PeptideMT | [Whole-product API and tdTomato](../docs/cookbook/44_fluorescence.md) with one ion and an independent product reading | Review specimen identity limits with both owners and retain the three-format exercise. |
+
+Prioritize independent evidence and the central installation review
+before expanding the method catalogue. A new archive replay cannot
+resolve missing experimental metadata or establish a training split.
+
 ## Phase 0 · Identity, architecture and admission
 
 | Work | Owner and exit condition |

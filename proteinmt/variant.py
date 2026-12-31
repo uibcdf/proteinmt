@@ -17,6 +17,7 @@ __all__ = [
     "Contrast",
     "FeaturePlacement",
     "Forecast",
+    "ForecastReview",
     "FormComparison",
     "Observation",
     "ProteinForm",
@@ -728,6 +729,36 @@ class VariantEffect:
 
 
 @dataclass(frozen=True, slots=True)
+class ForecastReview:
+    """One saved method revision reviewed on the original observation axis."""
+
+    method_revision: str
+    rows: tuple[VariantEffect, ...]
+    issues: tuple[tuple[str, ...], ...]
+
+    @property
+    def agreement(self) -> tuple[bool | None, ...]:
+        """Keep disagreements distinct from excluded or missing forecasts."""
+        return tuple(
+            None if issues else row.contrast.agreement
+            for row, issues in zip(self.rows, self.issues, strict=True)
+        )
+
+    @property
+    def comparable_indices(self) -> tuple[int, ...]:
+        return tuple(i for i, value in enumerate(self.agreement) if value is not None)
+
+    def _repr_pretty_(self, printer, cycle):
+        _summary(
+            printer,
+            self,
+            method_revision=self.method_revision,
+            occurrences=len(self.rows),
+            comparable=len(self.comparable_indices),
+        )
+
+
+@dataclass(frozen=True, slots=True)
 class VariantEffects:
     """Ordered, unpooled occurrences for one reference and requested readout."""
 
@@ -746,6 +777,28 @@ class VariantEffects:
         return tuple(
             row for row in self.rows if row.contrast.forms.alternate.form_id == form_id
         )
+
+    def review_forecasts(self, method_revision: str) -> ForecastReview:
+        """Audit earlier directions for one exact method, retaining every occurrence.
+
+        The full set of issues distinguishes absent forecasts, other method
+        revisions, unmatched readings and unavailable chronology. Repeated
+        readings remain paired. No forecast is generated or pooled.
+        """
+        _require_text("method_revision", method_revision)
+        issues = []
+        for row in self.rows:
+            pair = row.contrast
+            reasons = list(pair.forecast_issues)
+            if (
+                pair.forecast is not None
+                and pair.forecast.method_revision != method_revision
+            ):
+                reasons.append("different_method_revision")
+            reasons.extend(f"reference_{issue}" for issue in pair.reference.issues)
+            reasons.extend(f"alternate_{issue}" for issue in pair.alternate.issues)
+            issues.append(tuple(reasons))
+        return ForecastReview(method_revision, self.rows, tuple(issues))
 
     def _repr_pretty_(self, printer, cycle):
         _summary(

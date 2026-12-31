@@ -349,6 +349,11 @@ every occurrence of an alternate. Inspect each `VariantEffect` in order.
   `comparison.features` before interpreting this sequence context. The
   experiment still compares whole forms. No causal effect is estimated.
 
+Use `series.review_forecasts(method_revision)` to review a single
+archived revision on the same row axis. `ForecastReview.agreement`
+retains `False` for an earlier direction that disagrees and `None` for
+a missing or excluded comparison. Inspect `comparable_indices` and
+`issues`. A new revision cannot inherit another revision's forecasts.
 [Lesson 38](cookbook/38_variant_effects.md) covers replicates and mismatch.
 For physical measurements use [property comparisons](#biophysics) or
 [folding energies](#folding-measurements-for-a-proteoform-pair).
@@ -363,10 +368,16 @@ The summaries omit raw observations and letters. See the
 ## Design
 
 `pmt.design.assess_design` takes `candidate` and keyword arguments
-`brief`, `evidence=None` and `attempts=()`. It reviews one supplied `DesignCandidate`
+`brief`, `evidence=None`, `attempts=()` and `return_recorda=False`. It reviews one supplied `DesignCandidate`
 against a `DesignBrief`. Give the candidate and brief the same parent
 `ProteinForm`, or use `None` for both when checking absolute limits
 without a parent. Give each revision of the brief its own ID.
+
+An active Recorda session can capture `design_assessment`. Request
+`return_recorda=True` for the assessment and its operation record.
+The record keeps a bounded description of the criteria, dispositions,
+attempt outcomes and any physical comparison orders. Supply safe
+identifiers and condition labels. Keep the original observations.
 
 For each `DesignRequirement`, map its unique ID to one reviewed result
 or an iterable of results. Omit the key for a missing record.
@@ -420,11 +431,43 @@ order, including other candidates. The history supplies provenance.
 Use `evidence` for observations. See [lesson 30](cookbook/30_enzyme_review.md)
 and [lesson 31](cookbook/31_peptide_product.md).
 
+### Peptide evidence in a product
+
+`pmt.design.review_peptide_product` accepts `product` (a `ProteinForm`)
+and ordered `placements`, then the keyword arguments `assessment`,
+`peptide`, `readout`, `reading=None` and `return_recorda=False`.
+
+- For `assessment` use a fresh `peptidemt.review_assessments` result
+  from the original snapshot. PeptideMT owns its interpretation.
+  `PeptideReference(assessment_sha256, snapshot_id, run_id, token, output_key, row_index)`
+  names one output. Use `row_index=None` for a declared rowless status.
+  `peptide.resolve(assessment)` returns the corresponding owner fields.
+  The lookup assumes a trusted review. It cannot authenticate edits
+  to a dictionary. Keep the snapshot for independent verification.
+- Each `PeptidePlacement(occurrence, label, selection)` has a distinct
+  occurrence ID, a display label and an increasing tuple of zero-based
+  positions on the product sequence or `None` for the entire sequence.
+  MolSysMT supplies the correspondence. A repeated segment can make a
+  full-sequence correspondence ambiguous. An exact match establishes
+  sequence agreement only.
+- `PeptideProductReview.for_occurrence(id)` returns `PositionEvidence`
+  or `None` for a missing sequence. Inspect `placement_issue` and the
+  original `placements`. The product's `whole` observation uses only
+  the supplied product `Reading` and `Readout`. Pass `whole` to
+  `assess_design` for an absolute requirement. An unavailable peptide
+  output and a missing product reading have independent meaning.
+
+See [lesson 44](cookbook/44_fluorescence.md) for the two studies and
+the optional `peptide_product` recording boundary in the
+[recording review](../devguide/architecture.md#comparison-and-design-records).
+
 ## Biophysics
 
 | Function | Input and result |
 | --- | --- |
 | `pmt.biophysics.review_position_profile` | One exact sequence and a supplied `PositionProfile`. Inspect [original positions, coverage and placements](#single-sequence-profiles) with `ProfileReview`. |
+| `pmt.biophysics.compare_position_profiles` | Compare one or more saved profiles on [binary labels](#compare-labelled-profiles) for one protein. |
+| `pmt.biophysics.compare_folding_predictions` | Review [several archived series](#compare-several-folding-predictions) on the same ordered measurements. |
 | `pmt.biophysics.compare_properties` | Two forms and their individual `PropertyReading` records. Check [conditions, bounds and uncertainty](#compare-two-measurements) in `PropertyComparison`. |
 | `pmt.biophysics.review_folded_fraction` | A pair of forms and readings on a folded-fraction scale. Inspect the original contrast, position, `delta` and limits on attribution. |
 | `pmt.biophysics.review_folding_ddg` | Two forms and one reported energy difference. Check the [whole-form and single-substitution results](#two-interpretations-of-a-reported-folding-energy) separately. |
@@ -495,6 +538,17 @@ from `review_folding_ddg`. Pass a complete `FoldingReview` from
 `assess_folding_evidence` to reuse its structural and family context.
 Pass `review.folding_ddg` for the records alone. Both include original
 measurements without a site.
+
+When a loaded review contains an eligible whole-form measurement,
+`feature_contexts` retains a `FeatureContext` for every supplied feature
+placement. Its `positions` follow the source interval. Positions on
+the reference carry direct context. On the alternate, only identical
+resolved correspondences carry context. Other positions retain `None`.
+An unlocalized feature has an empty interval axis. Inspect the source
+`placement.issues` before interpreting `selected_sites`. Alternatives
+can refer to the same event. An empty context supplies no new evidence
+about chemical occupancy. [Lesson 42](cookbook/42_ww_specimens.md)
+shows how to read an energy for a complete form alongside these sites.
 
 ```python
 pair = pmt.variant.compare_proteoforms(reference, alternate)
@@ -620,6 +674,27 @@ roles. It does not combine uncertainties, establish test independence
 or run a predictor. [Lesson 18](cookbook/18_ddg_benchmark.md) exercises
 the method and the separate comparison of archived aggregate results.
 
+### Compare several folding predictions
+
+`compare_folding_predictions(measurements, predictions, *, return_recorda=False)`
+returns a `FoldingPredictionPanel`. Supply a nonempty ordered series
+of reviewed `FoldingDDG` measurements. Each key of `predictions` names
+a method revision and maps to an equally long series of reviewed
+predictions or `None` entries. Pair by occurrence, including replicates.
+The caller supplies the method labels and original order.
+
+`panel.for_method(name)` returns a `FoldingMethodReview` with the
+per-occurrence `comparisons`, `issues` and two `FoldingErrors` reports.
+`available.indices` identifies this method's usable pairs. `shared.indices`
+equals `panel.shared_indices` for every method. Each pair uses
+`FoldingDDG.compare_prediction`, including its exclusions for bounds,
+different forms and incompatible contexts. `bias` is the mean signed
+error (prediction minus measurement). `mean_absolute_error` and
+`zero_change_mae` use the same occurrences. These quantities are in
+kJ/mol. An empty comparison has no estimate. See
+[lesson 41](cookbook/41_paired_errors.md). The optional Recorda profile
+is `folding_prediction_panel`.
+
 ### Compare two measurements
 
 `compare_properties(reference, alternate, *, reference_reading,
@@ -674,6 +749,26 @@ explicit error `correlation` in [−1, 1], to obtain the combined standard
 uncertainty. `uncertainty_issues` describes any missing requirement
 independently of the central value. ProteinMT never infers a correlation
 from the two source IDs.
+
+### Compare labelled profiles
+
+`compare_position_profiles(reference, profiles, *, higher_is_positive, return_recorda=False)`
+accepts `PositionLabels(reference=form, source=..., endpoint=..., labels=..., conditions=None)`
+and an ordered nonempty series of `PositionProfile` records.
+Provide exactly one integer 0, integer 1 or `None` per original position.
+Declare a common score direction explicitly. A specified condition must
+match each profile. With `conditions=None` the caller leaves that filter
+open. Supply a comparable endpoint for every occurrence.
+
+`ProfileComparison.rows` contains one `ProfileEvaluation` per input.
+Inspect its `review`, `issues`, labelled `positions` and `auroc`.
+The area under the receiver operating characteristic curve (AUROC)
+counts positive–negative pairs with half credit for ties. Each
+`shared_auroc` uses the intersection `shared_positions`. Incompatible
+inputs leave that intersection empty. `shared_issues` distinguishes
+missing support from a single class. Neither has a defined AUROC.
+[Lesson 40](cookbook/40_common_positions.md) covers tied ranks, gaps
+and condition changes. The optional Recorda profile is `position_comparison`.
 
 ### Single sequence profiles
 

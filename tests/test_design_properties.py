@@ -50,6 +50,78 @@ def measured(**options):
     )
 
 
+def test_design_record_keeps_limits_orders_and_omissions(tmp_path):
+    rec = pytest.importorskip("recorda")
+    if not hasattr(rec, "call"):
+        pytest.skip("requires recorda.call")
+    attempt = d.DesignAttempt(
+        attempt_id="trial-p",
+        brief_id=brief.brief_id,
+        plan_id="plan",
+        source="original-source",
+        outcome="failed",
+        reason="sensitive-note",
+    )
+    path = tmp_path / "design.jsonl"
+    observation = measured(relation="<=")
+    with rec.session("review", path=path):
+        assessment, journal = d.assess_design(
+            candidate,
+            brief=brief,
+            evidence={"change": observation},
+            attempts=[attempt],
+            return_recorda=True,
+        )
+    assert assessment.attempts == (attempt,)
+    assert rec.inspect_operation(path, journal.operation_id) == journal
+    (op,) = journal.operations
+    assert op["inputs"]["attempt_0"] == "trial-p"
+    assert op["parameters"]["rule_0_threshold"] == "2000 J/mol"
+    assert op["parameters"]["rule_0_comparison_unit"] == "kJ/mol"
+    assert op["parameters"]["rule_0_temperature"] == "298 K"
+    result = op["outputs"]["assessment"]
+    assert result["orders"] == {"alternate_minus_reference": 1}
+    assert result["by_requirement"][0]["issues"] == {"inconclusive_bound": 1}
+    assert result["attempt_outcomes"] == {"failed": 1}
+    assert "sensitive-note" not in journal.to_json()
+    assert "original-source" not in journal.to_json()
+    hidden = rec.CapturePolicy(inputs=False, parameters=False, outputs=False)
+    with rec.session("hidden", path=tmp_path / "hidden.jsonl", capture_policy=hidden):
+        other, record = d.assess_design(
+            candidate,
+            brief=brief,
+            evidence={"change": observation},
+            attempts=iter([attempt]),
+            return_recorda=True,
+        )
+    assert other == assessment
+    assert all(not record.operations[0][k] for k in ("inputs", "parameters", "outputs"))
+    with pytest.raises(TypeError, match="return_recorda"):
+        d.assess_design(candidate, brief=brief, return_recorda=1)
+
+
+def test_large_brief_with_implicit_record_keeps_failure_and_policy(tmp_path):
+    rec = pytest.importorskip("recorda")
+    if not hasattr(rec, "call"):
+        pytest.skip("requires recorda.call")
+    many = replace(
+        brief,
+        requirements=tuple(replace(rule, requirement_id=str(i)) for i in range(75)),
+    )
+    path = tmp_path / "many.jsonl"
+    with rec.session("many", path=path):
+        result, journal = d.assess_design(candidate, brief=many, return_recorda=True)
+        with pytest.raises(TypeError):
+            d.assess_design(candidate, brief=many, attempts=[object()])
+    assert len(result.requirements) == 75
+    assert journal.operations[0]["parameters"]["criteria_omitted"] is True
+    assert journal.operations[0]["inputs"]["requirement_ids_omitted"] is True
+    assert journal.operations[0]["outputs"]["assessment"]["by_requirement"] is None
+    failed = rec.inspect(path).operations[-1]
+    assert rec.inspect_operation(path, failed["id"]).status == "failed"
+    assert not failed["outputs"]
+
+
 @pytest.mark.parametrize(
     "criterion,relation,expected",
     [

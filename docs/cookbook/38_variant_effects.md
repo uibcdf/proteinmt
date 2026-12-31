@@ -80,6 +80,18 @@ assert row.contrast.agreement is None
 assert one.substitution_issues == ("missing_sequence_comparison",)
 ```
 
+Inspect a single revision on the original occurrence axis. Missing
+forecasts and incompatible observations can coexist in one row.
+
+```python
+audit = report.review_forecasts("method 1")
+assert audit.comparable_indices == (0,)
+assert audit.agreement == (False, None, None, None)
+assert audit.issues[3] == ("reference_missing_reading",)
+assert report.review_forecasts("method 2").comparable_indices == ()
+assert repeat.review_forecasts("method 1").issues == (("forecast_not_earlier",),)
+```
+
 The sign check uses point estimates. Neither a significance test nor
 predictive performance follows. With a precomputed
 [sequence comparison](37_feature_sites.md), pass the comparison in

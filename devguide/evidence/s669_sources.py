@@ -3,6 +3,8 @@
 import csv
 import io
 from decimal import Decimal
+from math import sqrt
+from statistics import correlation, fmean
 from zipfile import ZipFile
 
 from devguide.evidence import ddg_benchmark as benchmark
@@ -80,3 +82,39 @@ def replay(zenodo, archive):
         return compare(
             csv.DictReader(io.StringIO(content.decode("utf-8"))), csv.DictReader(other)
         )
+
+
+def _metrics(rows, name, columns):
+    pairs = [
+        (float(row[name + "_dir"]), float(row["DDG_checked_dir"]))
+        for row in rows
+        if all(row[c] for c in columns)
+    ]
+    estimates, observed = zip(*pairs, strict=True)
+    return (
+        len(pairs),
+        round(correlation(estimates, observed), 4),
+        round(sqrt(fmean((x - y) ** 2 for x, y in pairs)), 4),
+        round(fmean(abs(x - y) for x, y in pairs), 4),
+    )
+
+
+def source_sensitivity(archive):
+    """Return n, Pearson r, RMSE and MAE in the original kcal/mol convention."""
+    with open(
+        verified_path(archive, benchmark.ORIGINAL), encoding="utf-8", newline=""
+    ) as stream:
+        rows = list(csv.DictReader(stream))
+    if len(rows) != 669:
+        raise ValueError("expected the complete direct S669 table")
+    both = [name + suffix for name in benchmark.METHODS for suffix in ("_dir", "_inv")]
+    complete = [k for k in rows[0] if k.endswith(("_dir", "_inv"))]
+    return {
+        name: {
+            "direct": _metrics(rows, name, [name + "_dir"]),
+            "reversible": _metrics(rows, name, [name + "_dir", name + "_inv"]),
+            "both_methods": _metrics(rows, name, both),
+            "all_methods": _metrics(rows, name, complete),
+        }
+        for name in benchmark.METHODS
+    }

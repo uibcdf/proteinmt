@@ -61,3 +61,22 @@ def check_differences(records):
         if row.status == "reported"
         and row.midpoint - reference.midpoint != row.difference
     }
+
+
+def compatible_range(reference: Record, row: Record) -> tuple[Decimal, Decimal] | None:
+    """Intersect the two display intervals assuming nearest-place rounding.
+
+    Include ties at both endpoints. This is a compatibility check on printed
+    figures. It provides neither an uncertainty estimate nor the raw data.
+    """
+    if reference.midpoint is None or row.midpoint is None or row.difference is None:
+        raise ValueError("three printed numbers are required")
+
+    def radius(number):
+        return Decimal("0.5").scaleb(number.as_tuple().exponent)
+
+    delta = row.midpoint - reference.midpoint
+    tolerance = radius(row.midpoint) + radius(reference.midpoint)
+    lo = max(delta - tolerance, row.difference - radius(row.difference))
+    hi = min(delta + tolerance, row.difference + radius(row.difference))
+    return (lo, hi) if lo <= hi else None

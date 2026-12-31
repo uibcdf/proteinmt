@@ -29,6 +29,8 @@ def _python_cells(document, *, before=None):
         COURSE / "04_forms.md",
         COURSE / "12_properties.md",
         COURSE / "38_variant_effects.md",
+        COURSE / "40_common_positions.md",
+        COURSE / "41_paired_errors.md",
     ],
 )
 def test_installed_examples(document):

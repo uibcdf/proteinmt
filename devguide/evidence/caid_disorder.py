@@ -11,6 +11,7 @@ from zipfile import ZipFile
 
 from devguide.evidence.region_example import verified_path
 from proteinmt.biophysics import PositionProfile, review_position_profile
+from proteinmt.biophysics._profile_comparison import _auc
 
 METHODS = ("Metapredict-v3", "AIUPred")
 REFERENCE_SHA256 = "b65848395557c751a818dc38049c89d95534c05fbe6f14651e9f5bfd2bb60469"
@@ -81,17 +82,6 @@ def _profiles(text, method, targets):
             None if reviewed.mismatch_positions else (reviewed.values, "".join(states))
         )
     return profiles
-
-
-def _auc(positives, negatives):
-    """Count concordant pairs on the deposited score grid, giving ties half credit."""
-    if not positives or not negatives:
-        return None
-    lower = twice_wins = 0
-    for score in sorted(positives.keys() | negatives.keys()):
-        twice_wins += positives[score] * (2 * lower + negatives[score])
-        lower += negatives[score]
-    return twice_wins / (2 * positives.total() * negatives.total())
 
 
 def _reported(value):

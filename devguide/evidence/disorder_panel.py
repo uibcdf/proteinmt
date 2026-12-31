@@ -59,7 +59,7 @@ def rank_summary(targets, profiles):
     }
 
 
-def installed_summary(eligible):
+def installed_summary(eligible, *, source_files=None):
     """Use a fresh interpreter and the same verified V3 checkpoint as lesson 14."""
     if eligible != eligible_targets(eligible):
         raise ValueError("unsupported V3 inputs")
@@ -74,7 +74,14 @@ def installed_summary(eligible):
         raise RuntimeError("could not verify the actual checkpoint read")
     if set(blocked).difference({"IPv6 socket", "fc-list"}):
         raise RuntimeError("unexpected network or process operation")
-    return rank_summary(eligible, profiles)
+    summary = rank_summary(eligible, profiles)
+    if source_files is not None:
+        from devguide.evidence.family_archives import disorder
+
+        summary["family_comparison"] = disorder(
+            *source_files, installed_profiles=profiles
+        )
+    return summary
 
 
 def replay(reference, archive, *, installed=False):
@@ -104,5 +111,7 @@ def replay(reference, archive, *, installed=False):
         "installed": None,
     }
     if installed:
-        result["installed"] = installed_summary(eligible)
+        result["installed"] = installed_summary(
+            eligible, source_files=(reference, archive)
+        )
     return result

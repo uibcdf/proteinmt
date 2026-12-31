@@ -28,6 +28,18 @@ from proteinmt.biophysics._position_profile import (
     review_position_profile,
 )
 from proteinmt.biophysics._positions import CopyPosition
+from proteinmt.biophysics._prediction_panel import (
+    FoldingErrors,
+    FoldingMethodReview,
+    FoldingPredictionPanel,
+    compare_folding_predictions,
+)
+from proteinmt.biophysics._profile_comparison import (
+    PositionLabels,
+    ProfileComparison,
+    ProfileEvaluation,
+    compare_position_profiles,
+)
 from proteinmt.biophysics._properties import (
     AssayConditions,
     PropertyComparison,
@@ -35,6 +47,7 @@ from proteinmt.biophysics._properties import (
     compare_properties,
 )
 from proteinmt.biophysics._proteoform_ddg import (
+    FeatureContext,
     ProteoformDDGEntry,
     ProteoformDDGReview,
     SubstitutionContext,
@@ -46,16 +59,23 @@ __all__ = [
     "CopyPosition",
     "ExchangeMeasurement",
     "ExchangePlacement",
+    "FeatureContext",
     "FoldedFractionChange",
     "FoldingCoverage",
     "FoldingDDG",
+    "FoldingErrors",
     "FoldingGroup",
+    "FoldingMethodReview",
     "FoldingPosition",
     "FoldingPredictionComparison",
+    "FoldingPredictionPanel",
     "FoldingRegion",
     "FoldingReview",
     "PhiObservation",
+    "PositionLabels",
     "PositionProfile",
+    "ProfileComparison",
+    "ProfileEvaluation",
     "ProfilePosition",
     "ProfileReview",
     "PropertyComparison",
@@ -67,6 +87,8 @@ __all__ = [
     "PulseProfile",
     "SubstitutionContext",
     "assess_folding_evidence",
+    "compare_folding_predictions",
+    "compare_position_profiles",
     "compare_properties",
     "review_folded_fraction",
     "review_folding_ddg",

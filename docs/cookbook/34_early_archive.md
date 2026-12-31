@@ -28,6 +28,7 @@ With all three pinned files in the working directory, run this block.
 result = early_archive.replay(".")
 assert (result["proteins"], result["positions"], result["early_labels"]) == (30, 3398, 482)
 print(result)
+assert result["omit_one_mean_difference_range"] == (0.020986, 0.031551)
 ```
 
 The two means round to 0.805 and 0.831 in the order EFoldMine and
@@ -37,3 +38,9 @@ population used for the published cross-validation. The external
 protection data answer a different question. For a new test of early
 folding, require independent experimental labels, the corresponding
 time and assay definitions, and a development inventory for each model.
+
+The [public comparison](40_common_positions.md) checks the full
+shared axis on each protein. Omitting one protein at a time from the
+mean of the paired differences gives the range above. This sensitivity
+check changes the weighting of saved results. It fits no model and
+supplies no independent test set.

@@ -72,6 +72,11 @@ replay the full studies from the checkout.
 | Published measurements or a saved product assessment | Which observations support the stated requirement? | [Review yeast TIM](docs/cookbook/30_enzyme_review.md) and [a peptide-bearing reagent](docs/cookbook/31_peptide_product.md) |
 | Folding evidence with Recorda | Which molecular decisions and unresolved placements can I inspect? | [Reopen a folding review](docs/cookbook/32_folding_record.md) |
 | Archived predictions and shared annotations | How do the comparisons change with group weighting? | [Check family coverage](docs/cookbook/33_family_archives.md) and [early folding labels](docs/cookbook/34_early_archive.md) |
+| Labelled positions and saved scores | Which positions can both methods score? | [Compare the masks](docs/cookbook/40_common_positions.md) |
+| Measured and reported folding energies | How much does the error depend on missing estimates? | [Review matched measurements](docs/cookbook/41_paired_errors.md) |
+| Modified specimens with identical letters | Which measurement belongs to this preparation? | [Trace three Pin WW specimens](docs/cookbook/42_ww_specimens.md) |
+| An existing model and a crystal | How do I read directional confidence at the same reference position? | [Check the ModelMT axes](docs/cookbook/43_model_axes.md) |
+| A peptide observed in a protein product | Which placement is supported and what was measured on the full product? | [Read tdTomato with PeptideMT](docs/cookbook/44_fluorescence.md) |
 | A protection interval or a reported Φ | Which copies contain the position, and which substitution was measured? | [Trace an experiment on two copies](devguide/folding_and_stability.md#trace-an-experiment-on-two-copies) |
 | An NMR exchange measurement | Which proton in the loaded structure does the measurement describe? | [Inspect the published TC5b example](devguide/folding_and_stability.md#inspect-native-exchange-in-tc5b) |
 | A measurement and several models | Which observations fall in the selected part of a particular helix in each model? | [Trace a region across models](docs/cookbook/05_folding.md#locate-measurements-within-a-region) |

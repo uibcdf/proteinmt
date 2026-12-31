@@ -240,3 +240,37 @@ PyUnitWizard continues to own the energy conversions. Standalone form
 and contrast helpers, other scientific operations and installed
 qualification remain outside these three checks. Revisit at the next
 independent operation, provider change or installed package review.
+
+### Comparison and design records
+
+**31 December 2026.** The package has 26 public functions. Seven accept
+keyword-only `return_recorda`. The three earlier boundaries above remain.
+The four additions retain the full native return by default. With
+`return_recorda=True` callers also receive the operation view. No operation
+starts a scoring service or fetches a record.
+
+| Operation | Capture profile | Decision and exclusions |
+| --- | --- | --- |
+| `biophysics.compare_position_profiles` | `position_comparison` | Declared direction, endpoint, condition filter, masked and shared support, ties through the reported AUROCs and reasons for abstention |
+| `biophysics.compare_folding_predictions` | `folding_prediction_panel` | Source occurrences for small ordered panels, coverage per method, shared rows and reasons for missing pairs |
+| `design.assess_design` | `design_assessment` | Criterion, threshold, comparison unit, condition fields, order counts, outcomes and attempt IDs for bounded inputs |
+| `design.review_peptide_product` | `peptide_product` | Detached assessment identity, count of requested placements, MolSysMT child operations, pair status counts and product reading issues |
+
+Use nonconfidential source identifiers, study labels and scalar criteria.
+Recorda controls input, parameter and output policy. Identifiers are
+input fields. Unbounded iterators are consumed once for the computation.
+The recorder omits their individual source fields. A large brief that
+exceeds 64 parameter fields retains its decision and an omission flag.
+Opaque quantities can be omitted by Recorda. Preserve original readings,
+typed thresholds, peptide snapshot and assessment inputs outside the
+journal. A summary cannot reconstruct the scientific record.
+
+ArgDigest checks the ordered requests. DepDigest supplies the optional
+providers. PyUnitWizard owns physical units and MolSysMT owns every
+sequence correspondence. The [peptide lesson](../docs/cookbook/44_fluorescence.md)
+uses the owner's public review as a trusted input. The package has no
+runtime dependency on PeptideMT, ModelMT or Sabueso. Existing SMonitor
+and provider diagnostics continue to propagate. See the
+[comparison tests](../tests/test_comparisons.py), [design checks](../tests/test_design_properties.py)
+and [combined studies](evidence/test_combined_studies.py). Reopen the
+review when an operation, provider, policy or input definition changes.

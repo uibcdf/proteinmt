@@ -1,11 +1,19 @@
 """Assess a supplied proposal against individual, explicitly stated requirements."""
 
+from collections import Counter
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 from math import isfinite
 from typing import Literal
 
 from proteinmt._display import _summary
+from proteinmt._peptide_product import (
+    PeptidePlacement,
+    PeptideProductReview,
+    PeptideReference,
+    review_peptide_product,
+)
+from proteinmt._recording import _operation
 from proteinmt._sequence import _check_interval, _check_reference_sequence
 from proteinmt.biophysics import AssayConditions, PropertyComparison
 from proteinmt.biophysics._properties import _UNITS, _conditions, _equal_condition
@@ -26,6 +34,10 @@ __all__ = [
     "DesignBrief",
     "DesignCandidate",
     "DesignRequirement",
+    "PeptidePlacement",
+    "PeptideProductReview",
+    "PeptideReference",
+    "review_peptide_product",
     "PropertyRequirement",
     "RequirementAssessment",
     "RequirementCheck",
@@ -359,13 +371,80 @@ def _assess(rule, candidate, records):
     return RequirementAssessment(rule, status, checks)
 
 
+def _design_inputs(candidate, brief, attempts):
+    data = {
+        "brief": brief.brief_id if isinstance(brief, DesignBrief) else None,
+        "candidate": candidate.candidate_id
+        if isinstance(candidate, DesignCandidate)
+        else None,
+    }
+    # Keep the input policy in control of all identifiers. Do not exhaust an iterator.
+    if type(attempts) in (tuple, list) and len(attempts) <= 32:
+        data.update(
+            {
+                f"attempt_{i}": a.attempt_id
+                for i, a in enumerate(attempts)
+                if isinstance(a, DesignAttempt)
+            }
+        )
+    else:
+        data["attempt_ids_omitted"] = True
+    if isinstance(brief, DesignBrief) and len(brief.requirements) <= 16:
+        data.update(
+            {
+                f"requirement_{i}": r.requirement_id
+                for i, r in enumerate(brief.requirements)
+            }
+        )
+    else:
+        data["requirement_ids_omitted"] = True
+    return data
+
+
+def _criteria(brief):
+    """Use bounded scalar parameters. Recorda omits opaque quantity objects."""
+    data = {"decision": "per_requirement"}
+    if not isinstance(brief, DesignBrief):
+        return data
+    for i, rule in enumerate(brief.requirements):
+        details = {
+            "criterion": rule.criterion,
+            "threshold": rule.threshold,
+            "exclusion": rule.exclusion_reason,
+        }
+        if isinstance(rule, PropertyRequirement):
+            details.update(
+                endpoint=rule.endpoint,
+                assay=rule.assay,
+                definition=rule.definition,
+                comparison_unit=_UNITS[rule.endpoint],
+            )
+            details.update(
+                {
+                    f.name: getattr(rule.conditions, f.name)
+                    for f in fields(AssayConditions)
+                }
+            )
+        elif rule.region is not None:
+            details.update(start=rule.region[0], stop=rule.region[1])
+        else:
+            details.update(
+                {f.name: getattr(rule.readout, f.name) for f in fields(Readout)}
+            )
+        if len(data) + len(details) > 64:
+            return {"decision": "per_requirement", "criteria_omitted": True}
+        data.update({f"rule_{i}_{name}": value for name, value in details.items()})
+    return data
+
+
 def assess_design(
     candidate: DesignCandidate,
     *,
     brief: DesignBrief,
     evidence: Mapping[str, _Evidence | Iterable[_Evidence]] | None = None,
     attempts: Iterable[DesignAttempt] = (),
-) -> DesignAssessment:
+    return_recorda: bool = False,
+) -> DesignAssessment | tuple[DesignAssessment, object]:
     """Review a supplied proposal without generating candidates or predictions.
 
     Supply a proteoform comparison for a parent region, a measured contrast
@@ -373,8 +452,71 @@ def assess_design(
     comparison for a physical difference. Each requirement can have several
     records. Retain the complete attempt history for this brief, including
     attempts without a proposal. Only comparable observations decide a
-    measured requirement.
+    measured requirement. With return_recorda=True, also return the
+    operation record. It summarizes dispositions and attempt counts.
     """
+    with _operation(
+        "design.assess_design",
+        "design_assessment",
+        return_recorda,
+        inputs=lambda: _design_inputs(candidate, brief, attempts),
+        parameters=_criteria(brief),
+        omit=("evidence", "attempts"),
+    ) as run:
+        result = _assess_candidate(candidate, brief, evidence, attempts)
+        if run is not None and run.captures_outputs:
+            run.output(
+                "assessment",
+                {
+                    "requirements": len(result.requirements),
+                    "statuses": dict(Counter(r.status for r in result.requirements)),
+                    "checks": sum(len(r.checks) for r in result.requirements),
+                    "orders": dict(
+                        Counter(
+                            c.evidence.order
+                            for r in result.requirements
+                            for c in r.checks
+                            if isinstance(c.evidence, PropertyComparison)
+                        )
+                    ),
+                    "by_requirement": [
+                        {
+                            "status": r.status,
+                            "checks": len(r.checks),
+                            "issues": dict(
+                                Counter(
+                                    i
+                                    for record in (r, *r.checks)
+                                    for i in record.issues
+                                )
+                            ),
+                        }
+                        for r in result.requirements
+                    ]
+                    if len(result.requirements) <= 16
+                    else None,
+                    "attempt_outcomes": dict(
+                        Counter(a.outcome for a in result.attempts)
+                    ),
+                    "assessed_candidate_attempts": sum(
+                        a.candidate_id == candidate.candidate_id
+                        for a in result.attempts
+                    ),
+                    "issues": dict(
+                        Counter(
+                            issue
+                            for r in result.requirements
+                            for entry in (r, *r.checks)
+                            for issue in entry.issues
+                        )
+                    ),
+                },
+                structured=True,
+            )
+    return result if run is None else run.result(result)
+
+
+def _assess_candidate(candidate, brief, evidence, attempts):
     from proteinmt._design_arguments import design_request
 
     records = design_request(candidate, brief, evidence)

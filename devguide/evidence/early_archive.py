@@ -4,9 +4,8 @@ import csv
 from pathlib import Path
 from statistics import fmean
 
-from devguide.evidence.disorder_panel import target_ranks
+import proteinmt as pmt
 from devguide.evidence.region_example import verified_path
-from proteinmt.biophysics import PositionProfile, review_position_profile
 
 PINS = {
     "Benchmark30.fasta": "2e198a194f7d1e3f9de63549d27917493936c9e1bdff0e4619e06b174e18d665",
@@ -33,7 +32,9 @@ def _read(path, method, sequences):
             values = tuple(
                 float(v) for v in row["Prediction_score"].strip("[]").split(",")
             )
-            profile = PositionProfile(
+            if not all(0 <= value <= 1 for value in values):
+                raise ValueError("expected deposited scores in [0, 1]")
+            profile = pmt.biophysics.PositionProfile(
                 label=key,
                 method=method,
                 endpoint="Benchmark30 early folding annotation",
@@ -41,11 +42,8 @@ def _read(path, method, sequences):
                 effective_sequence=row["Sequence"],
                 values=values,
             )
-            review = review_position_profile(sequence, profile)
-            if review.mismatch_positions or review.values is None:
-                raise ValueError("different sequence")
             labels[key] = sequence, states
-            scores[key] = review.values
+            scores[key] = profile
     if labels.keys() != sequences.keys():
         raise ValueError("incomplete benchmark")
     return labels, scores
@@ -69,8 +67,27 @@ def replay(directory):
     other, scores = _read(files["esm2_t30_predictions.csv"], "LMEFold", sequences)
     if labels != other:
         raise ValueError("disagreement between the two deposited label sets")
-    _, _, first = target_ranks(labels, baseline)
-    _, _, second = target_ranks(labels, scores)
+    first, second = {}, {}
+    for key, (sequence, states) in labels.items():
+        reference = pmt.biophysics.PositionLabels(
+            reference=pmt.variant.ProteinForm(key, sequence, None, None, None),
+            source="Benchmark30 True_label",
+            endpoint="Benchmark30 early folding annotation",
+            labels=tuple(map(int, states)),
+        )
+        panel = pmt.biophysics.compare_position_profiles(
+            reference,
+            (baseline[key], scores[key]),
+            higher_is_positive=True,
+        )
+        if panel.shared_issues or len(panel.shared_positions) != len(sequence):
+            raise ValueError(f"unexpected score or label coverage on {key!r}")
+        first[key], second[key] = (row.shared_auroc for row in panel.rows)
+    differences = {key: second[key] - first[key] for key in labels}
+    omissions = [
+        fmean(delta for key, delta in differences.items() if key != held)
+        for held in differences
+    ]
     return {
         "proteins": len(labels),
         "positions": sum(map(len, sequences.values())),
@@ -80,4 +97,8 @@ def replay(directory):
         "higher_lmefold": sum(second[k] > first[k] for k in first),
         "higher_efoldmine": sum(first[k] > second[k] for k in first),
         "ties": sum(first[k] == second[k] for k in first),
+        "omit_one_mean_difference_range": (
+            round(min(omissions), 6),
+            round(max(omissions), 6),
+        ),
     }

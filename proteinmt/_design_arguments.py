@@ -1,15 +1,17 @@
 """Check identities and supplied records before interpreting design requirements."""
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Set
 
 from argdigest import arg_digest
 
-from proteinmt._sequence import _check_form_ids
+from proteinmt._peptide_product import PeptideReference, _check_placements
+from proteinmt._sequence import _check_form_ids, _check_reference
 from proteinmt.biophysics import PropertyComparison, compare_properties
 from proteinmt.design import DesignBrief, DesignCandidate
 from proteinmt.variant import (
     Contrast,
     Observation,
+    ProteinForm,
     ProteoformComparison,
     review_contrast,
     review_observation,
@@ -98,3 +100,40 @@ def design_request(candidate, brief, evidence):
         records[key] = values
     _check_form_ids(forms)
     return records
+
+
+def _product(value, context):
+    if not isinstance(value, ProteinForm):
+        raise TypeError("expected a product ProteinForm")
+    if value.sequence is not None:
+        _check_reference(value)
+    return value
+
+
+def _placements(value, context):
+    if isinstance(value, (str, bytes, Mapping, Set)):
+        raise TypeError("expected ordered placements")
+    values = tuple(value)
+    _check_placements(values)
+    return values
+
+
+def _peptide(value, context):
+    if not isinstance(value, PeptideReference):
+        raise TypeError("expected a PeptideReference")
+    return value
+
+
+@arg_digest.map(
+    argument_digestion=False,
+    product={"kind": "proteinmt", "rules": [_product]},
+    placements={"kind": "proteinmt", "rules": [_placements]},
+    peptide={"kind": "proteinmt", "rules": [_peptide]},
+)
+def product_request(product, placements, assessment, peptide):
+    if product.sequence is not None and any(
+        p.selection is not None and p.selection[-1] >= len(product.sequence)
+        for p in placements
+    ):
+        raise ValueError("placement outside the product sequence")
+    return placements, peptide.resolve(assessment)

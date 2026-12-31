@@ -47,6 +47,12 @@ when substituting your own inputs.
 | [37. Where was a processing event or modification reported?](37_feature_sites.md) | Source localization and sequence ambiguity | Synthetic precursor and mature form |
 | [38. Which variant differences were observed?](38_variant_effects.md) | Paired uncertainty, repeated forms and earlier forecasts | Synthetic reading panel |
 | [39. What evidence belongs to one residue in a helix?](39_folding_group.md) | Individual observations and regional coverage | 1MBO, Pfam, early protection and two conditional thermal contrasts |
+| [40. Which positions support the comparison?](40_common_positions.md) | Common coverage, tied scores and conditioning | A masked profile and Benchmark30 |
+| [41. Do two methods cover the same measurements?](41_paired_errors.md) | Bias, absolute error and a baseline on identical rows | Invented ΔΔG reports with a missing estimate |
+| [42. Where was the modification reported?](42_ww_specimens.md) | Whole-form energy, localization and structural context | Pin WW, 26g, 30g, a family alignment and 2KCF |
+| [43. Which position carries the predicted error?](43_model_axes.md) | Model axes, molecular copies and directional errors | ModelMT, P52270 and 1TCD |
+| [44. Can one ion identify which copy gave the signal?](44_fluorescence.md) | One peptide result, two placements and a whole-product measurement | PeptideMT, tdTomato and two experimental studies |
+| [45. Prepare an independent reading](45_reader_packet.md) | Input verification and human agreement | Original 1TCD, Pfam and 1MBO inputs |
 
 ## Setup
 
@@ -116,7 +122,13 @@ source checkout including its example and review sheet. See the
 Lesson 37 uses MolSysMT and Biopython. Lesson 38 uses the core package.
 Lesson 39 uses the molecular setup and the offline myoglobin inputs.
 
-To check all thirty-nine lessons in a prepared checkout, run the following
+Lesson 40 needs the core installation. Lesson 41 adds PyUnitWizard.
+Lessons 42–45 use the molecular setup. Lessons 42 and 44 need PeptideMT.
+For the optional original files in lessons 43 and 44 follow the
+[combined study instructions](../../devguide/evidence/combined_studies.md).
+The installed package does not include the research inputs.
+
+To check all 45 lessons in a prepared checkout, run the following
 tests. Each lesson starts with a fresh namespace and shares variables
 between its own cells. A separate check looks for direct calls to each
 public function in the Python cells. The command register covers the
@@ -175,6 +187,12 @@ Keep an independent answer key separate from the worked lessons.
 | V1, site evidence | [37](37_feature_sites.md), [reciprocal controls](../../devguide/evidence/test_variant_context.py) | A resolved sequence pair cannot choose between experimental alternatives. |
 | V3, supplied series | [38](38_variant_effects.md), [pairing checks](../../tests/test_variant_effects.py) | Separate a measured zero, unavailable contrast and disagreement with an earlier forecast. |
 | B1, B2 and F1, one group | [39](39_folding_group.md), [placement checks](../../devguide/evidence/test_myoglobin_contrasts.py) | Three selected members of one helix share one observed group. A second study has a different reference. |
+| A2 and B1, labelled positions | [40](40_common_positions.md), [archive](34_early_archive.md) | Compare the masks before interpreting the two statistics. |
+| B2, matched occurrences | [41](41_paired_errors.md), [controls](../../tests/test_comparisons.py) | Keep the baseline on the same measurement axis, including repeated forms. |
+| B2 and V1, reported features | [42](42_ww_specimens.md), [study](../../devguide/evidence/combined_studies.md#three-pin-ww-specimens) | A reported modification can have positional context without a measured substitution. |
+| D3, structure | [43](43_model_axes.md), [originals](../../devguide/evidence/combined_studies.md#model-and-crystal) | Reverse the two confidence axes and check each value. |
+| D5, whole product | [44](44_fluorescence.md), [source](../../devguide/evidence/combined_studies.md#tdtomato) | Withdraw the whole-product result while retaining one observed ion. |
+| Independent review | [45](45_reader_packet.md), [preflight](../../devguide/evidence/review_packet.py) | Verify a new blank packet separately from the reader's findings. |
 | B1 and B2, measured properties | [12](12_properties.md), [comparison controls](../../devguide/scientific_benchmarks.md#b2-property-and-variant-comparisons) | Name the blocking condition, preserve bounds under reversal and require a correlation before combining standard uncertainties. |
 | M1, F3, B1 and B2 together | [5](05_folding.md#test-whether-two-records-concern-the-same-change) | Keep one interval and two distinct perturbations across copies. |
 | E1 and E2, evidence changes | [6](06_evidence.md), [saved records](../../devguide/evidence/README.md) | Recover the same occurrences and revisit affected conclusions only. |

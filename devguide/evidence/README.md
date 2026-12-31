@@ -7,6 +7,11 @@ This directory retains the source controls, local data, experiments
 with other tools and regression checks. The dated observations below
 describe the original checkout studies.
 
+The [combined studies](combined_studies.md) use the published Pin WW
+forms, model and crystal copies of TIM, two tdTomato experiments and
+archived method comparisons. Follow the [reader exercise](../../docs/cookbook/45_reader_packet.md)
+to prepare a separate first pass.
+
 The [CAID3 study](caid_disorder.md) separately compares two archived
 disorder submissions and records an input mismatch. [Lesson 13](../../docs/cookbook/13_disorder.md)
 shows how to inspect the saved counts or recompute them with local files.

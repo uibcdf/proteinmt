@@ -38,6 +38,18 @@ original population and measurements.
 
 ## Check the original deposit
 
+With only the [pinned CSV](../../devguide/evidence/ddg_benchmark.md#archive-identity),
+check how the direct metrics change under four coverage definitions.
+Read the count, Pearson correlation, RMSE and MAE in that order.
+
+```bash
+python -B -c 'from devguide.evidence.s669_sources import source_sensitivity; print(source_sensitivity("Data_s669_with_predictions.csv"))'
+```
+
+The 615 complete rows give an MAE that rounds to 1.25. The other
+two metrics still differ. Compare the [four checks](../../devguide/evidence/combined_studies.md#s669-metrics)
+and [review individual exclusions](41_paired_errors.md).
+
 Place `S669.zip` and the [pinned CSV](../../devguide/evidence/ddg_benchmark.md#archive-identity)
 in the working directory. Read the original direct columns and
 compare them by chain and deposited position.

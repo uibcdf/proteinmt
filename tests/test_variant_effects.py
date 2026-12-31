@@ -24,6 +24,34 @@ def review(variants, observations):
     )
 
 
+def test_forecast_review_retains_exclusions_and_revision_on_the_original_axis():
+    report = review(
+        [ALT] * 5,
+        [
+            PAIR,
+            replace(PAIR, forecast=replace(FORECAST, method_revision="v2")),
+            replace(PAIR, forecast=replace(FORECAST, issued_on=DAY)),
+            replace(PAIR, reference_reading=None),
+            replace(PAIR, forecast=None),
+        ],
+    )
+    first = report.review_forecasts("v1")
+    assert first.rows is report.rows
+    assert first.comparable_indices == (0,)
+    assert first.agreement == (False, None, None, None, None)
+    assert first.issues == (
+        (),
+        ("different_method_revision",),
+        ("forecast_not_earlier",),
+        ("reference_missing_reading",),
+        ("missing_forecast",),
+    )
+    assert report.review_forecasts("v2").comparable_indices == (1,)
+    assert report.review_forecasts("unknown").comparable_indices == ()
+    with pytest.raises(ValueError):
+        report.review_forecasts(" ")
+
+
 def test_occurrences_stay_paired_without_alignment_or_pooling(monkeypatch):
     from proteinmt import _providers
 

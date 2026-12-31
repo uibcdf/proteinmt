@@ -6,10 +6,16 @@ from dataclasses import dataclass
 from proteinmt._display import _summary
 from proteinmt._folding_evidence import FoldingDDG
 from proteinmt._measurements import _uncertainty_issues
-from proteinmt.biophysics._folding_review import FoldingReview
+from proteinmt._sequence import RESOLVED_SYMBOLS
+from proteinmt.biophysics._folding_review import FoldingPosition, FoldingReview
 from proteinmt.biophysics._positions import CopyPosition
 from proteinmt.family import FamilyPosition, FamilySite
-from proteinmt.variant import FormComparison, ProteoformComparison, SequenceChange
+from proteinmt.variant import (
+    FeaturePlacement,
+    FormComparison,
+    ProteoformComparison,
+    SequenceChange,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -70,6 +76,56 @@ class SubstitutionContext:
 
 
 @dataclass(frozen=True, slots=True)
+class FeatureContext:
+    """Reference context for one source interval, preserving missing positions."""
+
+    placement: FeaturePlacement
+    positions: tuple[FoldingPosition | None, ...]
+
+    @property
+    def selected_sites(self) -> tuple[FamilySite, ...]:
+        """Identical selected copies in source-position order, even for alternatives."""
+        return tuple(
+            copy.site
+            for point in self.positions
+            if point is not None
+            for copy in point.placements
+            if copy.status == "identical" and copy.site is not None
+        )
+
+    def _repr_pretty_(self, printer, cycle):
+        _summary(
+            printer,
+            self,
+            source=self.placement.feature.source,
+            interval=self.placement.interval,
+            positions=len(self.positions),
+            selected_sites=len(self.selected_sites),
+            issues=self.placement.issues,
+        )
+
+
+def _feature_context(placement, loaded):
+    if placement.interval is None:
+        return FeatureContext(placement, ())
+    if placement.feature.form == loaded.reference:
+        # Source positions on the reference survive an unavailable alternate map.
+        positions = tuple(loaded.for_position(i) for i in range(*placement.interval))
+    else:
+        positions = tuple(
+            loaded.for_position(i)
+            if i is not None
+            and status == "identical"
+            and loaded.reference.sequence[i] in RESOLVED_SYMBOLS
+            else None
+            for i, status in zip(
+                placement.other_positions, placement.pair_status, strict=True
+            )
+        )
+    return FeatureContext(placement, positions)
+
+
+@dataclass(frozen=True, slots=True)
 class ProteoformDDGReview:
     """Measurements for an ordered pair, retaining every supplied occurrence."""
 
@@ -78,6 +134,7 @@ class ProteoformDDGReview:
     conditions: str | None
     entries: tuple[ProteoformDDGEntry, ...]
     substitution_context: SubstitutionContext | None = None
+    feature_contexts: tuple[FeatureContext, ...] = ()
 
     @property
     def form_measurements(self) -> tuple[FoldingDDG, ...]:
@@ -100,6 +157,7 @@ class ProteoformDDGReview:
             records=len(self.entries),
             form_measurements=len(self.form_measurements),
             substitution_measurements=len(self.substitution_measurements),
+            feature_contexts=len(self.feature_contexts),
         )
 
 
@@ -160,7 +218,10 @@ def review_proteoform_ddg(
     review_folding_ddg or a FoldingReview on the same reference form.
     With a FoldingReview, a supported measurement at a single substitution
     also exposes the original family column and structural placements in
-    substitution_context. Pass only its folding_ddg tuple for records alone.
+    substitution_context. For an eligible whole-form measurement, feature_contexts
+    traces each reported interval to the loaded reference. This is positional
+    context only. Neither chemical occupancy nor energy is assigned to the
+    structure. Pass only its folding_ddg tuple for records alone.
     Optional states and conditions select exact study labels. Omitting them
     retains eligible measurements across contexts without pooling them.
 
@@ -184,4 +245,12 @@ def review_proteoform_ddg(
         context = SubstitutionContext(
             change, point.conservation, point.placements, point.structure_comparison
         )
-    return ProteoformDDGReview(comparison, states, conditions, entries, context)
+    features = ()
+    if loaded is not None and any(not entry.form_issues for entry in entries):
+        features = tuple(
+            _feature_context(placement, loaded)
+            for placement in comparison.feature_placements
+        )
+    return ProteoformDDGReview(
+        comparison, states, conditions, entries, context, features
+    )
