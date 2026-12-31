@@ -81,6 +81,15 @@ neither live ΔΔG prediction nor a general variant predictor. Review
 earlier supplied directions by exact revision in
 [lesson 38](../../docs/cookbook/38_variant_effects.md).
 
+An additional [accession check](../../docs/cookbook/33_family_archives.md#can-an-accession-count-recover-the-44-families)
+finds 44 distinct single-accession identities among 47 of 48 PDB entries.
+The omitted entry, 5JXB, covers two S461 rows. The three rows of 4HE7
+have an accession without a Pfam assignment. The number 44 here
+therefore leaves the original family roster unresolved. The
+[S461 paper](https://doi.org/10.1093/bioinformatics/btad011) separately
+describes a 25% identity exclusion in the training of KORPM. Applying
+that statement to the other methods would change its scope.
+
 ## Three Pin WW specimens
 
 [Price et al., Table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC2965790/)

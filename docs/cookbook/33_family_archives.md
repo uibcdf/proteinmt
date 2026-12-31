@@ -30,7 +30,7 @@ for method, result in disorder["methods"].items():
     print(method, result["eligible_mean_auc"], result["assigned_mean_auc"],
           result["group_mean_auc"])
 
-stability = study.stability(root / "S669.csv", root / "S461.csv")
+stability = study.stability(root / "Data_s669_with_predictions.csv", root / "S461.csv")
 assert stability["unassigned"] == ["4HE7", "5JXB"]
 assert (stability["paired_rows"], stability["paired_entries"]) == (429, 45)
 print(stability["methods"])
@@ -47,3 +47,34 @@ groups. Both estimates use the revised experimental values. These
 groups describe shared annotations on the supplied records. To test
 independence, obtain a development inventory for each method and check
 it against the evaluation set.
+
+## Can an accession count recover the 44 families?
+
+Read the [pinned S461 crosswalk](../../devguide/evidence/s461_pfam.tsv).
+Count entries with one accession, distinct accessions among those entries
+and connected groups with a Pfam assignment.
+
+```python
+import csv
+from pathlib import Path
+
+source = study.verified_path(study.ROOT / "s461_pfam.tsv", study.CROSSWALKS["s461"])
+with Path(source).open(encoding="ascii", newline="") as stream:
+    rows = list(csv.DictReader(stream, delimiter="\t"))
+single = {
+    row["target"]: row["accession"]
+    for row in rows
+    if row["accession"] != "-" and ";" not in row["accession"]
+}
+targets = {row["target"] for row in rows}
+families = study.assignments("s461", targets)
+assert targets - single.keys() == {"5JXB"}
+assert (len(targets), len(single), len(set(single.values()))) == (48, 47, 44)
+assert not families["4HE7"] and "4HE7" in single
+assert len(study.groups(families)) == 38
+```
+
+The count of 44 is tempting. This calculation leaves out one PDB
+entry and identifies proteins by accession. The article describes
+families across the entire panel. Neither the identity rule nor the
+population has been established as the one used by its authors.
