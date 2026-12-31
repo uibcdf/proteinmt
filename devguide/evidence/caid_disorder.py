@@ -49,9 +49,8 @@ def _reference(text):
     return targets
 
 
-def _profiles(text, method, targets):
-    """A present, incompatible target has no applicable scores. Keep its key."""
-    profiles = {}
+def _profile_records(text, method, targets):
+    """Preserve the actual submitted letters for downstream position review."""
     for identifier, rows in _blocks(text):
         if identifier not in targets:
             raise ValueError(f"unexpected target {identifier}")
@@ -77,9 +76,16 @@ def _profiles(text, method, targets):
             values=tuple(values),
             label=identifier,
         )
-        reviewed = review_position_profile(sequence, profile)
+        yield identifier, profile, "".join(states)
+
+
+def _profiles(text, method, targets):
+    """A present, incompatible target has no applicable scores. Keep its key."""
+    profiles = {}
+    for identifier, profile, states in _profile_records(text, method, targets):
+        reviewed = review_position_profile(targets[identifier][0], profile)
         profiles[identifier] = (
-            None if reviewed.mismatch_positions else (reviewed.values, "".join(states))
+            None if reviewed.mismatch_positions else (reviewed.values, states)
         )
     return profiles
 

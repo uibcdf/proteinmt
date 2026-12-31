@@ -47,6 +47,26 @@ python -B devtools/scripts/check_repository.py ../proteinmt --repository uibcdf/
 python -B devtools/scripts/dependency_graph.py --workspace .. --manifest-member proteinmt
 ```
 
+## Family partition provider
+
+**31 December 2026.** The updated manifest has SHA-256
+`23ff5fe64e5f521ea6e837fc2b24f31f545a07290f2349039dd1e944646d7f9e`.
+The `family` extra adds `networkx>=3` for the new family partition
+operation. This moves the [existing graph calculation](evidence/family_archives.py)
+behind the [public inventory review](../docs/api.md#check-a-family-partition).
+NetworkX owns connected components. ProteinMT decides which annotations
+link proteins and which records contribute to a comparison. No new
+suite dependency or model route is required. The test extra and both
+maintained Conda environments include NetworkX for executable lessons.
+
+The [source checks](evidence/profile_support.md#run-the-controls)
+used NetworkX 3.7. The minimum version, a clean environment solve and
+installation of the new package remain untested. [Import tests](../tests/test_public_api.py)
+verify that importing ProteinMT and computing a conservation profile
+need no NetworkX. DepDigest reports an absent provider with a conda-forge
+route and preserves failures inside a present module. Review again if
+the graph semantics or provider changes.
+
 ## Provider boundaries
 
 - The [frame request](../proteinmt/characterization/_arguments.py) uses

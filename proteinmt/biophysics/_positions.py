@@ -27,6 +27,19 @@ class CopyPosition:
         )
 
 
+def _copy_position(copy, sequence, position, selected):
+    """Read one checked chain map without repeating the alignment."""
+    status, group = copy.issue, None
+    if status is None and copy.positions is None:
+        status = "missing_map"
+    if status is None:
+        group = copy.positions.reference_indices[position]
+        status = copy.positions.pair_status[position]
+        if group is not None and sequence[position] not in RESOLVED_SYMBOLS:
+            status = "unresolved_reference"
+    return CopyPosition(copy.chain.chain_index, status, group, selected.get(group))
+
+
 def _copy_positions(environment, position):
     """Retain gaps, unassessed chains and matches outside the displayed selection."""
     sequence = environment.reference_sequence
@@ -34,15 +47,5 @@ def _copy_positions(environment, position):
     placements = []
     for copy in environment.placements:
         _check_chain_axis(copy, sequence)
-        status, group = copy.issue, None
-        if status is None and copy.positions is None:
-            status = "missing_map"
-        if status is None:
-            group = copy.positions.reference_indices[position]
-            status = copy.positions.pair_status[position]
-            if group is not None and sequence[position] not in RESOLVED_SYMBOLS:
-                status = "unresolved_reference"
-        placements.append(
-            CopyPosition(copy.chain.chain_index, status, group, selected.get(group))
-        )
+        placements.append(_copy_position(copy, sequence, position, selected))
     return tuple(placements)

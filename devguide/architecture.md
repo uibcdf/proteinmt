@@ -241,9 +241,36 @@ and contrast helpers, other scientific operations and installed
 qualification remain outside these three checks. Revisit at the next
 independent operation, provider change or installed package review.
 
+### Position evidence records
+
+**31 December 2026 · source follow-up.** Four additions bring the
+experimental API to 30 operations. Eleven accept optional
+`return_recorda`. Seven have the earlier installed evidence documented
+[below](#comparison-and-design-records). The following four have
+[source checks](evidence/profile_support.md#run-the-controls).
+
+| Public decision | Recorda profile | Evidence retained |
+| --- | --- | --- |
+| `biophysics.project_position_profiles` | `profile_projection` | Existing group and frame axes, placement counts, score coverage and common label support. No new alignment is run. |
+| `biophysics.review_label_revision` | `label_revision` | Source IDs, additions, withdrawals, reclassifications, common support changes and a nested `position_comparison` under the caller's policy. |
+| `family.review_family_partition` | `family_partition` | Annotation source, NetworkX version, inventory and split sizes, missing assignments and overlap findings. |
+| `biophysics.compare_profile_panel` | `profile_panel` | Paired AUROC scope, exclusion counts, changes of weighting and sensitivity. Short materialized inputs also supply the ordered source IDs. |
+
+Keep molecular objects, sequences, family membership tables, raw scores,
+labels and complete axes with the caller. Supply nonconfidential IDs.
+Large axes are summarized by counts. Iterator inputs keep omission flags
+and are consumed once. The new accessors read existing evidence and have
+no independent capture policy. ArgDigest checks the requests. DepDigest
+resolves the optional [graph provider](optional_engine_review.md#family-partition-provider)
+and Recorda. The scores are dimensionless. Neither quantities nor
+molecular operations are reconstructed here. Reopen this inventory
+when a public operation, provider, cutoff or capture policy changes.
+The [Linux installation study](evidence/installed_review.md) predates
+the additions. Installed evidence and central acceptance remain open.
+
 ### Comparison and design records
 
-**31 December 2026.** The package has 26 public functions. Seven accept
+**31 December 2026 · earlier installation.** The package had 26 public functions. Seven accepted
 keyword-only `return_recorda`. The three earlier boundaries above remain.
 The four additions retain the full native return by default. With
 `return_recorda=True` callers also receive the operation view. No operation

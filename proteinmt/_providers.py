@@ -3,6 +3,13 @@
 from depdigest import dep_digest
 
 
+@dep_digest("networkx")
+def family_graphs():
+    import networkx
+
+    return networkx
+
+
 @dep_digest("molsysmt")
 def molecular_tools():
     import molsysmt

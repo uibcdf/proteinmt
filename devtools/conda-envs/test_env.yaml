@@ -10,5 +10,6 @@ dependencies:
   - argdigest >=0.17.1
   - depdigest >=0.12.0
   - pyunitwizard >=0.29.5
+  - networkx >=3
   - pytest >=8
   - pytest-receptor ==1.2.2

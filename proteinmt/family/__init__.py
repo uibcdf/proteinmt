@@ -30,6 +30,7 @@ from proteinmt.family._family_profile import (
     SampleIssue,
     get_conservation_profile,
 )
+from proteinmt.family._partition import FamilyPartition, review_family_partition
 
 __all__ = [
     "AlignedRow",
@@ -43,6 +44,7 @@ __all__ = [
     "DomainMatch",
     "DomainWitness",
     "FamilyEnvironment",
+    "FamilyPartition",
     "FamilyPosition",
     "FamilySite",
     "PositionChange",
@@ -53,5 +55,6 @@ __all__ = [
     "compare_conservation_profiles",
     "get_conservation_profile",
     "project_family_environment",
+    "review_family_partition",
     "review_family_sampling",
 ]

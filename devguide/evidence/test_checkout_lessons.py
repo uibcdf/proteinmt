@@ -51,6 +51,9 @@ COURSE = ROOT / "docs" / "cookbook"
         "43_model_axes.md",
         "44_fluorescence.md",
         "45_reader_packet.md",
+        "47_profile_copies.md",
+        "48_profile_frames.md",
+        "50_archive_context.md",
     ],
 )
 def test_checkout_lesson(lesson):

@@ -7,6 +7,15 @@ A useful result answers a protein question directly in Python. The
 The [capability map](scientific_capabilities.md) connects the nine phases
 to the [seven proposed scientific areas](operations.md).
 
+## Which positions support a comparison?
+
+**31 December 2026.** The [ten follow-up milestones](implementation_plan.md#ten-follow-up-milestones-for-position-evidence)
+connect the molecular and family reviews. The [5IP4 lesson](../docs/cookbook/47_profile_copies.md)
+starts with a loaded protein. The [archive lesson](../docs/cookbook/50_archive_context.md)
+starts with published scores and follows one case back to a loaded
+structure. Keep the [independent review](evidence/follow_up.md#independent-reading)
+and checkpoint-linked development inventories open.
+
 ## What to do first
 
 **28 December 2026.** [Registration](reporting_protocol.md#local-reports)

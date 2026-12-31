@@ -31,6 +31,8 @@ def _python_cells(document, *, before=None):
         COURSE / "38_variant_effects.md",
         COURSE / "40_common_positions.md",
         COURSE / "41_paired_errors.md",
+        COURSE / "46_label_revision.md",
+        COURSE / "49_family_panel.md",
     ],
 )
 def test_installed_examples(document):

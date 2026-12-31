@@ -6,6 +6,7 @@ from pathlib import Path
 from statistics import fmean
 from zipfile import ZipFile
 
+import proteinmt as pmt
 from devguide.evidence import caid_disorder as caid
 from devguide.evidence import ddg_benchmark as ddg
 from devguide.evidence.disorder_panel import eligible_targets, target_ranks
@@ -35,32 +36,65 @@ def assignments(panel, targets):
 
 
 def groups(mapping):
-    """Join through every shared accession, including bridges across domains."""
-    import networkx as nx
-
-    graph = nx.Graph()
-    for key, families in mapping.items():
-        for family in families:
-            graph.add_edge(("target", key), ("pfam", family))
-    return tuple(
-        tuple(sorted(key for kind, key in component if kind == "target"))
-        for component in nx.connected_components(graph)
-    )
+    """Preserve the original study interface for the two pinned crosswalks."""
+    return pmt.family.review_family_partition(
+        mapping, source="frozen Pfam crosswalk"
+    ).blocks
 
 
 def split_issues(mapping, development, evaluation):
     """Report incomplete labels and overlap on the declared inventory only."""
-    development, evaluation = set(development), set(evaluation)
-    if development & evaluation or development | evaluation != mapping.keys():
-        raise ValueError("expected a disjoint and exhaustive target partition")
+    partition = pmt.family.review_family_partition(
+        mapping,
+        source="supplied crosswalk",
+        development=development,
+        evaluation=evaluation,
+    )
     return {
-        "unassigned": sorted(k for k in mapping if not mapping[k]),
-        "shared_groups": [
-            group
-            for group in groups(mapping)
-            if development.intersection(group) and evaluation.intersection(group)
-        ],
+        "unassigned": list(partition.unassigned),
+        "shared_groups": list(partition.shared_blocks),
     }
+
+
+def disorder_panel(reference, archive):
+    """Read both original score vectors on the same canonical-input cohort."""
+    path = Path(verified_path(reference, caid.REFERENCE_SHA256))
+    targets = caid._reference(path.read_text(encoding="ascii"))
+    mapping = assignments("caid", targets)
+    eligible = eligible_targets(targets)
+    partition = pmt.family.review_family_partition(
+        {k: mapping[k] for k in eligible},
+        source="caid_pfam.tsv sha256 " + CROSSWALKS["caid"],
+        sequences={k: seq for k, (seq, _) in eligible.items()},
+    )
+    methods = []
+    with ZipFile(verified_path(archive, caid.ARCHIVE_SHA256)) as predictions:
+        for method in caid.METHODS:
+            text = predictions.read(f"predictions/merged/{method}.caid").decode("ascii")
+            methods.append(
+                {
+                    k: profile
+                    for k, profile, _ in caid._profile_records(text, method, targets)
+                }
+            )
+    comparisons = []
+    for key, (sequence, mask) in eligible.items():
+        labels = pmt.biophysics.PositionLabels(
+            reference=pmt.variant.ProteinForm(key, sequence, None, None, None),
+            endpoint="intrinsic disorder",
+            source="CAID3 Disorder-PDB",
+            labels=tuple(None if x == "-" else int(x) for x in mask),
+        )
+        comparisons.append(
+            pmt.biophysics.compare_position_profiles(
+                labels,
+                [m[key] for m in methods],
+                higher_is_positive=True,
+            )
+        )
+    return pmt.biophysics.compare_profile_panel(
+        comparisons, baseline="CAID3 AIUPred", partition=partition
+    )
 
 
 def _mean(values):

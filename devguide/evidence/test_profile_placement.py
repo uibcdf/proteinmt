@@ -64,6 +64,61 @@ def test_one_original_axis_after_projection_on_two_chains(review, projection):
     assert review.coverage == 6 / 91 and len(review.rows) == 91
 
 
+def test_copy_scope_region_context_and_repeated_positions(review, projection):
+    placed = pmt.biophysics.project_position_profiles(projection, review)
+    assert placed.source is review and placed.environment is projection
+    first, second = placed.copies
+    assert [len(c.coverage.positions) for c in placed.copies] == [80, 84]
+    assert first.for_position(84).status == "gap"
+    assert second.for_position(84).site is projection.for_group(379)
+    assert first.for_position(80).site is None
+    assert first.selected_coverage.positions == (81, 82, 83)
+    assert second.selected_coverage.positions == (83, 84)
+    assert placed.selected_coverage.positions == (84, 81, 82, 83)
+    assert placed.selected_coverage.scored == (2,)
+    assert (
+        placed.selected_coverage.labelled
+        is placed.selected_coverage.shared_positions
+        is None
+    )
+    assert (
+        placed.for_group(298).support
+        is placed.for_group(378).support
+        is placed.for_position(83)
+    )
+    assert placed.for_position(83).shared is None
+    assert placed.for_position(83).scores[0].value == 0
+    assert placed.for_structure(0)[0] is placed.for_structure(0)[-1]
+    region = placed.region_for_group(296)
+    assert region.coverage.positions == (78, 79, 80, 81, 82)
+    assert region.selected_coverage.positions == (81, 82)
+    assert region.coverage.scored == (1,) and region.selected_coverage.scored == (0,)
+    assert region.support[2].scores[0] is review.for_position(80)
+    with pytest.raises(ValueError, match="selection"):
+        placed.for_group(295)
+
+
+def test_complete_chain_axis_and_selected_rows_must_agree(review, projection):
+    project = pmt.biophysics.project_position_profiles
+    first = projection.placements[0]
+    mapping = first.positions
+    moved = replace(
+        mapping, selected_reference_indices=mapping.selected_reference_indices[::-1]
+    )
+    with pytest.raises(ValueError, match="group axis"):
+        project(
+            replace(projection, placements=(replace(first, positions=moved),)), review
+        )
+    with pytest.raises(ValueError, match="selected site"):
+        project(replace(projection, placements=()), review)
+    with pytest.raises(ValueError, match="sequence"):
+        project(replace(projection, reference_sequence=review.sequence[::-1]), review)
+    with pytest.raises(TypeError, match="ProfileReview"):
+        project(projection, review.profile)
+    with pytest.raises(TypeError, match="integer"):
+        project(projection, review).copies[0].for_position(True)
+
+
 def test_incompatible_score_input_leaves_the_molecular_map_intact(review, projection):
     different = replace(review.profile, effective_sequence="IAGPEKW")
     result = pmt.biophysics.review_position_profile(review.sequence, different)

@@ -7,6 +7,40 @@ answer and a test that can disprove it. The phase numbers and identifiers
 are planning references. Follow the [reporting protocol](reporting_protocol.md)
 for independently closable work.
 
+## Ten follow-up milestones for position evidence
+
+**31 December 2026 · source implementation.** These controls address
+the outstanding questions about molecular context, sampling and the
+effect of revised labels. Start with a protein in MolSysMT or with
+supplied score vectors. The [study](evidence/profile_support.md)
+records the inputs, measured results and limitations. The preceding
+[qualification decisions](#current-decisions-on-the-ten-milestones)
+remain in force.
+
+| Milestone | Implemented answer | Control |
+| --- | --- | --- |
+| 1. B1, position and interval | Inspect a saved score, its label, individual eligibility and common support on the original sequence. | [Zero, unknown and omitted](../docs/cookbook/46_label_revision.md) |
+| 2. E2, corrections | Recompute against a label revision while fixing all score vectors, direction and specimen. | [Two withdrawals and one lost pair](../docs/cookbook/46_label_revision.md) |
+| 3. M1, molecular projection | Join a profile or comparison to an existing MolSysMT correspondence. Withhold placements on a mismatch or uncertain pair. | [Axis checks](evidence/test_profile_placement.py) |
+| 4. M1 and F1, copy coverage | Compare a complete copy, selected residues and distinct source positions across copies. | [Two 5IP4 copies](../docs/cookbook/47_profile_copies.md) |
+| 5. C1, regional support | Follow the full region and its selected overlap in every distinct requested frame. | [Moving selection in Trp-Cage](../docs/cookbook/48_profile_frames.md) |
+| 6. F3, overlap | Check declared family membership and literal sequence repeats across an explicit partition. | [Indirect links and absent annotations](../docs/cookbook/49_family_panel.md) |
+| 7. B1, paired panels | Compare two method revisions on shared labels within each protein. Preserve excluded cases. | [Common direction, scope and methods](../tests/test_profile_support.py) |
+| 8. F3, sensitivity | Separate missing annotations from equal family weighting and measure the effect of each omission. | [Fixed scores and fixed blocks](../docs/cookbook/49_family_panel.md) |
+| 9. B1 and F3, archive controls | Reproduce CAID3 and Benchmark30 summaries through the public API and inspect the S461 crosswalk. | [Original archives](../docs/cookbook/50_archive_context.md) |
+| 10. M1 and B1, specimen limits | Trace one archived comparison onto loaded myoglobin, retaining the experimental form and Pfam interval. | [Equal lengths with different letters](evidence/test_structural_profiles.py) |
+
+**Next decisions.** Ask an independent reader to complete the original
+[first-pass packet](../docs/cookbook/45_reader_packet.md) before reading
+the lessons. Review the score placement exercise separately afterwards.
+For a separate replication, request the actual development inventory and
+an independently timed assay. Reopen the new calls from an installed
+build in a coordinated turn and reconcile the [manifest](optional_engine_review.md#family-partition-provider)
+and [Recorda inventory](architecture.md#position-evidence-records) with
+MolSysSuite. The historical ΔΔG discrepancy, S461 family roster, TIM
+conditions and independent product and model reviews still need their
+respective source evidence or owner decisions.
+
 ## Current decisions on the ten milestones
 
 **31 December 2026.** Use the [study inputs and controls](evidence/combined_studies.md)

@@ -16,6 +16,11 @@ The [Linux installation study](installed_review.md) records the
 complete suite, local wheel, Recorda and fixed controls with the
 installed disorder provider.
 
+The [position evidence study](profile_support.md) evaluates the public
+API on the original CAID3 and Benchmark30 records and checks the
+sequence maps on 5IP4, Trp-Cage and 1MBO. It also records the family
+weighting and label correction controls for lessons 46–50.
+
 The [CAID3 study](caid_disorder.md) separately compares two archived
 disorder submissions and records an input mismatch. [Lesson 13](../../docs/cookbook/13_disorder.md)
 shows how to inspect the saved counts or recompute them with local files.

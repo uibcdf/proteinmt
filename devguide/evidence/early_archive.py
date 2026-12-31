@@ -2,7 +2,6 @@
 
 import csv
 from pathlib import Path
-from statistics import fmean
 
 import proteinmt as pmt
 from devguide.evidence.region_example import verified_path
@@ -49,7 +48,7 @@ def _read(path, method, sequences):
     return labels, scores
 
 
-def replay(directory):
+def panel(directory):
     """Keep the author's binary labels distinct from measured exchange rates."""
     from Bio import SeqIO
 
@@ -67,7 +66,7 @@ def replay(directory):
     other, scores = _read(files["esm2_t30_predictions.csv"], "LMEFold", sequences)
     if labels != other:
         raise ValueError("disagreement between the two deposited label sets")
-    first, second = {}, {}
+    comparisons = []
     for key, (sequence, states) in labels.items():
         reference = pmt.biophysics.PositionLabels(
             reference=pmt.variant.ProteinForm(key, sequence, None, None, None),
@@ -75,30 +74,30 @@ def replay(directory):
             endpoint="Benchmark30 early folding annotation",
             labels=tuple(map(int, states)),
         )
-        panel = pmt.biophysics.compare_position_profiles(
+        result = pmt.biophysics.compare_position_profiles(
             reference,
             (baseline[key], scores[key]),
             higher_is_positive=True,
         )
-        if panel.shared_issues or len(panel.shared_positions) != len(sequence):
+        if result.shared_issues or len(result.shared_positions) != len(sequence):
             raise ValueError(f"unexpected score or label coverage on {key!r}")
-        first[key], second[key] = (row.shared_auroc for row in panel.rows)
-    differences = {key: second[key] - first[key] for key in labels}
-    omissions = [
-        fmean(delta for key, delta in differences.items() if key != held)
-        for held in differences
-    ]
+        comparisons.append(result)
+    return pmt.biophysics.compare_profile_panel(comparisons, baseline="EFoldMine")
+
+
+def replay(directory):
+    """Reproduce the archived summary using the public comparison."""
+    results = panel(directory)
+    means = results.by_protein
+    low, high = means.omission_range
     return {
-        "proteins": len(labels),
-        "positions": sum(map(len, sequences.values())),
-        "early_labels": sum(states.count("1") for _, states in labels.values()),
-        "efoldmine_mean_auc": round(fmean(first.values()), 6),
-        "lmefold_mean_auc": round(fmean(second.values()), 6),
-        "higher_lmefold": sum(second[k] > first[k] for k in first),
-        "higher_efoldmine": sum(first[k] > second[k] for k in first),
-        "ties": sum(first[k] == second[k] for k in first),
-        "omit_one_mean_difference_range": (
-            round(min(omissions), 6),
-            round(max(omissions), 6),
-        ),
+        "proteins": means.proteins,
+        "positions": results.shared_positions,
+        "early_labels": sum(c.shared_positives for c in results.comparisons),
+        "efoldmine_mean_auc": round(means.baseline_auroc, 6),
+        "lmefold_mean_auc": round(means.other_auroc, 6),
+        "higher_lmefold": sum(unit.difference > 0 for unit in means.units),
+        "higher_efoldmine": sum(unit.difference < 0 for unit in means.units),
+        "ties": sum(unit.difference == 0 for unit in means.units),
+        "omit_one_mean_difference_range": (round(low, 6), round(high, 6)),
     }

@@ -61,6 +61,8 @@ replay the full studies from the checkout.
 | A family alignment | How common is the residue in my protein, and how does it compare with the majority? | [Change the reference](devguide/protein_families_and_evolution.md#what-does-a-color-mean) or repeat a sample below |
 | An unevenly sampled family | Does the most frequent amino acid depend on how the samples are counted? | [Compare sampling rules](#check-for-sampling-bias) |
 | A family and a loaded protein | Which residues are conserved, where are they and which have comparable folding measurements? | [Inspect conservation and folding evidence](#inspect-conservation-and-folding-evidence) |
+| A saved profile and a loaded structure | How many original positions have scores in this region, in each copy and over time? | [Inspect 5IP4](docs/cookbook/47_profile_copies.md) and [follow a moving selection](docs/cookbook/48_profile_frames.md) |
+| Two archived methods | How do corrected labels and family sampling affect their comparison? | [Check a correction](docs/cookbook/46_label_revision.md), [compare family weights](docs/cookbook/49_family_panel.md) and [reopen the archives](docs/cookbook/50_archive_context.md) |
 | A folding measurement and a family profile | Which alignment column and which copies describe this position? | [Follow a measurement across copies](docs/cookbook/22_folding_context.md) |
 | Two studies with the same residue label | Which observations can I locate on one structure, and what depends on the experimental form? | [Inspect Val66 in myoglobin](docs/cookbook/23_myoglobin_contrasts.md) |
 | A reported modification or processing event | Which sites have an unambiguous counterpart on the other sequence? | [Trace an event between forms](docs/cookbook/37_feature_sites.md) |

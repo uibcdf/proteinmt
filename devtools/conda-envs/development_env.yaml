@@ -10,6 +10,7 @@ dependencies:
   - argdigest >=0.17.1
   - depdigest >=0.15.1
   - pyunitwizard >=0.29.5
+  - networkx >=3
   - molsysmt >=0.25.0
   - mdtraj >=1.11.0
   - biopython >=1.80

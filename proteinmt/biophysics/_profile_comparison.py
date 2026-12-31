@@ -1,5 +1,6 @@
 """Compare saved per-residue scores against one labelled sequence."""
 
+from bisect import bisect_left
 from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass
@@ -7,9 +8,10 @@ from numbers import Integral
 
 from proteinmt._display import _summary
 from proteinmt._recording import _operation
-from proteinmt._sequence import _check_reference
+from proteinmt._sequence import _check_interval, _check_position, _check_reference
 from proteinmt.biophysics._position_profile import (
     PositionProfile,
+    ProfilePosition,
     ProfileReview,
     _axis,
     review_position_profile,
@@ -78,6 +80,69 @@ class ProfileEvaluation:
 
 
 @dataclass(frozen=True, slots=True)
+class ProfileSupport:
+    """Original scores at one position. None for shared means no label study."""
+
+    position: int
+    label: int | None
+    scores: tuple[ProfilePosition, ...]
+    eligible: tuple[bool, ...] | None
+
+    @property
+    def shared(self) -> bool | None:
+        return None if self.eligible is None else all(self.eligible)
+
+    def _repr_pretty_(self, printer, cycle):
+        _summary(
+            printer,
+            self,
+            position=self.position,
+            label=self.label,
+            profiles=len(self.scores),
+            shared=self.shared,
+        )
+
+
+@dataclass(frozen=True, slots=True)
+class ProfileCoverage:
+    """Distinct original positions in scope, independent of copies or frame counts."""
+
+    positions: tuple[int, ...]
+    scored: tuple[int, ...]
+    labelled: int | None
+    shared_positions: tuple[int, ...] | None
+    shared_positives: int | None
+
+    def _repr_pretty_(self, printer, cycle):
+        _summary(
+            printer,
+            self,
+            positions=len(self.positions),
+            profiles=len(self.scored),
+            labelled=self.labelled,
+            shared=None
+            if self.shared_positions is None
+            else len(self.shared_positions),
+        )
+
+
+def _coverage(rows, count, labelled):
+    # In a molecular selection two copies can refer to the very same label.
+    unique = {row.position: row for row in rows if row is not None}
+    shared = tuple(i for i, row in unique.items() if row.shared) if labelled else None
+    return ProfileCoverage(
+        tuple(unique),
+        tuple(
+            sum(row.scores[j].status == "scored" for row in unique.values())
+            for j in range(count)
+        ),
+        sum(row.label is not None for row in unique.values()) if labelled else None,
+        shared,
+        sum(unique[i].label for i in shared) if labelled else None,
+    )
+
+
+@dataclass(frozen=True, slots=True)
 class ProfileComparison:
     """A single protein's labelled positions and the intersection of score masks."""
 
@@ -85,6 +150,30 @@ class ProfileComparison:
     higher_is_positive: bool
     rows: tuple[ProfileEvaluation, ...]
     shared_positions: tuple[int, ...]
+
+    def for_position(self, position: int) -> ProfileSupport:
+        """Inspect label, saved scores and individual eligibility on the source axis."""
+        _check_position(position, self.reference.reference.sequence)
+        return self._support(position)
+
+    def _support(self, position):
+        def contributes(positions):
+            j = bisect_left(positions, position)
+            return j < len(positions) and positions[j] == position
+
+        return ProfileSupport(
+            position,
+            self.reference.labels[position],
+            tuple(row.review.rows[position] for row in self.rows),
+            tuple(contributes(row.positions) for row in self.rows),
+        )
+
+    def for_interval(self, start: int, stop: int) -> ProfileCoverage:
+        """Count saved, labelled and shared support in an original half-open interval."""
+        _check_interval(self.reference.reference, start, stop)
+        return _coverage(
+            (self._support(i) for i in range(start, stop)), len(self.rows), True
+        )
 
     @property
     def shared_positives(self) -> int:

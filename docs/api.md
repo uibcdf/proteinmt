@@ -88,6 +88,7 @@ selection raises `ValueError`. Boolean and noninteger indices raise
 | --- | --- |
 | `pmt.family.get_conservation_profile` | Supply aligned `AlignedRow(occurrence_id, aligned, sample_id)` records and `reference` naming one occurrence. Inspect columns, counts, coverage, `reference_columns` and `reference_frequencies`. |
 | `pmt.family.review_family_sampling` | A sample-counted profile and a mapping from sample ID to stratum. Inspect `for_position(i)` before and after giving each stratum equal weight. |
+| `pmt.family.review_family_partition` | Check a [supplied inventory](#check-a-family-partition) for shared annotations, indirect links, missing assignments and exact sequence repeats. |
 | `pmt.family.compare_conservation_profiles` | Two profiles sharing the ungapped reference. Inspect changed frequencies and contributing source positions. |
 | `pmt.family.project_family_environment` | A loaded system and a profile, or `None` with `reference_sequence`. Inspect `placements` and `for_group(i)`. Only identical matches receive column values. |
 | `pmt.family.assess_domain_architecture` | A `pmt.variant.ProteinForm` and supplied `DomainMatch` records. Inspect `assessments`, `ordered`, `coverage`, `for_family(id)`, `for_position(i)` or `for_group(environment, group_index)`. |
@@ -103,6 +104,30 @@ position within each ungapped occurrence. Gaps return `None` and
 unresolved letters retain their place. When comparing alignments,
 `review.changed_occurrences(position)` reports changed contributors
 even when the letter counts agree.
+
+### Check a family partition
+
+`review_family_partition(annotations, *, source, development=None, evaluation=None, sequences=None, return_recorda=False)`
+uses NetworkX through the `family` extra. Map each unique protein ID
+to a collection of distinct family identifiers from the named release.
+Use an empty collection when the protein lacks an assignment.
+Supply both sets of protein IDs for a disjoint, exhaustive split with
+two nonempty parts. Omitting both sets treats all proteins as evaluation
+records and leaves development membership unknown. Optional `sequences`
+maps the very same IDs to ungapped uppercase letters.
+
+The returned `FamilyPartition` keeps the supplied inventory. Its `blocks`
+link proteins through every shared annotation, including multi-domain
+bridges. `block_for(id)` gives the complete block, `None` for an unassigned
+protein and a `KeyError` for an unknown ID. `repeated_sequences` reports
+literal sequence matches separately. `shared_blocks` and `shared_sequences`
+report crossings of the declared split. An unavailable check gives `None`.
+An empty tuple means the check ran and detected no crossing.
+
+Review `unassigned` and `issues` before drawing a conclusion. Similarity,
+ancestry and the completeness of a provider's development inventory cannot
+be certified by these checks. See [lesson 49](cookbook/49_family_panel.md).
+The Recorda profile is `family_partition`.
 
 ### An aligned fragment on a complete sequence
 
@@ -467,6 +492,9 @@ the optional `peptide_product` recording boundary in the
 | --- | --- |
 | `pmt.biophysics.review_position_profile` | One exact sequence and a supplied `PositionProfile`. Inspect [original positions, coverage and placements](#single-sequence-profiles) with `ProfileReview`. |
 | `pmt.biophysics.compare_position_profiles` | Compare one or more saved profiles on [binary labels](#compare-labelled-profiles) for one protein. |
+| `pmt.biophysics.review_label_revision` | [Recompute a comparison](#review-a-label-correction) with fixed scores after an annotation correction. |
+| `pmt.biophysics.project_position_profiles` | Follow a score review or labelled comparison through [molecular copies, regions and frames](#put-profiles-on-a-loaded-protein). |
+| `pmt.biophysics.compare_profile_panel` | Compare two saved methods [by protein and by connected family block](#compare-proteins-and-families). |
 | `pmt.biophysics.compare_folding_predictions` | Review [several archived series](#compare-several-folding-predictions) on the same ordered measurements. |
 | `pmt.biophysics.compare_properties` | Two forms and their individual `PropertyReading` records. Check [conditions, bounds and uncertainty](#compare-two-measurements) in `PropertyComparison`. |
 | `pmt.biophysics.review_folded_fraction` | A pair of forms and readings on a folded-fraction scale. Inspect the original contrast, position, `delta` and limits on attribution. |
@@ -769,6 +797,85 @@ inputs leave that intersection empty. `shared_issues` distinguishes
 missing support from a single class. Neither has a defined AUROC.
 [Lesson 40](cookbook/40_common_positions.md) covers tied ranks, gaps
 and condition changes. The optional Recorda profile is `position_comparison`.
+
+Look up `comparison.for_position(i)` for the original label, `scores`
+in method order, a tuple of individual `eligible` flags and a `shared`
+flag. A value can be scored but ineligible because a label is missing
+or its endpoint differs. Inspect `comparison.rows[j].issues` for method
+exclusions. Use `comparison.for_interval(start, stop)` for a nonempty
+zero-based half-open interval. `ProfileCoverage.scored` counts available
+scores per method before applying labels. `labelled` counts known labels,
+`shared_positions` identifies their common scored support and
+`shared_positives` counts 1s among those positions.
+
+### Review a label correction
+
+`review_label_revision(comparison, reference, *, return_recorda=False)`
+accepts a `ProfileComparison` and revised `PositionLabels` with the same
+protein form, endpoint and conditions. The returned `LabelRevision`
+preserves `before` and `after`. Compare `added`, `withdrawn` and
+`reclassified` over all labels with `gained`, `lost` and `retained` on
+the shared comparison axis. A retained position may have changed class.
+The original score inputs and direction stay fixed. See [lesson 46](cookbook/46_label_revision.md).
+The Recorda profile is `label_revision`.
+
+### Put profiles on a loaded protein
+
+`project_position_profiles(environment, source, *, return_recorda=False)`
+accepts a `FamilyEnvironment` and a `ProfileReview` or `ProfileComparison`
+on exactly its complete sequence. Obtain the environment with
+`pmt.family.project_family_environment` or reuse a folding review's
+`environment`. A family alignment is optional. The result reuses the
+existing MolSysMT correspondence and structure reports. It gives no
+assurance that a coordinate model and an experimental specimen coincide.
+
+| Reading a `ProfileProjection` | Scope |
+| --- | --- |
+| `for_position(i)` | Original `ProfileSupport` even if both copies lack a group. Without a label study, `eligible` and `shared` are `None`. |
+| `for_group(g)` | A selected `ProfileGroup` with the original `site`. `support` is absent unless the mapped pair is identical. A group outside the selection raises `ValueError`. |
+| `selected_coverage` | Each identical source position once, in first selection order across all frames and copies. With scores alone the label counts and shared support are `None`. |
+| `copies` | One `ProfileCopy` per original placement. Compare `coverage` over all identical pairs with `selected_coverage`. Its `for_position(i)` returns the correspondence, including gaps and matches outside the selection. |
+| `for_structure(i)` | The exact selection order and repetitions at loaded index `i`. |
+| `region_for_group(g, structure_index=i)` | One `ProfileRegion`. Each `support` entry follows the complete `environment.rows` axis. Compare `coverage` on all identical pairs in the region with `selected_coverage` on the overlap. For an unassigned anchor inspect `environment.issue`. |
+| `regions_for_group(g)` | Entries follow distinct loaded `structure_indices` in first request order. `None` means the group was absent from that frame's selection. |
+
+The original frames retain their IDs and chemical state. For a partial
+map, compare the number of molecular rows with the number of placed
+positions before using a coverage fraction. See [5IP4](cookbook/47_profile_copies.md)
+and [Trp-Cage](cookbook/48_profile_frames.md). The Recorda profile is `profile_projection`.
+
+### Compare proteins and families
+
+`compare_profile_panel(comparisons, *, baseline, partition=None, return_recorda=False)`
+accepts an ordered nonempty iterable of `ProfileComparison` objects.
+Use unique form IDs, the same endpoint, label conditions and direction,
+and the same two distinct method revisions. Each method keeps its
+declared scale, endpoint and conditions. Specify the exact `baseline`
+method name. Input order can differ across proteins. With an optional
+`FamilyPartition`, the evaluation IDs must match the panel exactly.
+Supplied sequences must agree.
+
+Inspect `ProfilePanel.for_protein(id)` and `excluded`. Single-class
+records contribute to the count of `shared_positions` when applicable.
+Only proteins with two classes on shared positions contribute to the
+paired mean. `repeated_sequences` flags identical letters under different
+IDs. Each ID retains its vote. Assess replicate identity before pooling.
+
+- `by_protein` gives every evaluable protein one vote.
+- `by_annotated_protein` restricts that mean to annotated proteins.
+- `by_family` first averages evaluable proteins within each connected
+  block, then averages the nonempty blocks equally. All declared members
+  can connect blocks. Only the evaluation set contributes scores.
+
+The last two summaries are `None` without a partition. Each `ProfileMean`
+reports `proteins`, `units`, `baseline_auroc`, `other_auroc` and `difference`
+(other minus baseline). Empty means are unavailable. Each `ProfileUnit`
+lists its contributing IDs and the `without_difference` after omitting
+that unit from the mean. `omission_range` requires at least two units.
+The partition and scores stay fixed. This is a sensitivity analysis
+of a descriptive summary. Overlap flags do not silently remove data.
+See [lessons 49](cookbook/49_family_panel.md) and [50](cookbook/50_archive_context.md).
+The Recorda profile is `profile_panel`.
 
 ### Single sequence profiles
 

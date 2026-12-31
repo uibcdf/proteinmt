@@ -62,7 +62,7 @@ profile = pmt.family.get_conservation_profile(
     [pmt.family.AlignedRow("ref", "A-X")], reference="ref"
 )
 assert profile.reference_frequencies == (1.0, None, None)
-assert not {"devguide", "molsysmt", "pyunitwizard", "mdtraj", "Bio", "praxis", "peptidemt"}.intersection(sys.modules)
+assert not {"devguide", "molsysmt", "pyunitwizard", "mdtraj", "Bio", "praxis", "peptidemt","networkx"}.intersection(sys.modules)
 """
     subprocess.run(
         [
@@ -228,9 +228,10 @@ def test_reject_conflicting_frames_before_loading_a_system(operation):
 
 
 @pytest.mark.parametrize("broken", [False, True])
-def test_missing_molecular_provider_and_failed_import_are_distinct(tmp_path, broken):
+@pytest.mark.parametrize("provider", ["molsysmt", "networkx"])
+def test_missing_provider_and_failed_import_are_distinct(tmp_path, broken, provider):
     if broken:
-        (tmp_path / "molsysmt.py").write_text(
+        (tmp_path / f"{provider}.py").write_text(
             'raise ImportError("missing internal dependency")\n', encoding="utf-8"
         )
     script = """
@@ -238,15 +239,20 @@ import sys
 sys.path[:0] = sys.argv[1:3]
 import proteinmt as pmt
 broken = sys.argv[3] == "True"
+provider = sys.argv[4]
 if not broken:
-    sys.modules["molsysmt"] = None
+    sys.modules[provider] = None
 try:
-    pmt.characterization.get_structural_regions(None)
+    if provider == "networkx":
+        pmt.family.review_family_partition({"A": ["F"]}, source="example")
+    else:
+        pmt.characterization.get_structural_regions(None)
 except ImportError as exc:
     if broken:
         assert str(exc) == "missing internal dependency", exc
     else:
-        assert "molsysmt" in str(exc) and "uibcdf" in str(exc), exc
+        channel = "conda-forge" if provider == "networkx" else "uibcdf"
+        assert provider in str(exc) and channel in str(exc), exc
 else:
     raise AssertionError("provider failure was suppressed")
 """
@@ -260,6 +266,7 @@ else:
             str(tmp_path),
             str(Path(pmt.__file__).parent.parent),
             str(broken),
+            provider,
         ],
         cwd=tmp_path,
         timeout=30,

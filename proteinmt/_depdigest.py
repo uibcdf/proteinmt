@@ -1,6 +1,12 @@
-"""Optional scientific libraries available through the suite channel."""
+"""Optional scientific libraries and their installation routes."""
 
 LIBRARIES = {
+    "networkx": {
+        "type": "soft",
+        "pypi": "networkx>=3",
+        "conda": "networkx>=3",
+        "channel": "conda-forge",
+    },
     "recorda": {
         "type": "soft",
         "pypi": None,
