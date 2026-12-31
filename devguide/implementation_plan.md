@@ -574,6 +574,29 @@ and independent owner review remain open.
 These exchanges can be checked with supplied records independently of
 phase 7. Verify one public handoff at a time with its owner.
 
+## Evidence required for the next decisions
+
+**31 December 2026.** The [source review](evidence/follow_up.md)
+and [lessons 32–36](../docs/cookbook/README.md#benchmark-register)
+provide the following gates.
+
+- Compare an independent reader's first pass on structure, family
+  sampling and folding with the archived sources. Resolve disagreements
+  before treating the examples as usability evidence.
+- Qualify the installed package in the coordinated Linux turn and
+  reconcile membership with MolSysSuite. The [folding record](architecture.md#folding-review-record)
+  has source evidence. Repeat it against the installed provider.
+- Review shared annotations and obtain development inventories before
+  any family holdout. Run the fixed local V3 control and the eligible
+  panel separately. Preserve checkpoint identity and missing labels.
+- Require independent early labels with time and assay metadata for
+  the next folding comparison. Keep the native protection study separate.
+- Reconcile the TIM discrepancy against primary readings and verify
+  complete forms and conditions before accepting a physical requirement.
+- Require an identified complete product and its own measurement for
+  the peptide exercise. For structural candidates, verify the actual
+  maps and confidence axes. Claim association only for specified partners.
+
 ## Done for each delivery
 
 - State the scientific question, scope, consumer, existing tools and

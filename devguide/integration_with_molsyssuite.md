@@ -242,6 +242,12 @@ confirmation. BindingMT interprets the association of specified partners.
 Reopen saved evidence without the model runtime. An inaccessible required
 artifact limits verification. An unavailable engine limits new execution.
 
+**31 December 2026.** [Lesson 35](../docs/cookbook/35_component_reviews.md)
+uses an actual ModelMT report reader on a teaching copy. The two
+local map links are illustrative. It also reopens PeptideMT's published
+specimen notes. The [source checks](evidence/follow_up.md#component-reviews)
+state what can be concluded from each record.
+
 ## Peptide assessments
 
 Use [PeptideMT's conceptual separation](https://git.uibcdf.org/MolI/peptidemt/src/commit/f2a0d160b8c7d7b42e03df7ce2535a23f46eab28/devguide/architecture_alternatives.md#L46)

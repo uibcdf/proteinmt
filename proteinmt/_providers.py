@@ -15,3 +15,12 @@ def quantities():
     import pyunitwizard
 
     return pyunitwizard
+
+
+@dep_digest("recorda")
+def recording():
+    import recorda
+
+    if not callable(getattr(recorda, "call", None)):
+        raise ImportError("Recording requires a Recorda version with recorda.call")
+    return recorda

@@ -30,6 +30,7 @@ regex = '^(?P<version>(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*))$'
 require-match = true
 
 [project.optional-dependencies]
+recording = ["recorda>=0.3.3"]
 quantities = ["pyunitwizard>=0.29.5"]
 structure = [
   "molsysmt>=0.25.0",

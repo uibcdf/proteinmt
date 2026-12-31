@@ -1,6 +1,9 @@
 """Inspect supplied protection and kinetic evidence on a loaded reference."""
 
+import sys
+from collections import Counter
 from collections.abc import Iterable, Mapping
+from contextlib import nullcontext
 from dataclasses import dataclass, field
 from math import isclose, isfinite
 from numbers import Real
@@ -746,6 +749,83 @@ class FoldingReview:
         )
 
 
+def _record_review(run, review):
+    """Describe the placement decision without serializing systems or measurements."""
+    env = review.environment
+    rows = env.rows
+    placements = env.placements
+    frames = env.series.frames
+    sources = (*review.protection, *review.phi, *review.folding_ddg)
+    exchange = Counter()
+    for row in rows:
+        for match in review.exchange_for_group(row.group_index) or ():
+            exchange[match.status] += 1
+    run.output(
+        "placement",
+        {
+            "reference_length": len(review.reference.sequence),
+            "groups": len(rows),
+            "group_indices": [row.group_index for row in rows]
+            if len(rows) <= 128
+            else None,
+            "pair_status": dict(Counter(row.status for row in rows)),
+            "exchange_placements": dict(exchange),
+            "copies": len(placements),
+            "copy_issues": dict(Counter(p.issue for p in placements if p.issue)),
+            "map_methods": sorted(
+                {p.positions.method for p in placements if p.positions}
+            ),
+            "frames": len(frames),
+            "structure_indices": env.series.structure_indices
+            if len(frames) <= 128
+            else None,
+            "assignment_schemes": sorted({frame.frame.scheme for frame in frames}),
+            "molsysmt_versions": sorted(
+                {
+                    frame.frame.backbone.molsysmt_version
+                    for frame in frames
+                    if frame.frame.backbone is not None
+                }
+            ),
+            "region_issues": dict(
+                Counter(
+                    row.region_issue
+                    for frame in frames
+                    for row in frame.rows
+                    if row.region_issue
+                )
+            ),
+        },
+        structured=True,
+    )
+    run.output(
+        "evidence",
+        {
+            "form_differences": (
+                None
+                if review.structure_comparison is None
+                else review.structure_comparison.differences
+            ),
+            "family_start": env.family_start,
+            "protection": len(review.protection),
+            "phi": len(review.phi),
+            "folded_fraction": len(env.folding),
+            "folding_ddg": len(env.folding_ddg),
+            "missing_protection": sum(row.result is None for row in review.protection),
+            "missing_phi": sum(row.value is None for row in review.phi),
+            "folded_fraction_issues": dict(
+                Counter(issue for row in env.folding for issue in row.issues)
+            ),
+            "folding_ddg_issues": dict(
+                Counter(issue for row in review.folding_ddg for issue in row.issues)
+            ),
+            "sources": [row.source for row in sources] if len(sources) <= 32 else None,
+            "folded_fraction_sources_omitted": bool(env.folding),
+        },
+        structured=True,
+    )
+
+
 def assess_folding_evidence(
     molecular_system,
     reference: ProteinForm,
@@ -763,7 +843,8 @@ def assess_folding_evidence(
     syntax="MolSysMT",
     contact_threshold=None,
     max_alignment_cells=None,
-) -> FoldingReview:
+    return_recorda: bool = False,
+) -> FoldingReview | tuple[FoldingReview, object]:
     """Inspect evidence for the reference, keeping a distinct structural form visible.
 
     Set family_start to the zero-based start of an exact family fragment
@@ -772,7 +853,85 @@ def assess_folding_evidence(
     If supplied, the structural form describes all assessed copies. Only its
     sequence can be verified here. Its chemical state and processing are
     declarations independent of the experiment.
+
+    An active Recorda session captures the placement decision under the
+    folding_evidence profile. Set return_recorda=True to return the full
+    review and its operation record. Use safe form and source identifiers
+    when recording. Raw sequences and measurement values stay in the review.
     """
+    if type(return_recorda) is not bool:
+        raise TypeError("return_recorda must be a bool")
+    provider = sys.modules.get("recorda")
+    if return_recorda:
+        from proteinmt._providers import recording
+
+        provider = recording()
+    call = getattr(provider, "call", None)
+    boundary = nullcontext()
+    if callable(call):
+        boundary = call(
+            "proteinmt.biophysics.assess_folding_evidence",
+            profile="folding_evidence",
+            return_recorda=return_recorda,
+            inputs={
+                "reference": reference.form_id
+                if isinstance(reference, ProteinForm)
+                else None,
+                "structure_form": structure_form.form_id
+                if isinstance(structure_form, ProteinForm)
+                else None,
+                "molecular_system": provider.Omitted(),
+            },
+            parameters={
+                "family_start": family_start,
+                "molecule_type": molecule_type,
+                "syntax": syntax,
+                "max_alignment_cells": max_alignment_cells,
+                "contacts_requested": contact_threshold is not None,
+            },
+            implementation={"package": "proteinmt", "method": "folding_evidence@1"},
+        )
+    with boundary as run:
+        result = _assess(
+            molecular_system,
+            reference,
+            structure_form=structure_form,
+            protection=protection,
+            phi=phi,
+            family=family,
+            family_start=family_start,
+            folding=folding,
+            folding_ddg=folding_ddg,
+            selection=selection,
+            structure_indices=structure_indices,
+            molecule_type=molecule_type,
+            syntax=syntax,
+            contact_threshold=contact_threshold,
+            max_alignment_cells=max_alignment_cells,
+        )
+        if run is not None and run.captures_outputs:
+            _record_review(run, result)
+    return result if run is None else run.result(result)
+
+
+def _assess(
+    molecular_system,
+    reference,
+    *,
+    structure_form,
+    protection,
+    phi,
+    family,
+    family_start,
+    folding,
+    folding_ddg,
+    selection,
+    structure_indices,
+    molecule_type,
+    syntax,
+    contact_threshold,
+    max_alignment_cells,
+):
     _check_reference(reference)
     comparison = None
     if structure_form is not None:

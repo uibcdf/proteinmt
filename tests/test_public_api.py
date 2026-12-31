@@ -37,6 +37,10 @@ def test_public_names_are_resolvable_and_owned_by_the_package():
                 assert f"`pmt.{name}.{operation}`" in reference
                 assert inspect.getdoc(function)
                 result = get_type_hints(function)["return"]
+                if "return_recorda" in inspect.signature(function).parameters:
+                    native, recorded = get_args(result)
+                    assert recorded == tuple[native, object]
+                    result = native
                 for report in get_args(result) or (result,):
                     assert report.__name__ in area.__all__
                     assert getattr(area, report.__name__) is report

@@ -21,10 +21,10 @@ def eligible_targets(targets):
     }
 
 
-def rank_summary(targets, profiles):
-    """Report coverage first and use only positions with binary reference labels."""
+def target_ranks(targets, profiles):
+    """Retain target identity through the binary reference mask and pooled ranks."""
     positives, negatives = Counter(), Counter()
-    aucs = []
+    aucs = {}
     for key, values in profiles.items():
         if key not in targets:
             raise ValueError("unexpected target")
@@ -43,13 +43,19 @@ def rank_summary(targets, profiles):
         negatives.update(neg)
         auc = caid._auc(pos, neg)
         if auc is not None:
-            aucs.append(auc)
+            aucs[key] = auc
+    return positives, negatives, aucs
+
+
+def rank_summary(targets, profiles):
+    """Report coverage first and use only positions with binary reference labels."""
+    positives, negatives, aucs = target_ranks(targets, profiles)
     return {
         "targets": len(profiles),
         "labelled_positions": positives.total() + negatives.total(),
         "two_class_targets": len(aucs),
         "pooled_auc": caid._reported(caid._auc(positives, negatives)),
-        "mean_target_auc": caid._reported(fmean(aucs)) if aucs else None,
+        "mean_target_auc": caid._reported(fmean(aucs.values())) if aucs else None,
     }
 
 

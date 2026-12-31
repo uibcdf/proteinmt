@@ -148,7 +148,7 @@ limit, units, actual comparison order, conditions, outcome and exclusion
 reason. Link supplied attempt identifiers under the caller's policy.
 The underlying property comparison retains its own measurement scope.
 
-**Current coverage.** Inspection of the six public namespaces on CPython
+**Initial coverage.** Inspection of the six public namespaces on CPython
 3.14.10 found 22 functions and zero `return_recorda` parameters.
 The package has no Recorda integration. The ordinary paths are exercised
 by the [API checks](../tests/test_public_api.py) and [regional controls](evidence/test_tc5b_exchange.py).
@@ -159,3 +159,39 @@ data and a partial outcome. Reopen the saved operation to verify the
 executed scope, sources and reasons. The [central inventory](https://git.uibcdf.org/MolI/MolSysSuite/src/branch/main/devguide/recorda_reviews.toml)
 needs a reference to this review once its revision is available to
 MolSysSuite.
+
+### Folding review record
+
+**31 December 2026 · source check.** The first public capture boundary
+is `biophysics.assess_folding_evidence`. It decides how a supplied
+reference, a different structural form and observations fit the loaded
+copies. The [exercise](../docs/cookbook/32_folding_record.md) and
+[policy checks](evidence/test_folding_recorda.py) use Recorda
+`90017534c0d4019111f143f5b25c0301a901bb5a`, version 0.3.3, from
+`src/recorda` and MolSysMT `250d8f8296865224a1d1b1e53c5eabb2b782bc01`.
+The latter reports `0+unknown` in this checkout. Its local native
+extension had SHA-256
+`b28804316ade486876b974a310fe9b0466c3cddc826225888bd255934a24cfbe`.
+
+The `recording` extra is optional. A requested record uses DepDigest
+before scientific work. A caller session can capture the default path.
+Use safe identifiers for the reference form, structural form and sources.
+The molecular object is omitted. Capture includes the effective group
+and frame counts, correspondence method, region and atom issues, form
+differences and observation counts. Above 128 groups or frames the
+corresponding list is omitted. Above 32 sources the source list is
+omitted. A folded-fraction contrast can contain multiple sources.
+The summary flags this omission. Raw measurements, exact selections,
+complete inputs and all decisions outside this boundary remain in the
+native records. Treat this as a decision summary.
+
+The session test compared ordinary, implicit, explicit and private
+returns. Each projected once. The primary operation and seven descendants
+were present in the 1MBO example. The MolSysMT alignment ID was shared
+with the caller's view. The journal reopened with three identical pairs,
+three missing atoms and a chemical-state difference. An excluded
+profile, suppressed inputs and outputs, 153 selected groups, an
+absent provider and a failure with the original exception were checked.
+Temporary journals were removed. See the [source checks](evidence/follow_up.md#validation-scope).
+The remaining families retain the review decisions above. Revisit when
+another operation makes an independent choice or the provider changes.

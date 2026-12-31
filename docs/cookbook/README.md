@@ -39,6 +39,11 @@ when substituting your own inputs.
 | [29. Can the published DDGun error be reproduced?](29_stability_sources.md) | Compare two sources and inspect shared coverage | S669 and S461 |
 | [30. Which requirements can a historical enzyme study answer?](30_enzyme_review.md) | Check a reported midpoint and activity against a teaching brief | Yeast TIM and 1YPI |
 | [31. When does a peptide observation support a product requirement?](31_peptide_product.md) | Revisit placements and the whole-product reading under a new brief | Synthetic PeptideMT snapshot and reagent |
+| [32. What did a folding review actually establish?](32_folding_record.md) | Reopen an operation and inspect the missing protons | Recorda, 1MBO and three apo profiles |
+| [33. How much does shared family annotation change the comparison?](33_family_archives.md) | Separate annotation coverage from weighting | CAID3, S461 and two Pfam crosswalks |
+| [34. Which evidence tests an early folding prediction?](34_early_archive.md) | Distinguish early labels from native protection | Benchmark30 and two archived score sets |
+| [35. Which claims survive a changed map or a missing product reading?](35_component_reviews.md) | Trace saved proposals and specimen identity | ModelMT example, 1TCD and PeptideMT literature review |
+| [36. Do the differences in a historical enzyme table agree?](36_enzyme_table.md) | Separate absent measurements from a printed zero | Sullivan et al., Table 1 |
 
 ## Setup
 
@@ -100,7 +105,12 @@ checks require the separate public inputs described in each lesson.
 Lesson 30 uses the molecular setup and 1YPI. Lesson 31 uses the
 PeptideMT and MolSysMT checkout from lesson 6.
 
-To check all thirty-one lessons in a prepared checkout, run the following
+Lesson 32 needs Recorda with `recorda.call`. Lesson 33 uses NetworkX.
+Lesson 34 uses Biopython. Lesson 35 needs ModelMT and the PeptideMT
+source checkout including its example and review sheet. See the
+[input register](../../devguide/evidence/follow_up.md) for exact revisions.
+
+To check all thirty-six lessons in a prepared checkout, run the following
 tests. Each lesson starts with a fresh namespace and shares variables
 between its own cells. A separate check looks for direct calls to each
 public function in the Python cells. The command register covers the
@@ -151,6 +161,11 @@ Keep an independent answer key separate from the worked lessons.
 | B2 and V2, archive consistency | [29](29_stability_sources.md), [source review](../../devguide/evidence/ddg_benchmark.md) | Match the direct rows and check the available and shared samples. |
 | D1 and D4, historical review | [30](30_enzyme_review.md), [study notes](../../devguide/evidence/milestones.md#enzyme-records) | Distinguish a reported difference from a requirement with incomplete conditions. |
 | D5, complete product | [31](31_peptide_product.md), [PeptideMT controls](../../devguide/evidence/test_reagent_example.py) | Keep two placements and one isolated result while withdrawing the product reading. |
+| B1, operation record | [32](32_folding_record.md), [session checks](../../devguide/evidence/test_folding_recorda.py) | Reopen the parent and locate the actual alignment operation and incomplete atom placements. |
+| A2 and B1, shared families | [33](33_family_archives.md), [crosswalks](../../devguide/evidence/follow_up.md#family-annotations) | Keep unknown labels and shared domains visible. Compare the same paired records under alternate weights. |
+| B1, early folding | [34](34_early_archive.md), [source checks](../../devguide/evidence/follow_up.md#early-folding) | Reproduce the training population and the original binary labels before comparing ranks. |
+| D5, receiving evidence | [35](35_component_reviews.md), [component checks](../../devguide/evidence/follow_up.md#component-reviews) | Preserve the failed attempt and unaffected map. Withhold the missing product result. |
+| D1 and D4, source arithmetic | [36](36_enzyme_table.md), [source check](../../devguide/evidence/follow_up.md#historical-enzyme-table) | Preserve both reported and recomputed differences, including a discrepancy. |
 | B1 and B2, measured properties | [12](12_properties.md), [comparison controls](../../devguide/scientific_benchmarks.md#b2-property-and-variant-comparisons) | Name the blocking condition, preserve bounds under reversal and require a correlation before combining standard uncertainties. |
 | M1, F3, B1 and B2 together | [5](05_folding.md#test-whether-two-records-concern-the-same-change) | Keep one interval and two distinct perturbations across copies. |
 | E1 and E2, evidence changes | [6](06_evidence.md), [saved records](../../devguide/evidence/README.md) | Recover the same occurrences and revisit affected conclusions only. |

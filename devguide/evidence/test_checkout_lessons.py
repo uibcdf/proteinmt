@@ -40,6 +40,11 @@ COURSE = ROOT / "docs" / "cookbook"
         "29_stability_sources.md",
         "30_enzyme_review.md",
         "31_peptide_product.md",
+        "32_folding_record.md",
+        "33_family_archives.md",
+        "34_early_archive.md",
+        "35_component_reviews.md",
+        "36_enzyme_table.md",
     ],
 )
 def test_checkout_lesson(lesson):

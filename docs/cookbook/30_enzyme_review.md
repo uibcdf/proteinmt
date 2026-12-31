@@ -48,7 +48,7 @@ d, v, b = pmt.design, pmt.variant, pmt.biophysics
 parent = v.ProteinForm("TIM:reference", sequence, "yeast TIM", None, None)
 conditions = b.AssayConditions(
     ph=8,
-    buffer="phosphate and NaCl",
+    buffer="100 mM potassium phosphate and 300 mM NaCl",
     concentration="14 micromolar",
 )
 thermal = d.PropertyRequirement(

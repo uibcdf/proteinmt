@@ -376,6 +376,16 @@ and [lesson 31](cookbook/31_peptide_product.md).
 | `pmt.biophysics.review_proteoform_ddg` | One `ProteoformComparison` and reviewed `FoldingDDG` records. Inspect [measurements by pair](#folding-measurements-for-a-proteoform-pair), supported substitutions, uncertainties and exclusions. |
 | `pmt.biophysics.assess_folding_evidence` | A molecular system and a reference `ProteinForm`. Supply `Protection`, `PhiObservation`, reviewed folded fractions or ΔΔG records independently. Add `structure_form` for a different preparation and `family` for context. |
 
+An active Recorda session observes `assess_folding_evidence` under the
+`folding_evidence` profile. The default return is the complete `FoldingReview`.
+With `return_recorda=True` the return is `(review, operation_record)`.
+Install the optional `recording` extra for this path. The operation
+borrows an active session or creates a private journal. An excluded
+profile yields a view with status `excluded_by_policy` and no operation ID.
+Use nonconfidential form and source identifiers. The
+[recording exercise](cookbook/32_folding_record.md) shows how to inspect
+the actual scope and distinguish a residue match from a missing atom.
+
 For `assess_folding_evidence`, use `report.for_position(i)` for the reference axis and
 `report.for_group(g)` for a selected group. Inspect `report.environment`
 for groups without a supported match. `point.phi` retains all supplied
