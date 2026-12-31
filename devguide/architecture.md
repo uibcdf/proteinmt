@@ -142,6 +142,12 @@ source scope and exclusions when a consumer uses those counts. The
 underlying maps and measurements already belong to the parent review.
 See the [coverage contract](../docs/api.md#coverage-of-a-folding-region).
 
+**Design follow-up · 31 December 2026.** The [property requirement](../docs/api.md#physical-differences-and-attempt-history)
+adds a decision at `assess_design`. A future record needs the declared
+limit, units, actual comparison order, conditions, outcome and exclusion
+reason. Link supplied attempt identifiers under the caller's policy.
+The underlying property comparison retains its own measurement scope.
+
 **Current coverage.** Inspection of the six public namespaces on CPython
 3.14.10 found 22 functions and zero `return_recorda` parameters.
 The package has no Recorda integration. The ordinary paths are exercised

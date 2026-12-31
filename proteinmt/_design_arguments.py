@@ -5,6 +5,7 @@ from collections.abc import Mapping
 from argdigest import arg_digest
 
 from proteinmt._sequence import _check_form_ids
+from proteinmt.biophysics import PropertyComparison, compare_properties
 from proteinmt.design import DesignBrief, DesignCandidate
 from proteinmt.variant import (
     Contrast,
@@ -42,6 +43,16 @@ def _verified_forms(item):
             raise ValueError("inconsistent observation")
         return (item.form,)
     pair = item.forms.reference, item.forms.alternate
+    if isinstance(item, PropertyComparison):
+        expected = compare_properties(
+            *pair,
+            reference_reading=item.reference_reading,
+            alternate_reading=item.alternate_reading,
+            order=item.order,
+            correlation=item.correlation,
+        )
+        if item != expected:
+            raise ValueError("inconsistent property comparison")
     if isinstance(item, Contrast):
         expected = review_contrast(
             *pair,
@@ -73,7 +84,9 @@ def design_request(candidate, brief, evidence):
         if key not in rules:
             raise ValueError(f"unknown requirement {key!r}")
         expected = rules[key]._evidence_type
-        if isinstance(supplied, (Observation, Contrast, ProteoformComparison)):
+        if isinstance(
+            supplied, (Observation, Contrast, ProteoformComparison, PropertyComparison)
+        ):
             supplied = (supplied,)
         if isinstance(supplied, (str, bytes, Mapping)):
             raise TypeError(f"expected {expected.__name__} for {key!r}")

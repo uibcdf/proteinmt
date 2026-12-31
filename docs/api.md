@@ -308,7 +308,7 @@ chemistry remain on `forms` even when all letters match. See
 ## Design
 
 `pmt.design.assess_design` takes `candidate` and keyword arguments
-`brief` and `evidence=None`. It reviews one supplied `DesignCandidate`
+`brief`, `evidence=None` and `attempts=()`. It reviews one supplied `DesignCandidate`
 against a `DesignBrief`. Give the candidate and brief the same parent
 `ProteinForm`, or use `None` for both when checking absolute limits
 without a parent. Give each revision of the brief its own ID.
@@ -321,6 +321,7 @@ or an iterable of results. Omit the key for a missing record.
 | `within_region` | `region=(start, stop)` on the parent sequence | `ProteoformComparison` from parent to candidate |
 | `increase`, `decrease`, `unchanged` | `readout` | `Contrast` for the same pair and readout, using the sign of the observed difference |
 | `at_least`, `at_most` | `readout` and finite dimensionless `threshold` | `Observation` on the candidate and readout, including equality at the limit |
+| `PropertyRequirement` with `at_least` or `at_most` | `endpoint`, `assay`, `definition`, `conditions` and a physical `threshold` | `PropertyComparison` for the same ordered pair, candidate minus parent |
 
 An interval includes its start and excludes its stop. An insertion
 exactly at either boundary leaves scope open. A confirmed change outside
@@ -342,6 +343,27 @@ Saved forecasts remain on their contrasts. Only observed values decide
 measurement requirements. The review produces no overall score and
 invokes no generator or predictor. [Lesson 20](cookbook/20_design_review.md)
 follows a brief across several disclosures.
+
+### Physical differences and attempt history
+
+`pmt.design.PropertyRequirement` takes keyword arguments
+`requirement_id`, `criterion`, `endpoint`, `assay`, `definition`,
+`conditions` and `threshold`. Use a [property comparison](#compare-two-measurements)
+on the same forms with the matching endpoint, assay, definition and
+conditions. The threshold has explicit units. Use K for a difference
+in transition temperature. A bound can establish a verdict only when
+every value it allows gives the same answer. Otherwise inspect
+`inconclusive_bound`. The test concerns the reported difference or
+bound. Read measurement uncertainty on the original comparison.
+
+A `DesignAttempt` has keyword fields `attempt_id`, `brief_id`,
+`plan_id`, `source` and `outcome`. The outcome `candidate` requires
+`candidate_id`. The outcomes `failed`, `interrupted` and `no_candidate`
+can carry a `reason`. Use distinct attempt IDs and the same brief ID
+throughout. `assessment.attempts` retains the supplied history in
+order, including other candidates. The history supplies provenance.
+Use `evidence` for observations. See [lesson 30](cookbook/30_enzyme_review.md)
+and [lesson 31](cookbook/31_peptide_product.md).
 
 ## Biophysics
 

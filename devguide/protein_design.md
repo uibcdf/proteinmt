@@ -193,6 +193,20 @@ evidence and a requirement excluded with a reason. The two teaching
 proposals exercise the logic of the review. A historical enzyme study
 and independent evidence of utility remain pending.
 
+### Historical measurements and a product review
+
+**31 December 2026.** [Lesson 30](../docs/cookbook/30_enzyme_review.md)
+uses the published yeast TIM measurements under a retrospective
+brief. [Physical difference limits](../docs/api.md#physical-differences-and-attempt-history)
+retain the actual observation, order and conditions. A revision to
+the brief remains distinct from a new attempt. The [tests](../tests/test_design_properties.py)
+exercise unsuccessful attempts, source identity and one-sided limits.
+
+[Lesson 31](../docs/cookbook/31_peptide_product.md) reopens the
+PeptideMT snapshot and checks the whole product with `assess_design`.
+The [evidence record](evidence/milestones.md#product-and-component)
+describes the limits of this synthetic control.
+
 ## Scientific controls
 
 Preserve original and independent observations, shared model ancestry,

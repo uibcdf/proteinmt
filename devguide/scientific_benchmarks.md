@@ -818,6 +818,19 @@ Next remove that requirement in a revised brief for immediate use. The
 original brief still fails for the fusion and the observation remains
 unchanged. A missing peptide reagent measurement remains missing.
 
+### Five follow-up controls
+
+**31 December 2026.** The [study notes](evidence/milestones.md)
+record the source revisions and remaining questions.
+
+| Exercise | Check |
+| --- | --- |
+| [Relative exposure](../docs/cookbook/27_relative_exposure.md) | Compare the 25 and 20 Pin1 WW positions after rescaling absolute area. Count 17 eligible CAfn2 positions once each. |
+| [Disorder panel](../docs/cookbook/28_disorder_panel.md) | Separate the 318 direct-input candidates from the 319 reference proteins. Keep the unknown local checkpoint result explicit. |
+| [S669 and S461](../docs/cookbook/29_stability_sources.md) | Check original and archived values, the shared population and the zero-change baseline. |
+| [Historical enzyme review](../docs/cookbook/30_enzyme_review.md) | Keep the unknown scope and missing measurement conditions visible. Check physical bounds, missing evidence and attempt identities in the [independent software controls](../tests/test_design_properties.py). |
+| [Whole product](../docs/cookbook/31_peptide_product.md) | Change the requirement and withdraw a reading while keeping the isolated reference and both placements. |
+
 ## Evidence of design utility
 
 Report separately whether a proposal followed the brief and whether the

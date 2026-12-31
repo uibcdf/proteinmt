@@ -1,0 +1,197 @@
+# STOCKHOLM 1.0
+#=GF SQ 97
+PTP99_DROME/172-265 ----SKPQNLT---I-L-D--VSA--N--S-IT-MS--W--------HPP-----KN--------Q------------NGA---I-----AGY---HVF--HI-------------HDNQ-------------TGVE----IVKN---SR--N-SV-----ETLI------H--FE------LQNLRPYTDYRVIVKAFT--TKNEGEPSDQIAQR--
+#=GS PTP99_DROME/172-265 AC P35832.3
+KALM_CHICK/544-647 ----AKPENLSASFI-V-Q--EGN--I--T-GH-FS--WKISK-AVLHQP-----MT--------G------------FQV---T-----WAE---VTT--ES-------------RQNS-------------LPNS----IISQ---SQ--I-LP-----ADHY------V--LT------VPNLRPSMLYRLEVQVLT--TGGEGPATIKLFRT--
+#=GS KALM_CHICK/544-647 AC P33005.2
+NRG_DROME/918-1013 ----SPVQGLD---A-Y-P--LGS--S--A-FM-LH--W--------KKP---LYPN--------G--------------K---L-----TGY---KIY--YE-------------EVKE----------SYVG--E----RREY---DP--H-IT----DPRVT------R--MK------MAGLKPNSKYRISITATT--KMGEGSEHYIEKTT--
+#=GS NRG_DROME/918-1013 AC P20241.2
+LAR_DROME/418-509 ----SAPRNVQ---V-R-T--LSS--S--T-MV-IT--W---------EP-----PE--TP---NG--------------Q---V-----TGY---KVY--YT-------------TNSN---------------------QPEAS--WNS-Q-MV-----DNSE------L--TT------VSELTPHAIYTVRVQAYT--SMGAGPMSTPVQVK--
+#=GS LAR_DROME/418-509 AC P16621.2
+EPHA2_HUMAN/330-430 ----SAPHYLT---A-V-G--MGA-----K-VE-LR--W---------TP-----PQ---D---SG--------------G---R-----EDI---VYS--VT-------------CEQC---WPESGECGPCE--A----SVRY---SEP-P-HG-----LTRT------S--VT------VSDLEPHMNYTFTVEARN--GVSGLVTSRSFRTA--
+#=GS EPHA2_HUMAN/330-430 AC P29317.2
+EPHB2_CHICK/327-428 ----SAPQAVI---S-S-V--NET-----S-LM-LE--W---------TP-----PR---D---SG--------------G---R-----EDL---VYN--II-------------CKSC---GSGRGACTRCG--D----NVQF---APR-Q-LG-----LTEP------R--IY------ISDLLAHTQYTFEIQAVN--GVTDQSPFSPQFASV-
+#=GS EPHB2_CHICK/327-428 AC P28693.3
+EPHA3_CHICK/326-427 ----SAPRNVI---S-N-I--NET-----S-VI-LD--W---------SW-----PL---D---TG--------------G---R-----KDV---TFN--II-------------CKKC---GGSSKICEPCS--D----NVRF---LPR-Q-TG-----LTNT------T--VT------VVDLLAHTNYTFEIDAVN--GVSDLSTLSRQFAAV-
+#=GS EPHA3_CHICK/326-427 AC P29318.1
+EPHA1_HUMAN/334-437 ----SAPRNLS---F-S-A--SGT-----Q-LS-LR--W---------EP-----PA---D---TG--------------G---R-----QDV---RYS--VR-------------CSQCQGTAQDGGPCQPCG--V----GVHF---SPG-A-RG-----LTTP------A--VH------VNGLEPYANYTFNVEAQN--GVSGLGSSGHASTS--
+#=GS EPHA1_HUMAN/334-437 AC P21709.4
+PTP10_DROME/865-944 ----EPITQLH---A-T-N--ITD--T--E-IS-LR--W---------DL-----PK--------G--------------E---Y-----NDF---DIA--Y--------------LTAD----------------------NLL---AQN-M-TT-----RNEI------T--IS-------DLRP-HRNYTFTVVVRS--GTESSVLRSS------
+#=GS PTP10_DROME/865-944 AC P35992.4
+PTPRB_HUMAN/1356-1440 ----DKIQNLH---C-R-P--QNS--T--A-IA-CS--W---------IP-----PD--------S--------------D---F-----DGY---SIE--CR-------------KMDT-------------Q-------EVEF---SR--K-LE-----KEKS------L--LN------IMMLVPHKRYLVSIKVQS--AGMTSEVVEDS-----
+#=GS PTPRB_HUMAN/1356-1440 AC P23467.3
+EPHA2_HUMAN/437-525 ----TEPPKVR---L-E-G--RST--T--S-LS-VS--W---------SI-----PPP--Q---QS--------------R---V-----WKY---EVT--YR-------------KKGD---------------------SNSY----N--V-RR-----TEGF------S--VT------LDDLAPDTTYLVQVQALT--QEGQGAGSKVHEFQ--
+#=GS EPHA2_HUMAN/437-525 AC P29317.2
+LAR_DROME/710-806 ----GDPQDVK---A-T-P--LNS--T--S-IH-VS--W---------KP-----PL-EKD--RNG--------------I---I-----RGYHIHAQE--LR-------------DEGK-------------G--F---LNEPF---KF--D-VV------DTL------E--FN------VTGLQPDTKYSIQVAALT--RKGDGDRSAAIVVK--
+#=GS LAR_DROME/710-806 AC P16621.2
+LAR_DROME/911-1001 ----GPPSNIT---I-R-F--QTP--D--V-LC-VT--W---------DP-----PT-REH--RNG--------------I---I-----TRY---DVQ--FH-------------KKID-------------H--G---LGSER---NM--T-LR---------------K--AV------FTNLEENTEYIFRVRAYT--KQGAGPFSDKLIVE--
+#=GS LAR_DROME/911-1001 AC P16621.2
+CNTN1_CHICK/801-890 ----EVPTDVS---V-K-V--LSS--S--E-IS-VS--W---H-HVTEKS-----VE--------G--------------------------Y---QIR--YW-------------AAHD-------------K--E--AAAQRV-------Q-VS-----NQEY------S--TK------LENLKPNTRYHIDVSAFN--SAGYGPPSRTIDII--
+#=GS CNTN1_CHICK/801-890 AC P14781.1
+CNTN2_CHICK/809-902 ----VAPFRVT---A-K-A--VLS--S--E-MD-VS--W---E-PVEQGD-----MT--------G--------------V---L-----LGY---EIR--YW-------------KDGD-------------K--E----EAAD---RV--R-TA-----GLVT------S--AH------VTGLNPNTKYHVSVRAYN--RAGAGPPSPSTNIT--
+#=GS CNTN2_CHICK/809-902 AC P28685.1
+L1CAM_HUMAN/814-913 ----AIPELEG---I-E-I--LNS--S--A-VL-VK--W-RPV-DLAQVK-----GH--------L------------RGY---N-----VTY---WRE--GS-------------QRKH-------------SKRH----IHKD---HV--V-VP-----ANTT------S--VI------LSGLRPYSSYHLEVQAFN--GRGSGPASEFTFST--
+#=GS L1CAM_HUMAN/814-913 AC P32004.2
+NRG_DROME/817-911 ----DAPTNFT---M-R-Q--ITS--S--T-SGYMA--W---T-PVSEES-----VR--------G--------------H---F-----KGY---KIQ--TW-------------TENE-------------G--E----EGLR---EI--H-VK-----GDTH------N--AL------VTQFKPDSKNYARILAYN--GRFNGPPSAVIDFD--
+#=GS NRG_DROME/817-911 AC P20241.2
+ITB4_HUMAN/1128-1214 ----GAPQNPN---A-K-A--AGS--R--K-IH-FN--W---------LP-----PS--------G--------------K---P-----MGY---RVK--YW-------------IQGD-------------S-------ESEA---HL--L-DS------KVP------S--VE------LTNLYPYCDYEMKVCAYG--AQGEGPYSSLVSCR--
+#=GS ITB4_HUMAN/1128-1214 AC P16144.5
+UFO_HUMAN/335-424 ----GPPENIS---A-T-R--NGS--Q--AFVH-WQEPR---------AP-----LQ--------G--------------T---L-----LGY---RLA--YQ-------------GQDT-------------P-------EVLM---DI--G-LR------QEV------T--LE------LQGDGSVSNLTVCVAAYT--AAGDGPWSLPVPLE--
+#=GS UFO_HUMAN/335-424 AC P30530.4
+LAR_DROME/516-604 ----SQPSNFR---A-T-D--IGE--T--A-VT-LQ--W---------TK-----PT--------H--------------S---S--ENIVHY---ELY--WN-------------DTYA-------------N-------QAHH---KR--I-SN-----SEAY------T----------LDGLYPDTLYYIWLAARS--QRGEGATTPPIPVR--
+#=GS LAR_DROME/516-604 AC P16621.2
+F4H3U7_CELFA/652-739 ----TTPGTPV---A-T-G--VTT--V--G-AS-LS--W---------AA-----ST---DA--GS--------------G---V-----AGY---ELY------------------RVQ-------------G--T----TQTL-------V-GT-----TTAA------A--YI------LRDLTPGTAYSYVVKAKD--VAGNVSAASAAVTFT-
+#=GS F4H3U7_CELFA/652-739 AC F4H3U7.1
+PTP69_DROME/336-431 -----FIPKVE---T-T-G--STA--S--T-IT-IG--W---------NP-----PP---P---DL------I-D-----Y---I-----QYY---ELI--VS-------------ESGE-------------V-PK----VIEE---AIY-Q-QN-----SRNL------P--YM------FDKLKTATDYEFRVRACSDLTKTCGPWSENVNGT--
+#=GS PTP69_DROME/336-431 AC P16620.2
+NRCAM_CHICK/624-715 ----NPPLDLE---L-T-G--QLE--R--S-IE-LS--W---------VP-----GE--------E-NN----------SP---I-----TNF---VIE--YE-------------DGLH-------------E-------PGVW---HY--Q-TE--V--PGSH------T--TV------QLKLSPYVNYSFRVIAVN--EIGRSQPSEPSEQY--
+#=GS NRCAM_CHICK/624-715 AC P35331.1
+LAR_DROME/323-410 ----TAPTDVQ---I-S-E--VTA--T--S-VR-LE--W---------SY-----KG--------P--------------E---D----LQYY---VIQ--YK-------------PKNA-------------N-------QAFS---EI--S-GI-----ITMY------Y---V------VRALSPYTEYEFYVIAVN--NIGRGPPSAPATCT--
+#=GS LAR_DROME/323-410 AC P16621.2
+PTP69_DROME/235-327 ---EVPQVSID---FAK-A--VGA--N--K-IY-LN--W---------TV-----ND--------G----N----D----P---I-----QKF---FIT--LQ-------------EAGT-------------P-------TFTY---HK--D-FI----NGSHT------S--YI------LDHFKPNTTYFLRIVGKN--SIGNGQPTQYPQGI--
+#=GS PTP69_DROME/235-327 AC P16620.2
+MYPC2_CHICK/925-1016 ----GPPQAVR---V-M-E--VWG--S--N-AL-LQ--W---------EP-----PK--------D--------------D---G-----NAE---ISG--YT--VQKA--------DTR-------------T-------MEWF---TV--L-EH-----SRPT------R--CT------VSELVMGNEYRFRVYSEN--VCGTSQEPATSHNTA-
+#=GS MYPC2_CHICK/925-1016 AC P16419.3
+CNTN2_CHICK/604-698 ----GPPGGVV---V-R-D--IGD--T--T-VQ-LS--W---------SR---GFDN-------HS--------------P---I-----ARY---SIE--AR----TL-------LSNK------------WK--Q--MRTNPV-------N-IE-----GNAE------T--AQ------VVNLIPWMDYEFRVLASN--ILGVGEPSLPSSKI--
+#=GS CNTN2_CHICK/604-698 AC P28685.1
+MYLK_CHICK/1319-1409 ---DPPAGTPC---A-S-D--IRS--S--S-LT-LS--W---------YG-----SS------YDG------------GSA---V-----QSY---TVE--IW-------------NSVD-------------N--K--WTDLTT----------------CRST------S--FN------VQDLQADREYKFRVRAAN--VYGISEPSQESEVV--
+#=GS MYLK_CHICK/1319-1409 AC P11799.2
+MPSF_CHICK/700-791 ----SYPHGIT---L-L-N--CDG--H--S-MT-LG--W---------KA-----PK------YSG------------GSP---I-----LGY---YID--KR-------------EANH-------------K--N--WHEVNS-------S--V-----ISRT------I--YT------VEDLTEDAFYEFKIAAAN--VVGIGHPSDPSEHF--
+#=GS MPSF_CHICK/700-791 AC Q02173.1
+MYPC2_CHICK/632-723 ----DPPQSVR---V-T-S--VGE--D--W-AV-LS--W---------EA-----PP--------F--------------D---G-----GMP---ITG--YL--MERK--------KKG-------------S-------MRWM---KLN-F-EV-----FPDT------T--YE------STKMIEGVFYEMRVFAVN--AIGVSQPSLNTQPF--
+#=GS MYPC2_CHICK/632-723 AC P16419.3
+MPSF_CHICK/802-893 ----GPAYDLT---V-C-E--VRN--T--S-LV-LL--W---------KA-----PV------YEG------------KSP---I-----TGY---LVD--YK-------------EVDT-------------E--D--WITANE-------K--P-----TSHR------Y--FK------VTDLHQGHTYVFKVRAVN--DAGVGKSSEISEPV--
+#=GS MPSF_CHICK/802-893 AC Q02173.1
+MPSF_CHICK/372-463 ----GAPMDVK---C-H-D--ANR--D--Y-VI-VT--W---------KP-----PN------TTS------------QNP---V-----IGY---FVD--KC-------------EVGL-------------E--N--WVQCND-------A--P-----VKIC------K--YP------VTGLYEGRSYIFRVRAVN--SAGISRPSRVSEPV--
+#=GS MPSF_CHICK/372-463 AC Q02173.1
+MPSF_CHICK/601-690 ----SAPGRVV---A-T-R--NTK--T--S-VV-VQ--W---------DK-----PK------HEE------------N-----L-----YGY---YID--YS-------------VVGS-------------N--Q--WEPANH-------K--P-----INYN------R--FV------VHGLETGEQYIFRVKAVN--AVGFSENSQESEAI--
+#=GS MPSF_CHICK/601-690 AC Q02173.1
+MPSF_CHICK/500-591 ----GPPTNVH---A-S-E--ISK--T--Y-VV-LS--W---------DP---PVPR--------G------------REP---L------TY---FIE--KS-------------MVGS-------------G--S--WQRVNA-------Q-VA-----VKSP------R--YA------VFDLAEGKPYVFRVLSAN--KHGISDPSEITEPI--
+#=GS MPSF_CHICK/500-591 AC Q02173.1
+NRCAM_CHICK/929-1020 ----SPPSFLK---I-T-N--PTL--D--S-LT-LE--W---------GS-----PT--------H--------------P---------NGV---LTS--YILKFQPI------NNTHE-------------L-------GPLV---EI--R-IP-----ANES------S--LI------LKNLNYSTRYKFYFNAQT--SVGSGSQITEEA----
+#=GS NRCAM_CHICK/929-1020 AC P35331.1
+PTP10_DROME/964-1050 ----FHPTDVQ------------P--S--E-IN-FE--W---------SL-----PS---S-EANG--------------V---I-----RQF---SIA--YT-------------NINN---------------------LTDA---GM--Q--D----FESEE------A--FG-----VIKNLKPGETYVFKIQAKT--AIGFGPEREYRQTM--
+#=GS PTP10_DROME/964-1050 AC P35992.4
+ITB4_HUMAN/1221-1316 ----SEPGRLA---F-N-V--VSS--T--V-TQ-LS--W---------AE-----PA--------E---TNG--------E---I-----TAY---EVC--YG-------------LVND-------------D-NRPIGPMKKV---LV--D-NP------KNR------M--LL------IENLRESQPYRYTVKARN--GAGWGPEREAIINL--
+#=GS ITB4_HUMAN/1221-1316 AC P16144.5
+ITB4_HUMAN/1642-1734 ----SAPGPLV---F-T-A--LSP--D--S-LQ-LS--W---------ER-----PR--------R---PNG--------D---I-----VGY---LVT--CE-------------MAQG-------------G-GP--ATAFRV---DG--D-SP-------ES------R--LT------VPGLSENVPYKFKVQART--TEGFGPEREGIITI--
+#=GS ITB4_HUMAN/1642-1734 AC P16144.5
+ITB4_HUMAN/1529-1618 ----DTPTRLV---F-S-A--LGP--T--S-LR-VS--W---------QE-----PR--------C---ER---------P---L-----QGY---SVE--YQ-------------LLNG-------------G------ELHRL---NI--P-NP------AQT------S--VV------VEDLLPNHSYVFRVRAQS--QEGWGREREGVITI--
+#=GS ITB4_HUMAN/1529-1618 AC P16144.5
+EPHA4_MOUSE/442-531 ----SSIALVQ---A-K-E--VTR--Y--S-VA-LA--W--------LEP---DRPN--------G--------------V---I-----LEY---EVK--YY-------------EKDQ-------------N-------ERSY---RI----VR-----TAAR------N--TD------IKGLNPLTSYVFHVRART--AAGYGDFSEPLEVT--
+#=GS EPHA4_MOUSE/442-531 AC Q03137.2
+EPHB2_CHICK/438-527 ----SAVSIMH---Q-V-S--RTV--D--S-IT-LS--W--------SQP---DQPN--------G--------------V---I-----LDY---ELQ--YY-------------EKNL-------------S-------ELNS---TA----VK-----SPTN------T--VT------VQNLKAGTIYVFQVRART--VAGYGRYSGKMYFQ--
+#=GS EPHB2_CHICK/438-527 AC P28693.3
+PTPRK_MOUSE/295-382 ----APPQLLG----------VGP--T--Y-LL-IQ--L-------NANS-----II--------G------------DGP---I-----ILK---EVE--YR-------------MTSG-------------S----------W---TE--T-HA-----VNAP------T--YK------LWHLDPDTEYEIRVLLTR--PGEGGTGLPGPPLITR
+#=GS PTPRK_MOUSE/295-382 AC P35822.1
+TIE1_HUMAN/451-539 ----AAPRLLT----------KQS--R--Q-LV-VS----------PLVS-----FS--------G------------DGP---I-----STV---RLH--YR-------------PQDS-------------T--------MDW---ST--I-VV-----DPSE------N--VT------LMNLRPKTGYSVRVQLSR--PGEGGEGAWGPPTLMT
+#=GS TIE1_HUMAN/451-539 AC P35590.1
+TIE2_HUMAN/449-535 ----NAPNVID----------TGH--N--F-AV-IN--I-------SSEP-----YF--------G------------DGP---I-----KSK---KLL--YK-------------PVNH-------------Y--------EAW---QH--I-QV-----TN-E------I--VT------LNYLEPRTEYELCVQLVR--RGEGGEGHPGPVRR--
+#=GS TIE2_HUMAN/449-535 AC Q02763.2
+TENA_CHICK/1495-1577 ----DAPKDLS---A-T-E--VQS--E--T-AV-IT--W---------RP-----PR--------A--------------P---V-----TDY---LLT--YE-------------SIDG-------------R---------VK---EV--I-LD-----PETT------S--YT------LTELSPSTQYTVKLQALS--RSMRSKMIQTV-----
+#=GS TENA_CHICK/1495-1577 AC P10039.2
+TENA_CHICK/1407-1489 ----DSPSGLV---V-M-N--ITD--S--E-AL-AT--W---------QP-----AI--------A------------AVD---N-------Y---IVS--YS-------------SEDE-------------P-------EVTQ-------M-VS-----GNTV------E--YD------LNGLRPATEYTLRVHAVK--DAQK--SETLSTQ---
+#=GS TENA_CHICK/1407-1489 AC P10039.2
+TIE1_HUMAN/645-735 ----PAPRHLH---A-Q-A--LSD--S--E-IQ-LT--W---------KH-----PE--------A-----------LPGP---I-----SKY---VVE--VQ-------------VAGG-------------A---------GD---PL--W-IDVD--RPEET------S--TI------IRGLNASTRYLFRMRASI--QGLGDWSNTVEES---
+#=GS TIE1_HUMAN/645-735 AC P35590.1
+PTPRZ_HUMAN/313-407 ----SEPENVQ---A-D-P--ENY--T--S-LL-VT--W---------ER-----PR------VVY------------DTM---I-----EKF---AVL--YQ-------------QLDG-------------E--D--QTKHEF-------LTDG-----YQDL------G--AI------LNNLLPNMSYVLQIVAIC--TNGLYGKYSDQLIVD-
+#=GS PTPRZ_HUMAN/313-407 AC P23471.4
+TIE2_HUMAN/544-632 ----PPPRGLN---L-L-P--KSQ--T--T-LN-LT--W---------QP-----IF--------P------------SSE---DDF---YVE---VER--RS-------------VQKS-------------D---------QQ---NI--K-VP-----GNLT------S--VL------LNNLHPREQYVVRARVNT--KAQGEWSEDLTAW---
+#=GS TIE2_HUMAN/544-632 AC Q02763.2
+7LESS_DROME/1800-1897 ----SPPRNFS---V-R-V--LSP--R--E-LE-VS--W---L-PPEQLR-----SE--------S------------------------VYY---TLH--WQ-------------QELD-------------G--E----NVQD---RR--E-WE-----AHERRLETAGT--HR------LTGIKPGSGYSLWVQAHA--TPTKSNSSERLHVR--
+#=GS 7LESS_DROME/1800-1897 AC P13368.2
+NCAM1_BOVIN/510-603 -----SSPSID---Q-V-E--PYS--S--T-AQ-VQ--F---------DE-----PE--AT---GG------VP----------I-----LKY---KAE--WR-------------AMGE-------------E-VW----HSKW---YDA-K-EA-----SMEG------I--VT------IVGLKPETTYAVRLAALN--GKGLGEISAASEFK--
+#=GS NCAM1_BOVIN/510-603 AC P31836.1
+IL7RA_HUMAN/130-224 ---EAPFDLSV---V-Y-R--EGA--N--D-FV-VT--F---------NT-----SH------LQK------------KYVKV-L-----MHD---VAY--RQ-------------EKDE-------------N--K--WTHVNL-------S--------STKL------T--LL------QRKLQPAAMYEIKVRSIP--DHYFKGFWSEWSPSY-
+#=GS IL7RA_HUMAN/130-224 AC P16871.3
+NGCA_CHICK/702-800 ----RNPGGVH---G-E-G--NET--G--N-LV-IT--W---------EPLPPQAWN--------A--------------P---W-----ARY---RVQ--W--------------RPLE-------------E-------PGGG---GPS-G-GF-----PWAE------S--TVDAPPVVVGGLPPFSPFQIRVQAVN--GAGKGPEATPGVGH--
+#=GS NGCA_CHICK/702-800 AC Q03696.2
+PTPRB_HUMAN/1262-1350 ----SPPSLMS---F-A-D--IAN--T--S-LA-IT--W---------KG-----PP--------D----------W--TD---Y-----NDF---ELQ--W--------------LPRD-------------A-------LTVF---NPY-N-NR-----KSEG------R--IV-------YGLRPGRSYQFNVKTVS--GDSWKTYSKPIFGS--
+#=GS PTPRB_HUMAN/1262-1350 AC P23467.3
+KALM_CHICK/178-275 ---LKPRKELK---F-I-E--LQS--G--D-LE-VK--W----------S-----SK--------F--------------N---I-----SIE---PVI--YV--VQRRWNQGIHPSEDD-------------A-------TNWQ---TV----AQ-----TTDE------R--VQ------LSDIRASRWYQFRVAAVN--VHGTRGFTAPSKHF--
+#=GS KALM_CHICK/178-275 AC P33005.2
+FINC_BOVIN/610-695 ----SGPVQVI---I-T-E--TPSQPN--S-HP-IQ--W---------SA-----PE-------SS--------------H---I-----SKY---ILR--WK-------------PKNS---------------------PDRW---KEA-T-IP-----GHLN------S--YT------IKGLRPGVVYEGQLISVQ--HYGQREVTR-------
+#=GS FINC_BOVIN/610-695 AC P07589.4
+TENA_CHICK/683-773 ----PAPEGLK---F-K-S--VRE--T--S-VQ-VE--W---------DP-----LS--------I--------------S---F-----DGW---ELV--FR-----N------MQKKD-------------D-------NGDI---TS--S-LK-----RPET------S--YM------QPGLAPGQQYNVSLHIVK--NNTRGPGLSRVITTK-
+#=GS TENA_CHICK/683-773 AC P10039.2
+TIE2_HUMAN/640-730 ----PQPENIK---I-S-N--ITH--S--S-AV-IS--W---------TI-----LD--------G-------------YS---I-----SSI---TIR--YK-------------VQGK-------------N-------EDQH---VD--V-KI---KNATIT------Q--YQ------LKGLEPETAYQVDIFAEN--NIGSSNPAFSHELV--
+#=GS TIE2_HUMAN/640-730 AC Q02763.2
+PTPRB_HUMAN/22-109 AEPERCNFTLA---E-S-K--ASS--H--S-VS-IQ--W---------RI-----LG------SPC------------NFS---L-----I-Y---SSD--TL-------------GAAL-------------C--P--TFRIDN-------T----------TY------G--CN------LQDLQAGTIYNFRIISLD--EERTVVLQTD------
+#=GS PTPRB_HUMAN/22-109 AC P23467.3
+FINC_BOVIN/813-896 ----DAPPDPT---V-D-Q--VDD--T--S-IV-VR--W---------SR-----PR--------A--------------P---I-----TGY---RIV--Y--------------SPSV-------------E-------GSST---ELN-L-PE-----TANS------V--T-------LSDLQPGVQYNITIYAVE--ENQESTPVFIQ-----
+#=GS FINC_BOVIN/813-896 AC P07589.4
+FINC_BOVIN/1541-1629 ----DVPRDLE---V-I-A--ATP--T--S-LL-IS--W---------DA-----PA--------V--------------T---V-----RYY---RIT--YG-------------ETGG-------------S-------SPVQ---EF--T-VP-----GSKS------T--AT------ISGLKPGVDYTITVYAVT--GRGDSPASSKPVSIN-
+#=GS FINC_BOVIN/1541-1629 AC P07589.4
+TENA_CHICK/957-1039 ----DNPKDLE---V-S-D--PTE--T--T-LS-LR--W---------RR-----PV--------A--------------K---F-----DRY---RLT--YV-------------SPSG-------------K---------KN---EM--E-IP-----VDST------S--FI------LRGLDAGTEYTISLVAEK--GRHKSKPTTIK-----
+#=GS TENA_CHICK/957-1039 AC P10039.2
+TENA_CHICK/775-859 ----DAPSQIE---A-K-D--VTD--T--T-AL-IT--W---------SK-----PL--------A--------------E---I-----EGI---ELT--YG-------------PKDV-------------P-------GDRT---TI--D-LS-----EDEN------Q--YS------IGNLRPHTEYEVTLISRR--GDMESDPAKEV-----
+#=GS TENA_CHICK/775-859 AC P10039.2
+FINC_RAT/1267-1352 ----PQLTDLS---F-V-D--ITD--S--S-IG-LR--W---------TP----LNS--------S--------------T---I-----IGY---RIT--VV-------------AAGE-------------G-IP---IFEDF---------VD-----SSVG------Y--YT------VTGLEPGIDYDISVITLI--NGGESAPTTLT-----
+#=GS FINC_RAT/1267-1352 AC P04937.2
+FINC_BOVIN/909-993 ----PPPRDLQ---F-V-E--VTD--V--K-IT-IM--W---------TP-----PE--------S--------------P---V-----TGY---RVD--V--------------IPVN-------------L-------PGEH---GQR-L-PV-----SRNT------F--AE------VTGLSPGVTYHFKVFAVN--QGRESKPLTAQ-----
+#=GS FINC_BOVIN/909-993 AC P07589.4
+TENA_CHICK/865-951 ----DAPRNLK---R-V-S--QTD--N--S-IT-LE--W---------KN-----SH--------A--------------N---I-----DNY---RIK--FA-------------PISG-------------G-------DHTE---LT--V-PK-----GNQA------TTRAT------LTGLRPGTEYGIGVTAVR--QDRESAPATIN-----
+#=GS TENA_CHICK/865-951 AC P10039.2
+TENA_CHICK/1318-1401 ----GSPKGIS---F-S-D--ITE--N--S-AT-VS--W---------TP-----PR--------S--------------R---V-----DSY---RVS--YV-------------PITG-------------G-------TPNV---V---T-VD-----GSKT------R--TK------LVKLVPGVDYNVNIISVK--GFEESEPISGI-----
+#=GS TENA_CHICK/1318-1401 AC P10039.2
+TENA_CHICK/594-677 ----SPPTELT---V-T-N--VTD--K--T-VN-LE--W---------KH-----EN--------L--------------V---------NEY---LVT--YV-------------PTSS-------------G-------GLDL---QF--T-VP-----GNQT------S--AT------IHELEPGVEYFIRVFAIL--KNKKSIPVSAR-----
+#=GS TENA_CHICK/594-677 AC P10039.2
+FINC_BOVIN/1635-1719 ----DKPSQMQ---V-T-D--VQD--N--S-IS-VR--W---------LP-----SS--------S--------------P---V-----TGY---RVT--T--------------APKN-------------G-------PGPS---KTK-T-VG-----PDQT------E--MT------IEGLQPTVEYVVSVYAQN--QNGESQPLVQT-----
+#=GS FINC_BOVIN/1635-1719 AC P07589.4
+FINC_BOVIN/1907-1990 ----SPPRRAR---V-T-D--ATE--T--T-IT-IS--W---------RT-----KT--------E--------------T---I-----TGF---QVD--A--------------IPAN-------------G-------QTPI---QRT-I-RP-----DVRS------Y--T-------ITGLQPGTDYKIHLYTLN--DNARSSPVVID-----
+#=GS FINC_BOVIN/1907-1990 AC P07589.4
+FINC_BOVIN/1176-1263 ----SPPTNLH---L-E-A--NPD--T-GV-LT-VS--W---------ER-----ST--------T---PD-------------I-----TGY---RIT--TT-------------PTNG-------------Q-QG--YSLEEV---VH--A-DQ--------S------S--CT------FENLSPGLEYNVSVYTVK--DDKESVPISDT-----
+#=GS FINC_BOVIN/1176-1263 AC P07589.4
+FINC_BOVIN/1451-1535 ----DSPSGID---F-S-D--ITA--N--S-FT-VH--W---------IA-----PR--------A--------------T---I-----TGY---RIR--HH-------------PENM-------------G-------GRPR---ED--R-VP-----PSRN------S--IT------LTNLNPGTEYVVSIVALN--SKEESLPLVGQ-----
+#=GS FINC_BOVIN/1451-1535 AC P07589.4
+FINC_BOVIN/1996-2080 ----DAPSNLR---F-L-A--TTP--N--S-LL-VS--W---------QP-----PR--------A--------------R---I-----TGY---IIK--YE-------------KPGS-------------P-------PREV---VP--R-PR-----PGVT------E--AT------ITGLEPGTEYTIQVIALK--NNQKSEPLIGR-----
+#=GS FINC_BOVIN/1996-2080 AC P07589.4
+FINC_BOVIN/1360-1445 ----PPPTDLR---F-T-N--VGP--D--T-MR-VT--W---------AP-----PS--------SI-------------E---L-----TNL---LVR--YS-------------PVKN-------------E-------EDVA---EL--S-IS-----PSDN------A--VV------LTNLLPGTEYLVSVSSVY--EQHESIPLRGR-----
+#=GS FINC_BOVIN/1360-1445 AC P07589.4
+FINC_BOVIN/1815-1899 ----PAPTNLK---F-T-Q--VTP--T--S-LT-AQ--W---------TA-----PN--------V--------------Q---L-----TGY---RVR-VTP-------------KEKT-------------G--P----MKEI-------N-LA-----PDSS------S--VV------VSGLMVATKYEVSVYALK--DTLTSRPAQGV-----
+#=GS FINC_BOVIN/1815-1899 AC P07589.4
+FINC_BOVIN/722-807 ----VVATSES---V-T-E--ITA--S--S-FV-VS--W---------VS-----AS--------D--------------T---V-----SGF---RVE--Y--------------ELSE-------------E-------GDEP---QYL-D-LP-----STAT------S--VN------IPDLLPGRKYTVNVYEIS--EEGEQNLILSTS----
+#=GS FINC_BOVIN/722-807 AC P07589.4
+TENA_HUMAN/1528-1614 --ALPLLENLT---I-S-D--INP--Y--G-FT-VS--W---------MA-----SE--------N--------------A---F-----DSF---LVT--VV-------------DSGK-------------L-------LDPQ---EF--T-LS-----GTQR------K--LE------LRGLITGIGYEVMVSGFT--QGHQTKPLRAE-----
+#=GS TENA_HUMAN/1528-1614 AC P24821.3
+TENA_CHICK/1044-1130 --EEPELGNLS---V-S-E--TGW--D--G-FQ-LT--W---------TA-----AD--------G--------------A---Y-----ENF---VIQ--VQ-------------QSDN-------------P-------EETW---NI--T-VP-----GGQH------S--VN------VTGLKANTPYNVTLYGVI--RGYRTKPLYVE-----
+#=GS TENA_CHICK/1044-1130 AC P10039.2
+TENA_HUMAN/1255-1341 --EVPDMGNLT---V-T-E--VSW--D--A-LR-LN--W---------TT-----PD--------G--------------T---Y-----DQF---TIQ--VQ-------------EADQ-------------V-------EEAH---NL--T-VP-----GSLR------S--ME------IPGLRAGTPYTVTLHGEV--RGHSTRPLAVE-----
+#=GS TENA_HUMAN/1255-1341 AC P24821.3
+TENA_CHICK/1226-1312 --AEPEVDNLL---V-S-D--ATP--D--G-FR-LS--W---------TA-----DD--------G--------------V---F-----DSF---VLK--IR-------------DTKR-------------K-------SDPL---EL--I-VP-----GHER------T--HD------ITGLKEGTEYEIELYGVS--SGRRSQPINSV-----
+#=GS TENA_CHICK/1226-1312 AC P10039.2
+TENA_CHICK/1135-1221 --AHPEVGELT---V-S-D--ITP--E--S-FN-LS--W---------TT-----TN--------G--------------D---F-----DAF---TIE--II-------------DSNR-------------L-------LEPM---EF--N-IS-----GNSR------T--AH------ISGLSPSTDFIVYLYGIS--HGFRTQAISAA-----
+#=GS TENA_CHICK/1135-1221 AC P10039.2
+7LESS_DROVI/1918-2000 ---YAPLPPLQ---L-I-E--LNA--Y--G-MT-LA--W--------PGT-----PD--------A------------------L-----SSL---TLE--CQ-------------SLRE-----------------------QL---QF--N-VA-----GNHT------Q--MR------LAPLQPKTRYSCRLALAY--AATPGAPIYFG-----
+#=GS 7LESS_DROVI/1918-2000 AC P20806.1
+TIE1_HUMAN/547-638 ----LQPWLEG---W-H-V--EGT--D--R-LR-VS--W---SLPLVPGP-----LV--------G------------------------DGF---LLR--LW-------------DGTR-------------G--Q----ERRE---NV--S-SP-----QART---------AL------LTGLTPGTHYQLDVQLYH--CTLLGPASPPAHVL--
+#=GS TIE1_HUMAN/547-638 AC P35590.1
+PTP10_DROME/584-666 ----NPPRNMT---I-E-T--VRS--N--S-VL-VH--W---------SP-----PE--------S-------------GE---F-----TEY---SIR--Y--------------RTDS-------------E-------QQWV---RLP-S-VR-----STEA------D--IT-------DMTK-GEKYTIQVNTVS--FGVESPVPQE------
+#=GS PTP10_DROME/584-666 AC P35992.4
+PTP10_DROME/313-400 ----LRPLNVT---F-D-RDFITS--N--S-FR-VL--W---------EA-----PK--------G----------I--SE---F-----DKY---QVS--V--------------ATTR-------------R-------QSTV---PRS-N-EP-----VAFF------D--FR-------DIAEPGKTFNVIVKTVS--GKVTSWPATGD-----
+#=GS PTP10_DROME/313-400 AC P35992.4
+PTP10_DROME/218-307 ----NTPGKFI---V-W-F--RNE--T--T-LL-VL--W---------QP-----PY------PAG------------IYT---H-----YKV---SIE--PP-------------DAND-------------S--V--LYVEKE-------G-EP-----PGPA------Q--AA------FKGLVPGRAYNISVQTMS--EDEISLPTTAQ-----
+#=GS PTP10_DROME/218-307 AC P35992.4
+PTP10_DROME/124-211 ----DPPSNLS---V-Q-V--RSG--K--N-AI-IL--W---------SP-----PT-------QG-----------------SY-----TAF---KIK--VL-------------GLSE---------------------ASSS-YNRT-FQ-VN-----DNTF------Q--HS------VKELTPGATYQVQAYT-I--YDGKESVAYTSR----
+#=GS PTP10_DROME/124-211 AC P35992.4
+PTPRB_HUMAN/111-198 ----LPPARFG---V-S-K--EKT--T--S-TS-LH-VW---------WT-----PS---------------------------------SGK---VTS--YE--VQLF------DENNQ-------------K-------IQGV---QI--Q-ES-----TSWN------E--YT------FFNLTAGSKYNIAITAVS--GGKRSFSVYTN-----
+#=GS PTPRB_HUMAN/111-198 AC P23467.3
+PTPRB_HUMAN/464-549 RTVPLAVLQLR---V-K-H--ANE--T--S-LS-IM--W---------QT-----PV--------A--------------E---W-----EKY---IIS--LA-------------DRDL-------------L-------LIHK---SL-----S-----KDAK------E--FT------FTDLVPGRKYMATVTSIS--GDLKNSSSVK------
+#=GS PTPRB_HUMAN/464-549 AC P23467.3
+PTP10_DROME/406-491 ----LPVRNLR--SI-N-D--DKT--N--T-MI-IT--W---------EA----DPA--------S--------------T---Q-----DEY---RIV--YH-------------ELET------------FN-------GDTS-------T-LT-----TDRT------R--FT------LESLLPGRNYSLSVQAVS--KKMESNETSIF-----
+#=GS PTP10_DROME/406-491 AC P35992.4
+PTPRB_HUMAN/644-731 ----SSVSGVT---V-N-N--SGR--ND-Y-LS-VS--W---------LL-----AP--------G--------------D---V-----DNY---EVT--LS-------------HDGK-------------V-------VQSL---VI-----A-----KSVR------E--CS------FSSLTPGRLYTVTITTRS--GKYENHSFSQERTVP-
+#=GS PTPRB_HUMAN/644-731 AC P23467.3
+PTPRB_HUMAN/996-1080 ----ASVQGVI--AD-N-A--YSS--Y--S-LI-VS--W---------QK-----AA--------G--------------V---A-----ERY---DILL-L--------------TENG---------------------ILLR---NT--S-EP-----ATTK------Q--HK------FEDLTPGKKYKIQILTVS--GGLFSKEAQTE-----
+#=GS PTPRB_HUMAN/996-1080 AC P23467.3
+PTPRB_HUMAN/908-990 ----SAVKNIH---I-SPN--GAT--D--S-LT-VN--W---------TP-----GG--------G--------------D---V-----DSY---TVS--AF-------------RHSQ-------------K-------VDSQ---TI--P-KH-----VFEH------T----------FHRLEAGEQYQIMIASVS--GSLKNQINVV------
+#=GS PTPRB_HUMAN/908-990 AC P23467.3
+PTPRB_HUMAN/555-638 ----AQVTDLH---V-A-N--QGM--TS-S-LF-TN--W---------TQ-----AQ--------G--------------D---V-----EFY---QVL--LI-------------HENV-------------V-------IKNE---SI-----S-----SETS------R--YS------FHSLKSGSLYSVVVTTVS--GGISSRQVVVE-----
+#=GS PTPRB_HUMAN/555-638 AC P23467.3
+PTPRB_HUMAN/1174-1256 ----ASVSHLR--GS-N-R--NTT--D--S-LW-FN--W---------SP-----AS--------G--------------D---F-----DFY---ELIL-Y--------------NPNG---------------------TKKE---NW--K--D-----KDLT------E--WR------FQGLVPGRKYVLWVVTHS--GDLSNKVTAE------
+#=GS PTPRB_HUMAN/1174-1256 AC P23467.3
+PTPRB_HUMAN/1086-1168 ----AAVTDLR---I-T-E--NST--R--H-LS-FR--W---------TA-----SE--------G--------------E---L-----SWY---NIFL-Y--------------NPDG---------------------NLQE---RA--Q-VD-----PLVQ------S--FS------FQNLLQGRMYKMVIVTHS--GELSNESFIF------
+#=GS PTPRB_HUMAN/1086-1168 AC P23467.3
+CHIA1_BACCI/559-644 --APTAPTNLA---S-T-A--QTT--S--S-IT-LS--W---------TA-----ST---D---NV--------------G---V-----TGY---DVY------------------NGT-------------A--L----ATTV-------T-GT-----TAT------------------ISGLAADTSYTFTVKAKD--AAGNVSAASNAVSVKT
+#=GS CHIA1_BACCI/559-644 AC P20533
+//

@@ -1,0 +1,230 @@
+# STOCKHOLM 1.0
+#=GF ID   fn3
+#=GF AC   PF00041.29
+#=GF DE   Fibronectin type III domain
+#=GF AU   Sonnhammer ELL;0000-0002-9015-5588
+#=GF SE   Swissprot_feature_table
+#=GF GA   25.00 25.00;
+#=GF TC   25.00 25.00;
+#=GF NC   24.90 24.90;
+#=GF BM   hmmbuild  HMM.ann SEED.ann
+#=GF SM   hmmsearch -Z 147277710 -E 1000 --cpu 8 HMM pfamseq
+#=GF TP   Domain
+#=GF WK   Fibronectin_type_III_domain
+#=GF CL   CL0159
+#=GF RN   [1]
+#=GF RM   2169613
+#=GF RT   Structural design and molecular evolution of a cytokine receptor
+#=GF RT   superfamily.
+#=GF RA   Bazan JF;
+#=GF RL   PNAS USA 1990;87:6934-6938.
+#=GF RN   [2]
+#=GF RM   7528812
+#=GF RT   Tracing the spread of fibronectin type III domains in bacterial
+#=GF RT   glycohydrolases.
+#=GF RA   Little E, Bork P, Doolittle R;
+#=GF RL   J Mol Evol 1994;39:631-643.
+#=GF RC   Definition of fibronectin domains
+#=GF RN   [3]
+#=GF RM   2992939
+#=GF RT   Primary structure of human fibronectin: differential splicing
+#=GF RT   may generate at least 10 polypeptides from a single gene.
+#=GF RA   Kornblihtt AR, Umezawa K, Vibe-Pedersen K, Baralle FE;
+#=GF RL   EMBO J 1985;4:1755-1759.
+#=GF DR   INTERPRO; IPR003961;
+#=GF DR   SO; 0000417; polypeptide_domain;
+#=GF SQ   96
+#=GS PTP99_DROME/172-265    AC P35832.3
+#=GS KALM_CHICK/544-647     AC P33005.2
+#=GS NRG_DROME/918-1013     AC P20241.2
+#=GS LAR_DROME/418-509      AC P16621.2
+#=GS EPHA2_HUMAN/330-430    AC P29317.2
+#=GS EPHB2_CHICK/327-428    AC P28693.3
+#=GS EPHA3_CHICK/326-427    AC P29318.1
+#=GS EPHA1_HUMAN/334-437    AC P21709.4
+#=GS PTP10_DROME/865-944    AC P35992.4
+#=GS PTPRB_HUMAN/1356-1440  AC P23467.3
+#=GS EPHA2_HUMAN/437-525    AC P29317.2
+#=GS LAR_DROME/710-806      AC P16621.2
+#=GS LAR_DROME/911-1001     AC P16621.2
+#=GS CNTN1_CHICK/801-890    AC P14781.1
+#=GS CNTN2_CHICK/809-902    AC P28685.1
+#=GS L1CAM_HUMAN/814-913    AC P32004.2
+#=GS NRG_DROME/817-911      AC P20241.2
+#=GS ITB4_HUMAN/1128-1214   AC P16144.5
+#=GS UFO_HUMAN/335-424      AC P30530.4
+#=GS LAR_DROME/516-604      AC P16621.2
+#=GS F4H3U7_CELFA/652-739   AC F4H3U7.1
+#=GS PTP69_DROME/336-431    AC P16620.2
+#=GS NRCAM_CHICK/624-715    AC P35331.1
+#=GS LAR_DROME/323-410      AC P16621.2
+#=GS PTP69_DROME/235-327    AC P16620.2
+#=GS MYPC2_CHICK/925-1016   AC P16419.3
+#=GS CNTN2_CHICK/604-698    AC P28685.1
+#=GS MYLK_CHICK/1319-1409   AC P11799.2
+#=GS MPSF_CHICK/700-791     AC Q02173.1
+#=GS MYPC2_CHICK/632-723    AC P16419.3
+#=GS MPSF_CHICK/802-893     AC Q02173.1
+#=GS MPSF_CHICK/372-463     AC Q02173.1
+#=GS MPSF_CHICK/601-690     AC Q02173.1
+#=GS MPSF_CHICK/500-591     AC Q02173.1
+#=GS NRCAM_CHICK/929-1020   AC P35331.1
+#=GS PTP10_DROME/964-1050   AC P35992.4
+#=GS ITB4_HUMAN/1221-1316   AC P16144.5
+#=GS ITB4_HUMAN/1642-1734   AC P16144.5
+#=GS ITB4_HUMAN/1529-1618   AC P16144.5
+#=GS EPHA4_MOUSE/442-531    AC Q03137.2
+#=GS EPHB2_CHICK/438-527    AC P28693.3
+#=GS PTPRK_MOUSE/295-382    AC P35822.1
+#=GS TIE1_HUMAN/451-539     AC P35590.1
+#=GS TIE2_HUMAN/449-535     AC Q02763.2
+#=GS TENA_CHICK/1495-1577   AC P10039.2
+#=GS TENA_CHICK/1407-1489   AC P10039.2
+#=GS TIE1_HUMAN/645-735     AC P35590.1
+#=GS PTPRZ_HUMAN/313-407    AC P23471.4
+#=GS TIE2_HUMAN/544-632     AC Q02763.2
+#=GS 7LESS_DROME/1800-1897  AC P13368.2
+#=GS NCAM1_BOVIN/510-603    AC P31836.1
+#=GS IL7RA_HUMAN/130-224    AC P16871.3
+#=GS NGCA_CHICK/702-800     AC Q03696.2
+#=GS PTPRB_HUMAN/1262-1350  AC P23467.3
+#=GS KALM_CHICK/178-275     AC P33005.2
+#=GS FINC_BOVIN/610-695     AC P07589.4
+#=GS TENA_CHICK/683-773     AC P10039.2
+#=GS TIE2_HUMAN/640-730     AC Q02763.2
+#=GS PTPRB_HUMAN/22-109     AC P23467.3
+#=GS FINC_BOVIN/813-896     AC P07589.4
+#=GS FINC_BOVIN/1541-1629   AC P07589.4
+#=GS TENA_CHICK/957-1039    AC P10039.2
+#=GS TENA_CHICK/775-859     AC P10039.2
+#=GS FINC_RAT/1267-1352     AC P04937.2
+#=GS FINC_BOVIN/909-993     AC P07589.4
+#=GS TENA_CHICK/865-951     AC P10039.2
+#=GS TENA_CHICK/1318-1401   AC P10039.2
+#=GS TENA_CHICK/594-677     AC P10039.2
+#=GS FINC_BOVIN/1635-1719   AC P07589.4
+#=GS FINC_BOVIN/1907-1990   AC P07589.4
+#=GS FINC_BOVIN/1176-1263   AC P07589.4
+#=GS FINC_BOVIN/1451-1535   AC P07589.4
+#=GS FINC_BOVIN/1996-2080   AC P07589.4
+#=GS FINC_BOVIN/1360-1445   AC P07589.4
+#=GS FINC_BOVIN/1815-1899   AC P07589.4
+#=GS FINC_BOVIN/722-807     AC P07589.4
+#=GS TENA_HUMAN/1528-1614   AC P24821.3
+#=GS TENA_CHICK/1044-1130   AC P10039.2
+#=GS TENA_HUMAN/1255-1341   AC P24821.3
+#=GS TENA_CHICK/1226-1312   AC P10039.2
+#=GS TENA_CHICK/1135-1221   AC P10039.2
+#=GS 7LESS_DROVI/1918-2000  AC P20806.1
+#=GS TIE1_HUMAN/547-638     AC P35590.1
+#=GS PTP10_DROME/584-666    AC P35992.4
+#=GS PTP10_DROME/313-400    AC P35992.4
+#=GS PTP10_DROME/218-307    AC P35992.4
+#=GS PTP10_DROME/124-211    AC P35992.4
+#=GS PTPRB_HUMAN/111-198    AC P23467.3
+#=GS PTPRB_HUMAN/464-549    AC P23467.3
+#=GS PTP10_DROME/406-491    AC P35992.4
+#=GS PTPRB_HUMAN/644-731    AC P23467.3
+#=GS PTPRB_HUMAN/996-1080   AC P23467.3
+#=GS PTPRB_HUMAN/908-990    AC P23467.3
+#=GS PTPRB_HUMAN/555-638    AC P23467.3
+#=GS PTPRB_HUMAN/1174-1256  AC P23467.3
+#=GS PTPRB_HUMAN/1086-1168  AC P23467.3
+PTP99_DROME/172-265               SKPQ......NLTI.L.DVSANS.IT.MSWHPP..KNQNGAIA.....GYHV......................FHIH...............DNQT..............GVEIVKN.........SRNSVE.....TLIHFEL.....QNLRPYTDYRVI...VK........AFTTKNEG..EPSDQIAQR
+KALM_CHICK/544-647                AKPE......NLSA.SFIVQEGNITGHFSWKISK.AVLHQPMT.....GFQV......................TWAE..............VTTESR.............QNSLPNSII......SQSQILPA....DHYVLTV.....PNLRPSMLYRLE...VQ........VLTTGGEG..PATIKLFRT
+NRG_DROME/918-1013                SPVQ......GLDA.Y.PLGSSA.FM.LHWKKP..LYPNGKLT.....GYKI......................YYEE...............VKESYVGE......RREYDPHITDPR........VTR............MKM.....AGLKPNSKYRIS...IT........ATTKMGEG..SEHYIEKTT
+LAR_DROME/418-509                 SAPR......NVQV.R.TLSSST.MV.ITWEPP..ETPNGQVT.....GYKV......................YYT................TNSNQPE........ASWNSQMVDN.........SEL............TTV.....SELTPHAIYTVR...VQ........AYTSMGAG..PMSTPVQVK
+EPHA2_HUMAN/330-430               SAPH......YLTA.V..GMGAK.VE.LRWTPP..QDSGGRED....IVYSVTCEQCWPES...GECGPCEASVRYSE...............PPH.................GLTRTS.......................VTV.....SDLEPHMNYTFT...VE........ARNGVSGL.VT.SRSFRTA
+EPHB2_CHICK/327-428               SAPQ......AVIS...SVNETS.LM.LEWTPP..RDSGGRED....LVYNIICKSCGSGR...GACTRCGDNVQFAP...............RQL.................GLTEPR.......................IYI.....SDLLAHTQYTFE...IQ........AVNGVTDQ.SPFSPQFASV
+EPHA3_CHICK/326-427               SAPR......NVIS...NINETS.VI.LDWSWP..LDTGGRKD....VTFNIICKKCGGSS...KICEPCSDNVRFLP...............RQT.................GLTNTT.......................VTV.....VDLLAHTNYTFE...ID........AVNGVSDL.STLSRQFAAV
+EPHA1_HUMAN/334-437               SAPR......NLSF...SASGTQ.LS.LRWEPP..ADTGGRQD....VRYSVRCSQCQGTAQDGGPCQPCGVGVHFSP...............GAR.................GLTTPA.......................VHV.....NGLEPYANYTFN...VE........AQNGVSGL..GSSGHASTS
+PTP10_DROME/865-944               EPIT......QLHA.T.NITDTE.IS.LRWDLP.....KGEYN.....DFDI......................AYLT...............ADN.................LLAQNMT......TRNE............ITI.....SDLRPHRNYTFTV.VVRS......G..........TESSVLRSS
+PTPRB_HUMAN/1356-1440             DKIQ......NLHC.R.PQNSTA.IA.CSWIPP.....DSDFD.....GYSI......................ECRK...............MDT................QEVEFSRKL....EKEKS...........LLNI.....MMLVPHKRYLVS...IK........VQSAG.....MTSEVVEDS
+EPHA2_HUMAN/437-525               TEPP......KVRL.E.GRSTTS.LS.VSWSIPP.P.QQSRVW.....KYEV......................TYRKK............GDSNS.......................YN....VRRTEG.........FSVTL.....DDLAPDTTYLVQ...VQ........ALTQEGQG..AGSKVHEFQ
+LAR_DROME/710-806                 GDPQ......DVKA.T.PLNSTS.IH.VSWKPPLEKDRNGIIR.....GYHI......................HAQE...............LRDEGKGFL.....NEPFKFDVVDT........LEFN............VT.......GLQPDTKYSIQ...VA........ALTRKGDG..DRSAAIVVK
+LAR_DROME/911-1001                GPPS......NITI...RFQTPD.VLCVTWDPPTREHRNGIIT.....RYDV......................QFHK...................................KIDHGLG......SERN............MTLRKAVFTNLEENTEYIFR...VR........AYTKQGAG..PFSDKLIVE
+CNTN1_CHICK/801-890               EVPT......DVSV...KVLSSSEIS.VSWHHV....TEKSVE.....GYQI......................RYWA...............AHDKEAA.........AQRVQVSNQ.........EYS............TKL.....ENLKPNTRYHID...VS........AFNSAGYG..PPSRTIDII
+CNTN2_CHICK/809-902               VAPF......RVTA.K.AVLSSE.MD.VSWEPVEQGDMTGVLL.....GYEI......................RYWKDGD.........KEEAAD.................RVRTA.G......LVTS............AHV.....TGLNPNTKYHVS...VR........AYNRAGAG..PPSPSTNIT
+L1CAM_HUMAN/814-913               AIPEL....EGIEI....LNSSA.VL.VKWRPVDLAQVKGHLR.....GYNV......................TYWR...............EGSQRK..........HSKRHIHKDHVVV..PANTTS............VIL.....SGLRPYSSYHLE...VQ........AFNGRGSG..PASEFTFST
+NRG_DROME/817-911                 DAPT......NFTM.R.QITSST.SGYMAWTPVSEESVRGHFK.....GYKI.....................QTWTE..............NEGEEGL...........REIHVKGD.........THN............ALV.....TQFKPDSKNYAR...IL........AYNGRFNG..PPSAVIDFD
+ITB4_HUMAN/1128-1214              GAPQ......NPNA...KAAGSRKIH.FNWLPP.....SGKPM.....GYRV......................KYWIQGDSE.....SEAHLLDS.................KVPS.........................VEL.....TNLYPYCDYEMK...VC........AYGAQGEG..PYSSLVSCR
+UFO_HUMAN/335-424                 GPPE......NISA.T.RNGSQA.F..VHWQEPR.APLQGTLL.....GYRL......................AYQG...............QDT................PEVLMDIGL....RQEVT............LEL.....QGDGSVSNLTVC...VA........AYTAAGDG..PWSLPVPLE
+LAR_DROME/516-604                 SQPS......NFRA.T.DIGETA.VT.LQWTKP..THSSENIV.....HYEL......................YWND...............TYANQ............AHHKRISN.........SEA............YTL.....DGLYPDTLYYIW...LA........ARSQRGEG..ATTPPIPVR
+F4H3U7_CELFA/652-739              TTPG......TPVA.T.GVTTVG.AS.LSWAAS..TDAGSGVA.....GYEL......................YRVQ...............GTT................QTLVGTT.......TAAA............YIL.....RDLTPGTAYSYV...VK........AKDVAGNV.SAASAAVTFT
+PTP69_DROME/336-431               FIPKV....E.....TTGSTAST.IT.IGWNPPP.PDLIDYIQ.....YYEL......................IVSE...............SGEV...............PKVIEEAIY...QQNSRNL..........PYMF.....DKLKTATDYEFR...VR........ACSDLTKTCGPWSENVNGT
+NRCAM_CHICK/624-715               NPPL......DLEL.T.GQLERS.IE.LSWVPG..EENNSPIT.....NFVI......................EYED..............GLHEPGVW.........HYQTEVPGSH.......................TTV....QLKLSPYVNYSFR...VI........AVNEIGRS..QPSEPSEQY
+LAR_DROME/323-410                 TAPT......DVQI.S.EVTATS.VR.LEWSYK....GPEDLQ.....YYVI......................QYKP...............KNANQA...........FSE.ISGI........ITMY............YVV.....RALSPYTEYEFY...VI........AVNNIGRG..PPSAPATCT
+PTP69_DROME/235-327               EVPQ.....VSIDF.AKAVGANK.IY.LNWTVN...DGNDPIQ.....KFFI......................TLQE...............AGTPTFT.........YHKDFINGS.........HTS............YIL.....DHFKPNTTYFLR...IV........GKNSIGNG..QPTQYPQGI
+MYPC2_CHICK/925-1016              GPPQ......AVRV.M.EVWGSN.AL.LQWEPPK.DDGNAEIS.....GYTV......................QKAD...............TRTME.............WFTVLEHS.......RPTR............CTV.....SELVMGNEYRFR...VY........SENVCGTS.QEPATSHNTA
+CNTN2_CHICK/604-698               GPPG......GVVV.R.DIGDTT.VQ.LSWSRG..FDNHSPIA.....RYSI......................EARTL.............LSNKW...............KQMRTNPVNI..EGNAET............AQV.....VNLIPWMDYEFR...VL........ASNILGVG..EPSLPSSKI
+MYLK_CHICK/1319-1409              DPPA......GTPCAS.DIRSSS.LT.LSWYGSS.YDGGSAVQ.....SYTV......................EIWN...............SVDNK.............WTDLTTC........RSTS............FNV.....QDLQADREYKFR...VR........AANVYGIS..EPSQESEVV
+MPSF_CHICK/700-791                SYPH......GITL.L.NCDGHS.MT.LGWKAPK.YSGGSPIL.....GYYI......................DKRE...............ANHKN.............WHEVNSSVI......SRTI............YTV.....EDLTEDAFYEFK...IA........AANVVGIG..HPSDPSEHF
+MYPC2_CHICK/632-723               DPPQ......SVRV.T.SVGEDW.AV.LSWEAPP.FDGGMPIT.....GYLM......................ERKK...............KGSMR.............WMKLNFEVF......PDTT............YES.....TKMIEGVFYEMR...VF........AVNAIGVS..QPSLNTQPF
+MPSF_CHICK/802-893                GPAY......DLTV.C.EVRNTS.LV.LLWKAPV.YEGKSPIT.....GYLV......................DYKE...............VDTED.............WITAN.EKP.....TSHRY............FKV.....TDLHQGHTYVFK...VR........AVNDAGVG..KSSEISEPV
+MPSF_CHICK/372-463                GAPM......DVKC.H.DANRDY.VI.VTWKPPN.TTSQNPVI.....GYFV......................DKCE...............VGLEN.............WVQCN.DAP.....VKICK............YPV.....TGLYEGRSYIFR...VR........AVNSAGIS..RPSRVSEPV
+MPSF_CHICK/601-690                SAPG......RVVA.T.RNTKTS.VV.VQWDKP...KHEENLY.....GYYIDYSV..............VGSNQWEP...............ANH................KPINYNR.......................FVV.....HGLETGEQYIFR...VK........AVNAVGFS..ENSQESEAI
+MPSF_CHICK/500-591                GPPT......NVHA.S.EISKTY.VV.LSWDPPV.PRGREPLT......YFI......................EKSM...............VGSGS.............WQRVNAQVA.....VKSPR............YAV.....FDLAEGKPYVFR...VL........SANKHGIS..DPSEITEPI
+NRCAM_CHICK/929-1020              SPPS......FLKI.T.NPTLDS.LT.LEWGSP..THPNGVLT.....SYIL......................KFQP...............INNTHELG.......PLVEIRIPAN.........ESS............LIL.....KNLNYSTRYKFY...FN........AQTSVGSG....SQITEEA
+PTP10_DROME/964-1050              FHPT.............DVQPSE.IN.FEWSLPS.SEANGVIR.....QFSI......................AYTN..................I...............NNLTDAGMQD..FESEEA............FGV....IKNLKPGETYVFK...IQ........AKTAIGFG..PEREYRQTM
+ITB4_HUMAN/1221-1316              SEPG......RLAF...NVVSST.VTQLSWAEP..AETNGEIT.....AYEVC...................YGLVND...............DNR.................PIGPMKKVL.VDNPKNR............MLL....IENLRESQPYRYT...VK........ARNGAGWG..PEREAIINL
+ITB4_HUMAN/1642-1734              SAPG......PLVF.T.ALSPDS.LQ.LSWERP..RRPNGDIV.....GYLV......................TCEM...............AQGGGP..........ATAFRVDGDS.......PESR............LTV.....PGLSENVPYKFK...VQ........ARTTEGFG..PEREGIITI
+ITB4_HUMAN/1529-1618              DTPT......RLVF.S.ALGPTS.LR.VSWQEP...RCERPLQ.....GYSV......................EYQL...............LNGGEL...........HRLNIPNPA........QTS............VVV.....EDLLPNHSYVFR...VR........AQSQEGWG..REREGVITI
+EPHA4_MOUSE/442-531               SSIA......LVQA.K.EVTRYS.VA.LAWLEP..DRPNGVIL.....EYEV......................KYYE...............KDQ................NERSYRIVR....TAARN............TDI.....KGLNPLTSYVFH...VR........ARTAAGYG..DFSEPLEVT
+EPHB2_CHICK/438-527               SAVS......IMHQ.V.SRTVDS.IT.LSWSQP..DQPNGVIL.....DYEL......................QYYE...............KNL................SELNSTAVK....SPTNT............VTV.....QNLKAGTIYVFQ...VR........ARTVAGYG..RYSGKMYFQ
+PTPRK_MOUSE/295-382               APPQLLGVGPTYLL.I.QLNANSIIG............DGPII.....LKEV......................EYR................MTSGSW..........TETHAVNAPT.......................YKL.....WHLDPDTEYEIR...VL.......LTRPGEGGT.GLPGPPLITR
+TIE1_HUMAN/451-539                AAPRL....L.......TKQSRQ.LV.VSPLVS..FSGDGPIS.....TVRL......................HYRP...............QDS.................TMDWSTIV...VDPSEN............VTL.....MNLRPKTGYSVR...VQ.......LSRPGEGGE.GAWGPPTLMT
+TIE2_HUMAN/449-535                NAPNVIDTGHNFAV.I.NISSEPYFG............DGPIK.....SKKL......................LYKP...............VNHYEA..........WQHIQVTNEI.......................VTL.....NYLEPRTEYELC...VQ.......LVRRGEGGE.GHPGPVR..R
+TENA_CHICK/1495-1577              DAPK......DLSA.T.EVQSET.AV.ITWRPP.....RAPVT.....DYLL......................TYES...............IDG.................RVKEVILD....PETTS............YTL.....TELSPSTQYTVK...LQ........ALSRS.....MRSKMIQTV
+TENA_CHICK/1407-1489              DSPS......GLVV.M.NITDSE.AL.ATWQPA.....IAAVD.....NYIV......................SYSS...............EDEPE............VTQMVSGN.........TVE............YDL.....NGLRPATEYTLR...VH........AVKDA.....QKSETLSTQ
+TIE1_HUMAN/645-735                PAPR......HLHA.Q.ALSDSE.IQ.LTWKHP..EALPGPIS.....KYVV......................EVQV...............AGGAGDPLWIDVDRPEETSTIIR...................................GLNASTRYLFR...MR........A.SIQGLG..DWSNTVEES
+PTPRZ_HUMAN/313-407               SEPE......NVQA.D.PENYTS.LL.VTWERPR.VVYDTMIE.....KFAV......................LYQQ...............LDG.......................E......DQTKHEFLTDGYQDLGAIL.....NNLLPNMSYVLQ...IV........AICTNGLY.GKYSDQLIVD
+TIE2_HUMAN/544-632                PPPR......GLNL.L.PKSQTT.LN.LTWQPIF.P.......SS.EDDFYV......................EVER...............RSVQKSD.........QQNIKVPGN.........LTS............VLL.....NNLHPREQYVVR...AR........VNTKA.QG..EWSEDLTAW
+7LESS_DROME/1800-1897             SPPR......NFSV.R.VLSPRE.LE.VSWLPP..EQLRSESV.....YYTL......................HWQQE.............LDGE.................NVQDRREW...EAHERRLET......AGTHRL.....TGIKPGSGYSLW...VQ........AHATPTKS..NSSERLHVR
+NCAM1_BOVIN/510-603               SSPS...........IDQVEPYSSTAQVQFDEPE.ATGGVPIL.....KYKA......................EWRA...............MGE.................EVWHSKWY...DAKEASME........GIVTI.....VGLKPETTYAVR...LA........ALNGKGLG..EISAASEFK
+IL7RA_HUMAN/130-224               EAPF......DLSV.VYREGAND.FV.VTFNTSHLQKKYVKVL.....MHDV......................AYRQ..............EKDENKW...........THVNLSSTK.......................LTLL...QRKLQPAAMYEIK...VR........SIPDHYFK.GFWSEWSPSY
+NGCA_CHICK/702-800                RNPG......GVHG...EGNETGNLV.ITWEPLPPQAWNAPWA.....RYRV......................QWRPLEEPGGGGPSGGFPWAES.................TVDAPP.......................VVV.....GGLPPFSPFQIR...VQ........AVNGAGKG..PEATPGVGH
+PTPRB_HUMAN/1262-1350             SPPS......LMSF.A.DIANTS.LA.ITWKGPP.D.......WTDYNDFEL......................QWLP...............RDA................LTVFNPYNN....RKSEG............RIV.....YGLRPGRSYQFN...VK........TVSGDSWK..TYSKPIFGS
+KALM_CHICK/178-275                LKPR.....KELKF.I.ELQSGD.LE.VKWSSK....FNISIEP...VIYVVQ....................RRWNQGI..........HPSEDDAT............NWQTVAQTT........DER............VQL.....SDIRASRWYQFR...VA........AVNVHGTR..GFTAPSKHF
+FINC_BOVIN/610-695                SGPV......QVIITETPSQPNS.HP.IQWSAP..E..SSHIS.....KYIL......................RWKP...............KNSPDR..........WKEATIPGHLN......S...............YTI.....KGLRPGVVYEGQLISVQ..................HYGQREVTR
+TENA_CHICK/683-773                PAPE......GLKF.K.SVRETS.VQ.VEWDPLS.I.......S..FDGWEL......................VFRNMQ..........KKDDNG.................DITSSLK.....RPETS............YMQ.....PGLAPGQQYNVS...LH........IVKNNTRG.PGLSRVITTK
+TIE2_HUMAN/640-730                PQPE......NIKI.S.NITHSS.AV.ISWTILDGYSISSITI.....RYKV............................................QGKNEDQH.VDVKIKNATI.............TQ............YQL.....KGLEPETAYQVD...IF........AENNIGSS..NPAFSHELV
+PTPRB_HUMAN/22-109                AEPER....CNFTLAESKASSHS.VS.IQWRIL.....GSP.C.....NFSL......................IYSS..............D....................TLGAALCPT.FRIDNTTY..........GCNL.....QDLQAGTIYNFR..IISL.....DE..........ERTVVLQTD
+FINC_BOVIN/813-896                DAPP......DPTV.D.QVDDTS.IV.VRWSRP.....RAPIT.....GYRI......................VYSP................SVEGS..........STELNLPET.........ANS............VTL.....SDLQPGVQYNIT...IY........AVEEN.....QESTPVFIQ
+FINC_BOVIN/1541-1629              DVPR......DLEV.I.AATPTS.LL.ISWDAP.....AVTVR.....YYRI......................TYGE...............TGGSSP..........VQEFTVPGS.........KST............ATI.....SGLKPGVDYTIT...VY........AVTGRGDS.PASSKPVSIN
+TENA_CHICK/957-1039               DNPK......DLEV.S.DPTETT.LS.LRWRRP.....VAKFD.....RYRL......................TYVS..................PSGK.........KNEMEIPVD.........STS............FIL.....RGLDAGTEYTIS...LV........AEKGR.....HKSKPTTIK
+TENA_CHICK/775-859                DAPS......QIEA.K.DVTDTT.AL.ITWSKP.....LAEIE.....GIEL......................TYGP..............K....................DVPGDRTTIDLSEDENQ............YSI.....GNLRPHTEYEVT.............LISRRGD...MESDPAKEV
+FINC_RAT/1267-1352                PQLT......DLSF.V.DITDSS.IG.LRWTPL....NSSTII.....GYRI......................TVVA...............AGEGIP..........IFEDFVDSS.........VGY............YTV.....TGLEPGIDYDIS...VI........TLING.....GESAPTTLT
+FINC_BOVIN/909-993                PPPR......DLQF.V.EVTDVK.IT.IMWTPP.....ESPVT.....GYRV......................DVIP..................................VNLPGEHGQR.LPVSRNT...........FAEV.....TGLSPGVTYHFK...VF........AVNQG.....RESKPLTAQ
+TENA_CHICK/865-951                DAPR......NLKR.V.SQTDNS.IT.LEWKNS.....HANID.....NYRI......................KFAP...............ISGGDH..........TELTVPKGNQ.......ATTR............ATL.....TGLRPGTEYGIG...VT........AVRQD.....RESAPATIN
+TENA_CHICK/1318-1401              GSPK......GISF.S.DITENS.AT.VSWTPP.....RSRVD.....SYRV......................SYVP...............ITGGTP..........NVVT.VDGS.........KTR............TKL.....VKLVPGVDYNVN...II........SVKGF.....EESEPISGI
+TENA_CHICK/594-677                SPPT......ELTV.T.NVTDKT.VN.LEWKH......ENLVN.....EYLV......................TYVP...............TSSGGL..........DLQFTVPGN.........QTS............ATI.....HELEPGVEYFIR...VF........AILKN.....KKSIPVSAR
+FINC_BOVIN/1635-1719              DKPS......QMQV.T.DVQDNS.IS.VRWLPS.....SSPVT.....GYRV......................TTAP...............KNGPGP..........SKTKTVGPD.........QTE............MTI.....EGLQPTVEYVVS...VY........AQNQN.....GESQPLVQT
+FINC_BOVIN/1907-1990              SPPR......RARV.T.DATETT.IT.ISWRTK.....TETIT.....GFQV......................DAIP...............ANGQTP...........IQRTIRPD.........VRS............YTI.....TGLQPGTDYKIH...LY........TLNDN.....ARSSPVVID
+FINC_BOVIN/1176-1263              SPPT......NLHL.E.ANPDTGVLT.VSWERS....TTPDIT.....GYRI......................TTTP...............TNGQQGY.........SLEEVVHAD.........QSS............CTF.....ENLSPGLEYNVS...VY........TVKDD.....KESVPISDT
+FINC_BOVIN/1451-1535              DSPS......GIDF.S.DITANS.FT.VHWIAP.....RATIT.....GYRI......................RHHP...............ENMGGR..........PREDRVPPS.........RNS............ITL.....TNLNPGTEYVVS...IV........ALNSK.....EESLPLVGQ
+FINC_BOVIN/1996-2080              DAPS......NLRF.L.ATTPNS.LL.VSWQPP.....RARIT.....GYII......................KYEK...............PGSPP.............REVVPRPRP......GVTE............ATI.....TGLEPGTEYTIQ...VI........ALKNN.....QKSEPLIGR
+FINC_BOVIN/1360-1445              PPPT......DLRF.T.NVGPDT.MR.VTWAPP....SSIELT.....NLLV......................RYSP...............VKNEED..........VAELSISPS.........DNA............VVL.....TNLLPGTEYLVS...VS........SVYEQ.....HESIPLRGR
+FINC_BOVIN/1815-1899              PAPT......NLKF.T.QVTPTS.LT.AQWTAP.....NVQLT.....GYRV......................RVTP...............KEKTGP..........MKEINLAPD.........SSS............VVV.....SGLMVATKYEVS...VY........ALKDT.....LTSRPAQGV
+FINC_BOVIN/722-807                VVAT......SESV.T.EITASS.FV.VSWVSA.....SDTVS.....GFRV......................EYEL...............SEEGDE..........PQYLDLPST.........ATS............VNI.....PDLLPGRKYTVN...VY........EISEEG....EQNLILSTS
+TENA_HUMAN/1528-1614              ALPLL....ENLTI.S.DINPYG.FT.VSWMAS.....ENAFD.....SFLV......................TVVD...............SGKLLD..........PQEFTLSGT.........QRK............LEL.....RGLITGIGYEVM...VS........GFTQG.....HQTKPLRAE
+TENA_CHICK/1044-1130              EEPEL....GNLSV.S.ETGWDG.FQ.LTWTAA.....DGAYE.....NFVI......................QVQQ...............SDNPEE..........TWNITVPGG.........QHS............VNV.....TGLKANTPYNVT...LY........GVIRG.....YRTKPLYVE
+TENA_HUMAN/1255-1341              EVPDM....GNLTV.T.EVSWDA.LR.LNWTTP.....DGTYD.....QFTI......................QVQE...............ADQVEE..........AHNLTVPGS.........LRS............MEI.....PGLRAGTPYTVT...LH........GEVRG.....HSTRPLAVE
+TENA_CHICK/1226-1312              AEPEV....DNLLV.S.DATPDG.FR.LSWTAD.....DGVFD.....SFVL......................KIRD...............TKRKSD..........PLELIVPGH.........ERT............HDI.....TGLKEGTEYEIE...LY........GVSSG.....RRSQPINSV
+TENA_CHICK/1135-1221              AHPEV....GELTV.S.DITPES.FN.LSWTTT.....NGDFD.....AFTI......................EIID...............SNRLLE..........PMEFNISGN.........SRT............AHI.....SGLSPSTDFIVY...LY........GISHG.....FRTQAISAA
+7LESS_DROVI/1918-2000             YAPL.....PPLQL.I.ELNAYG.MT.LAWPGT.....PDALS.....SLTL......................ECQS..............LREQL..............QFNVAGNHT......Q...............MRL.....APLQPKTRYSCR...LA.......LAYAA......TPGAPIYFG
+TIE1_HUMAN/547-638                LQPWLE..GW.......HVEGTDRLR.VSWSLP...LVPGPLVG...DGFLL......................RLWDGTR.........GQERRE.................NVSSP........QART............ALL.....TGLTPGTHYQLD...VQLYHCTLLG..........PASPPAHVL
+PTP10_DROME/584-666               NPPR......NMTI.E.TVRSNS.VL.VHWSPP..E..SGEFT.....EYSI......................RYRT...............DSEQQ.............WVRLPSVR........STE............ADI.....TDMTKGEKYTIQVNTVS.......F..........GVESPVPQE
+PTP10_DROME/313-400               LRPL......NVTFDRDFITSNS.FR.VLWEAP...KGISEFD.....KYQV......................SVATT.............RRQS.................TVPRSNE......P...............VAFFD.FRDIAEPGKTFNVI...VK........TVSGK.....VTSWPATGD
+PTP10_DROME/218-307               NTPG......KFIV.W.FRNETT.LL.VLWQPP...YPAGIYT.....HYKV......................SIEP...............PDANDS..........VLYVEKEGEPP......GPAQ............AAF.....KGLVPGRAYNIS...VQ........TMSED.....EISLPTTAQ
+PTP10_DROME/124-211               DPPS......NLSV.Q.VRSGKN.AI.ILWSPP....TQGSYT.....AFKI......................KVLG...............LSEASSS........YNRTFQVNDN.........TFQ............HSV.....KELTPGATYQVQ...AY........TIYDG.....KESVAYTSR
+PTPRB_HUMAN/111-198               LPPA......RFGVSKEKTTSTS.LH.VWWTPS.....SGKVT.....SYEV......................QLFD...............ENN................QKIQGVQIQE..STSWNE............YTF.....FNLTAGSKYNIA...IT........AVSGG.....KRSFSVYTN
+PTPRB_HUMAN/464-549               RTVPLA..VLQLRV.K.HANETS.LS.IMWQTPV.A.......E..WEKYII......................SLADRD..........LLLIHK.................SLSKD.........AKE............FTF.....TDLVPGRKYMAT...VT........SISG......DLKNSSSVK
+PTP10_DROME/406-491               LPVR......NLRS.INDDKTNT.MI.ITWEAD....PASTQD.....EYRIVYH................ELETFNG...............DTS.................TLTTD.........RTR............FTL.....ESLLPGRNYSLS...VQ........AVSKK.....MESNETSIF
+PTPRB_HUMAN/644-731               SSVS......GVTV.N.NSGRNDYLS.VSWLLA.....PGDVD.....NYEV......................TLSH...............DGK.................VVQSLVIA....KSVRE............CSF.....SSLTPGRLYTVT...IT........TRSGKYEN.HSFSQERTVP
+PTPRB_HUMAN/996-1080              ASVQ......GVIA.DNAYSSYS.LI.VSWQKA.....AGVAE.....RYDI......................LLLT...............ENG.................ILLRNTSE....PATTK...........QHKF.....EDLTPGKKYKIQ...IL........TVSGG.....LFSKEAQTE
+PTPRB_HUMAN/908-990               SAVK......NIHI.SPNGATDS.LT.VNWTPG.....GGDVD.....SYTV.....................SAFRHS............QKVDS................QTIPKHVF......E...............HTF.....HRLEAGEQYQIM...IA........SVSG......SLKNQINVV
+PTPRB_HUMAN/555-638               AQVT......DLHV.ANQGMTSS.LF.TNWTQA.....QGDVE.....FYQV.....................LLIHENV...........VIKNE.................SISSETS......R...............YSF.....HSLKSGSLYSVV...VT........TVSGG.....ISSRQVVVE
+PTPRB_HUMAN/1174-1256             ASVS......HLRG.SNRNTTDS.LW.FNWSPA.....SGDFD.....FYEL......................ILYN...............PNG.................TKKENWKD....KDLTE............WRF.....QGLVPGRKYVLW...VV........THSG......DLSNKVTAE
+PTPRB_HUMAN/1086-1168             AAVT......DLRI...TENSTRHLS.FRWTAS.....EGELS.....WYNI......................FLYN...............PDG.................NLQERAQV...DPLVQS............FSF.....QNLLQGRMYKMV...IV........THSG......ELSNESFIF
+#=GC seq_cons                     ssPp......slph.p.shssso.lt.lsWpss.....susls.....sYpl......................phpt...............tsp.................plsss.........tpp............hsl.....psLpPsspYplp...Vt........uhsst.....t.Spshpsp
+//

@@ -613,3 +613,20 @@ They covered the public API, imports, family analysis, folding evidence,
 TC10b and WW controls, the course register, core examples and lessons
 5, 7, 16, 17, 22, 25 and 26. The complete suite and package build
 remain pending a coordinated Ixtlilton turn.
+
+### Five follow-up studies
+
+**31 December 2026.** The [source reviews](evidence/milestones.md)
+and [relative exposure controls](evidence/phi_exposure.md) use the
+preceding scientific pins with PeptideMT
+`78d23bf627933ef0badee616319d4023610c42e4`. The local alignment used
+the same verified temporary wheels as the WW study. The optional
+installed V3 panel stopped at the missing distribution.
+
+With CPython 3.14.10 and Pytest Receptor 1.2.2, 178 selected tests
+passed. These include public contracts, design requirements, property
+comparisons, folding evidence, the PeptideMT handoff, the archived
+studies and lessons 27–31. Isolated type inspection on CPython 3.12.12
+and 3.14.10 resolved 22 functions, 94 records and 131 public methods
+or properties. The complete suite and package build await a coordinated
+Ixtlilton turn.

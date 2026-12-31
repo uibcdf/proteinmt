@@ -34,6 +34,11 @@ when substituting your own inputs.
 | [24. Which regions have experimental folding evidence?](24_folding_regions.md) | Inspect every selected region and trace a record across models and copies | 1MBO, TC5b in 1L2Y and a synthetic interval |
 | [25. How much of a folding region was examined?](25_regional_coverage.md) | Compare structural extent, family counts and experimental resolution | Val66 on 1MBO, a fragment without sample IDs and two synthetic copies |
 | [26. Do folding Φ measurements track family conservation?](26_phi_conservation.md) | Check kinetic attribution, sampling and exposure across a reported series | TC10b, 2JOF, human Pin1 WW, 20 models of 2KCF and a local alignment |
+| [27. Does the exposure control change the comparison?](27_relative_exposure.md) | Compare relative exposure and repeat the analysis on another domain | Pin1 WW and CAfn2 |
+| [28. Which proteins can be evaluated with the direct V3 input?](28_disorder_panel.md) | Check the input alphabet and reference masks | CAID3 and a synthetic control |
+| [29. Can the published DDGun error be reproduced?](29_stability_sources.md) | Compare two sources and inspect shared coverage | S669 and S461 |
+| [30. Which requirements can a historical enzyme study answer?](30_enzyme_review.md) | Check a reported midpoint and activity against a teaching brief | Yeast TIM and 1YPI |
+| [31. When does a peptide observation support a product requirement?](31_peptide_product.md) | Revisit placements and the whole-product reading under a new brief | Synthetic PeptideMT snapshot and reagent |
 
 ## Setup
 
@@ -88,7 +93,14 @@ Lesson 25 uses the same setup as lesson 24.
 Lesson 26 uses the same setup with the bundled 2JOF and 2KCF files
 and the local WW alignment.
 
-To check all twenty-six lessons in a prepared checkout, run the following
+Lesson 27 uses the molecular setup and local domain alignments.
+Lessons 28 and 29 use archived summaries. Their optional source
+checks require the separate public inputs described in each lesson.
+
+Lesson 30 uses the molecular setup and 1YPI. Lesson 31 uses the
+PeptideMT and MolSysMT checkout from lesson 6.
+
+To check all thirty-one lessons in a prepared checkout, run the following
 tests. Each lesson starts with a fresh namespace and shares variables
 between its own cells. A separate check looks for direct calls to each
 public function in the Python cells. The command register covers the
@@ -134,6 +146,11 @@ Keep an independent answer key separate from the worked lessons.
 | C1, M1, B1, B2 and F1, regional coverage | [24](24_folding_regions.md), [regional controls](../../devguide/scientific_benchmarks.md#folding-observations-across-regions) | Count aligned positions and observed amides independently. Follow one original record through each selected copy. |
 | C1, M1, F1 and B1, coverage by resolution | [25](25_regional_coverage.md), [coverage controls](../../devguide/scientific_benchmarks.md#coverage-by-experimental-resolution) | Exclude one probe, withhold sample counts and recover the original observation at its reported resolution. |
 | B1, F1, F3 and M1, kinetic observations and conservation | [26](26_phi_conservation.md), [study controls](../../devguide/evidence/ww_phi.md) | Reproduce the position counts, change the family weights and vary the exposure rule. |
+| B1 and F3, relative exposure | [27](27_relative_exposure.md), [source controls](../../devguide/evidence/phi_exposure.md) | Check the effect of residue size and a separate experimental series. |
+| A2, input coverage | [28](28_disorder_panel.md), [provider evidence](../../devguide/evidence/metapredict_check.md) | Preserve masked positions and distinguish the archived submission from the installed provider. |
+| B2 and V2, archive consistency | [29](29_stability_sources.md), [source review](../../devguide/evidence/ddg_benchmark.md) | Match the direct rows and check the available and shared samples. |
+| D1 and D4, historical review | [30](30_enzyme_review.md), [study notes](../../devguide/evidence/milestones.md#enzyme-records) | Distinguish a reported difference from a requirement with incomplete conditions. |
+| D5, complete product | [31](31_peptide_product.md), [PeptideMT controls](../../devguide/evidence/test_reagent_example.py) | Keep two placements and one isolated result while withdrawing the product reading. |
 | B1 and B2, measured properties | [12](12_properties.md), [comparison controls](../../devguide/scientific_benchmarks.md#b2-property-and-variant-comparisons) | Name the blocking condition, preserve bounds under reversal and require a correlation before combining standard uncertainties. |
 | M1, F3, B1 and B2 together | [5](05_folding.md#test-whether-two-records-concern-the-same-change) | Keep one interval and two distinct perturbations across copies. |
 | E1 and E2, evidence changes | [6](06_evidence.md), [saved records](../../devguide/evidence/README.md) | Recover the same occurrences and revisit affected conclusions only. |

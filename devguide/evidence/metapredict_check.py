@@ -100,12 +100,8 @@ def _nonstandard_control(provider):
     return original, effective, values.tolist()
 
 
-def _worker():
-    """Executed only in a fresh interpreter. Send the two profiles to the parent."""
-    from resource import RUSAGE_SELF, getrusage
-
-    sequence = sys.stdin.read()
-    _check_input(sequence)
+def _guarded_provider():
+    """Install the offline audit hook in a fresh worker before importing V3."""
     if "metapredict" in sys.modules:
         raise RuntimeError("provider loaded before the worker checks")
     opened, blocked = [], []
@@ -136,6 +132,17 @@ def _worker():
     imported = perf_counter()
     if metapredict.metapredict_networks["V3"]["weights"] != CHECKPOINT:
         raise RuntimeError("V3 points to a different asset")
+    return metapredict, checkpoint, opened, blocked, imported - start
+
+
+def _worker():
+    """Executed only in a fresh interpreter. Send the two profiles to the parent."""
+    from resource import RUSAGE_SELF, getrusage
+
+    sequence = sys.stdin.read()
+    _check_input(sequence)
+    metapredict, checkpoint, opened, blocked, import_s = _guarded_provider()
+    imported = perf_counter()
     first = metapredict.predict_disorder(sequence, **OPTIONS)
     predicted = perf_counter()
     repeated = metapredict.predict_disorder(sequence, **OPTIONS)
@@ -158,7 +165,7 @@ def _worker():
                 "values": first.tolist(),
                 "control": control,
                 "blocked": blocked,
-                "import_s": round(imported - start, 4),
+                "import_s": round(import_s, 4),
                 "first_call_s": round(predicted - imported, 4),
                 "peak_kib": getrusage(RUSAGE_SELF).ru_maxrss,
             },

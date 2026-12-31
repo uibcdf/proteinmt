@@ -230,6 +230,12 @@ to verify the exclusions, exposure axis and family denominator.
 For a further study, require independent evidence for the assayed
 forms, a declared sampling rule and a control for residue size.
 
+**Exposure follow-up · 31 December 2026.** [Lesson 27](../docs/cookbook/27_relative_exposure.md)
+uses relative area on Pin1 WW and published percentages on CAfn2.
+The [source review](evidence/phi_exposure.md) records the difference
+between the two exposure conventions and the conditional CAfn2 numbering.
+An independent reader still needs to verify the source interpretation.
+
 **Next independent review.** Give a scientist the sources and questions
 for [TC5b](evidence/tc5b_review.md), [apomyoglobin](evidence/apomyoglobin_review.md),
 [the two TC10b studies](evidence/tc10b_review.md),
@@ -503,6 +509,14 @@ Resolve model and output terms before provider adoption. Require an
 explicit source for the complete sequence if a selected molecular copy
 lacks coordinates. Recheck identity after any preprocessing.
 
+**Provider and archive follow-up · 31 December 2026.** The [CAID3 panel](../docs/cookbook/28_disorder_panel.md)
+reproduces archived results and checks the direct input alphabet.
+The installed run needs the [verified local environment](evidence/metapredict_check.md#environment)
+and a coordinated build. The [S669 comparison](../docs/cookbook/29_stability_sources.md)
+now includes the original deposit. The DDGun discrepancy persists.
+The [source review](evidence/milestones.md#stability-archives) explains
+why the published S461 family count leaves the family split open.
+
 ## Phase 6 · Assess supplied designs
 
 **Implemented subset · 29 December 2026.** [Lesson 20](../docs/cookbook/20_design_review.md)
@@ -512,6 +526,12 @@ The [scope review](evidence/test_design_scope.py) changes a permitted
 interval while holding measurements fixed. Review of independent
 historical records, plan and attempt accounting, and requirements with
 physical units remain open.
+
+**Historical follow-up · 31 December 2026.** [Lesson 30](../docs/cookbook/30_enzyme_review.md)
+uses the yeast TIM measurements with a retrospective brief. The
+[design API](../docs/api.md#design) now accepts physical difference
+limits and attempt records. The [source review](evidence/milestones.md#enzyme-records)
+identifies the missing sequence and condition evidence.
 
 Apply the [three design questions](protein_design.md#anatomy-of-a-brief)
 to a fixed problem and two different computational plans. Check that a
@@ -545,6 +565,11 @@ before claiming success for any task.
   and BindingMT assessments for specified partners independently. Account
   for shared evidence. Verify a product with no specified partner.
   Test a second product class before generalizing a requirement.
+
+**Product follow-up · 31 December 2026.** [Lesson 31](../docs/cookbook/31_peptide_product.md)
+uses the saved PeptideMT assessment with two placements, a withdrawn
+reading and a revised whole-product threshold. A real product case
+and independent owner review remain open.
 
 These exchanges can be checked with supplied records independently of
 phase 7. Verify one public handoff at a time with its owner.

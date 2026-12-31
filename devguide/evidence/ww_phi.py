@@ -47,13 +47,18 @@ def site_summaries() -> tuple[SiteSummary, ...]:
 
 def ww_sampling() -> pmt.family.ConservationComparison:
     """Keep each domain occurrence distinct and group its vote by protein."""
-    panel = read_panel(ROOT / "ww-famsa.sto", ALIGNMENT)
+    return domain_sampling("ww-famsa.sto", ALIGNMENT, REFERENCE)
+
+
+def domain_sampling(filename, digest, reference):
+    """Use the same sampling rules for the two archived domain alignments."""
+    panel = read_panel(ROOT / filename, digest)
     domains = [
         pmt.family.AlignedRow(row.occurrence_id, row.aligned, row.occurrence_id)
         for row in panel
     ]
     profile = pmt.family.get_conservation_profile(
-        domains, reference=REFERENCE, count_by="sample"
+        domains, reference=reference, count_by="sample"
     )
     return pmt.family.review_family_sampling(
         profile,

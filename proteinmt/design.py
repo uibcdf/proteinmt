@@ -7,6 +7,8 @@ from typing import Literal
 
 from proteinmt._display import _summary
 from proteinmt._sequence import _check_interval, _check_reference_sequence
+from proteinmt.biophysics import AssayConditions, PropertyComparison
+from proteinmt.biophysics._properties import _UNITS, _conditions, _equal_condition
 from proteinmt.variant import (
     Contrast,
     Observation,
@@ -20,15 +22,17 @@ from proteinmt.variant import (
 
 __all__ = [
     "DesignAssessment",
+    "DesignAttempt",
     "DesignBrief",
     "DesignCandidate",
     "DesignRequirement",
+    "PropertyRequirement",
     "RequirementAssessment",
     "RequirementCheck",
     "assess_design",
 ]
 
-_Evidence = ProteoformComparison | Contrast | Observation
+_Evidence = ProteoformComparison | Contrast | Observation | PropertyComparison
 _Direction = Literal["increase", "decrease", "unchanged"]
 _Criterion = Literal["within_region", "at_least", "at_most"] | _Direction
 _Status = Literal["satisfied", "violated", "unevaluated", "conflicting", "inapplicable"]
@@ -78,6 +82,36 @@ class DesignRequirement:
         return Observation if self.threshold is not None else Contrast
 
 
+@dataclass(frozen=True, slots=True, kw_only=True)
+class PropertyRequirement:
+    """A limit on a measured candidate-minus-parent difference with physical units."""
+
+    requirement_id: str
+    criterion: Literal["at_least", "at_most"]
+    endpoint: str
+    assay: str
+    definition: str
+    conditions: AssayConditions
+    threshold: object
+    exclusion_reason: str | None = None
+
+    def __post_init__(self):
+        for name in ("requirement_id", "assay", "definition"):
+            _require_text(name, getattr(self, name))
+        if self.exclusion_reason is not None:
+            _require_text("exclusion_reason", self.exclusion_reason)
+        if self.criterion not in ("at_least", "at_most") or self.endpoint not in _UNITS:
+            raise ValueError("expected a property endpoint and a one-sided criterion")
+        if not isinstance(self.conditions, AssayConditions):
+            raise TypeError("expected AssayConditions")
+        if self.threshold is None or isinstance(self.threshold, (int, float)):
+            raise ValueError("a property threshold requires explicit units")
+
+    @property
+    def _evidence_type(self):
+        return PropertyComparison
+
+
 @dataclass(frozen=True, slots=True)
 class DesignBrief:
     """The versioned scientific question. None explicitly denotes no parent."""
@@ -85,7 +119,7 @@ class DesignBrief:
     brief_id: str
     purpose: str
     parent: ProteinForm | None
-    requirements: tuple[DesignRequirement, ...]
+    requirements: tuple[DesignRequirement | PropertyRequirement, ...]
 
     def __post_init__(self):
         _require_text("brief_id", self.brief_id)
@@ -93,14 +127,16 @@ class DesignBrief:
         if self.parent is not None and not isinstance(self.parent, ProteinForm):
             raise TypeError("expected a parent ProteinForm or None")
         rules = tuple(self.requirements)
-        if not all(isinstance(r, DesignRequirement) for r in rules):
+        if not all(
+            isinstance(r, (DesignRequirement, PropertyRequirement)) for r in rules
+        ):
             raise TypeError("expected DesignRequirement records")
         if not rules or len({r.requirement_id for r in rules}) != len(rules):
             raise ValueError("supply requirements with distinct identifiers")
         for rule in rules:
             if rule._evidence_type is not Observation and self.parent is None:
                 raise ValueError("relative requirements need a parent")
-            if rule.region is not None:
+            if isinstance(rule, DesignRequirement) and rule.region is not None:
                 if self.parent.sequence is None:
                     raise ValueError("a region needs the parent sequence")
                 _check_reference_sequence(self.parent.sequence)
@@ -127,6 +163,30 @@ class DesignCandidate:
             _require_text("origin", self.origin)
 
 
+@dataclass(frozen=True, slots=True, kw_only=True)
+class DesignAttempt:
+    """An archived attempt under one brief and plan, including unsuccessful work."""
+
+    attempt_id: str
+    brief_id: str
+    plan_id: str
+    source: str
+    outcome: Literal["candidate", "failed", "interrupted", "no_candidate"]
+    candidate_id: str | None = None
+    reason: str | None = None
+
+    def __post_init__(self):
+        for name in ("attempt_id", "brief_id", "plan_id", "source"):
+            _require_text(name, getattr(self, name))
+        if self.outcome not in ("candidate", "failed", "interrupted", "no_candidate"):
+            raise ValueError("unknown attempt outcome")
+        if (self.outcome == "candidate") != (self.candidate_id is not None):
+            raise ValueError("only a candidate outcome requires a candidate ID")
+        for name in ("candidate_id", "reason"):
+            if getattr(self, name) is not None:
+                _require_text(name, getattr(self, name))
+
+
 @dataclass(frozen=True, slots=True)
 class RequirementCheck:
     """One source result and its interpretation under the requested criterion."""
@@ -141,7 +201,7 @@ class RequirementCheck:
 class RequirementAssessment:
     """Retain disagreements and unavailable observations in input order."""
 
-    requirement: DesignRequirement
+    requirement: DesignRequirement | PropertyRequirement
     status: _Status
     checks: tuple[RequirementCheck, ...]
     issues: tuple[str, ...] = ()
@@ -154,6 +214,7 @@ class DesignAssessment:
     candidate: DesignCandidate
     brief: DesignBrief
     requirements: tuple[RequirementAssessment, ...]
+    attempts: tuple[DesignAttempt, ...] = ()
 
     def for_requirement(self, requirement_id: str) -> RequirementAssessment:
         """Look up one finding by the brief's exact identifier."""
@@ -168,6 +229,7 @@ class DesignAssessment:
             self,
             candidate=self.candidate.candidate_id,
             brief=self.brief.brief_id,
+            attempts=len(self.attempts),
             statuses=tuple(r.status for r in self.requirements),
         )
 
@@ -193,6 +255,53 @@ def _region_check(rule, comparison):
     )
 
 
+def _property_check(rule, item):
+    from proteinmt._measurements import _scalar_quantity
+    from proteinmt._providers import quantities
+
+    puw = quantities()
+    unit = _UNITS[rule.endpoint]
+    if unit == "K":
+        raw = puw.ensure_quantity(rule.threshold, standardized=False)
+        if not puw.check(raw, unit="K"):
+            raise ValueError("use K for a temperature difference")
+    threshold = _scalar_quantity(rule.threshold, unit, "property threshold")
+    issues = list(item.issues)
+    if item.order != "alternate_minus_reference":
+        issues.append("different_order")
+    if not issues:
+        reading = item.reference_reading
+        for name in ("endpoint", "assay", "definition"):
+            if getattr(rule, name) != getattr(reading, name):
+                issues.append("different_" + name)
+        requested = _conditions(puw, rule, "requirement", issues)
+        observed = _conditions(puw, reading, "reference", issues)
+        for name, value in requested.items():
+            if value is not None and not _equal_condition(
+                puw, name, value, observed[name]
+            ):
+                issues.append("different_" + name)
+    if issues:
+        return RequirementCheck(item, "unevaluated", tuple(issues))
+    value = puw.get_value(item.difference, to_unit=unit)
+    target = puw.get_value(threshold, to_unit=unit)
+    if rule.criterion == "at_least":
+        if value >= target and item.relation in ("=", ">", ">="):
+            return RequirementCheck(item, "satisfied")
+        if (value < target and item.relation in ("=", "<", "<=")) or (
+            value == target and item.relation == "<"
+        ):
+            return RequirementCheck(item, "violated")
+    else:
+        if value <= target and item.relation in ("=", "<", "<="):
+            return RequirementCheck(item, "satisfied")
+        if (value > target and item.relation in ("=", ">", ">=")) or (
+            value == target and item.relation == ">"
+        ):
+            return RequirementCheck(item, "violated")
+    return RequirementCheck(item, "unevaluated", ("inconclusive_bound",))
+
+
 def _check(rule, candidate, item):
     if rule.exclusion_reason is not None:
         return RequirementCheck(item, "inapplicable")
@@ -215,6 +324,8 @@ def _check(rule, candidate, item):
             return RequirementCheck(item, "unevaluated", ("different_forms",))
         if isinstance(item, ProteoformComparison):
             return _region_check(rule, item)
+        if isinstance(item, PropertyComparison):
+            return _property_check(rule, item)
         issues = list(rule.readout.issues_with(item.reference.readout))
         for side, reading in (
             ("reference", item.reference),
@@ -253,18 +364,27 @@ def assess_design(
     *,
     brief: DesignBrief,
     evidence: Mapping[str, _Evidence | Iterable[_Evidence]] | None = None,
+    attempts: Iterable[DesignAttempt] = (),
 ) -> DesignAssessment:
     """Review a supplied proposal without generating candidates or predictions.
 
-    Each requirement ID accepts a proteoform comparison for a parent region,
-    a measured contrast for a direction, or a measured observation for an
-    absolute threshold. Multiple records may be supplied. Only comparable
-    observations decide a measured requirement. Keep all other records,
-    including any earlier forecast, on the individual checks.
+    Supply a proteoform comparison for a parent region, a measured contrast
+    for a direction, an observation for an absolute threshold or a property
+    comparison for a physical difference. Each requirement can have several
+    records. Retain the complete attempt history for this brief, including
+    attempts without a proposal. Only comparable observations decide a
+    measured requirement.
     """
     from proteinmt._design_arguments import design_request
 
     records = design_request(candidate, brief, evidence)
+    attempts = tuple(attempts)
+    if not all(isinstance(a, DesignAttempt) for a in attempts):
+        raise TypeError("expected DesignAttempt records")
+    if any(a.brief_id != brief.brief_id for a in attempts):
+        raise ValueError("attempt belongs to a different brief")
+    if len({a.attempt_id for a in attempts}) != len(attempts):
+        raise ValueError("duplicate attempt ID")
     return DesignAssessment(
         candidate,
         brief,
@@ -272,4 +392,5 @@ def assess_design(
             _assess(rule, candidate, records.get(rule.requirement_id, ()))
             for rule in brief.requirements
         ),
+        attempts,
     )
