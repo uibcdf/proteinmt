@@ -169,6 +169,24 @@ a reference position. No observation is assigned to that group.
 Read [the benchmark](scientific_benchmarks.md#regional-evidence-on-one-copy)
 for the negative controls and the separate question of missing topology.
 
+### Which regions have experimental coverage?
+
+**30 December 2026.** Start with `review.regions_for_structure(0)`
+to see every region that intersects the selection. Use
+`review.regions_for_record(record, structure_index=0)` to trace an
+observation across the same structure. The [public methods](../docs/api.md#inspect-all-regions-or-follow-a-source-record)
+reuse the stored correspondence and environment. For each hit, read
+`groups_for(record)`, the original resolution and any limitations on
+the experimental comparison.
+
+In [lesson 24](../docs/cookbook/24_folding_regions.md), the apo
+experiment covers one amide in the helix through Val66. Its 18 selected
+residues all have family columns. Use each site's actual column to
+recover the sample denominator. Count the amide once, even when the
+same region recurs in another model. A claim about a folding nucleus
+requires a defined kinetic question and appropriate experimental
+coverage. See the [evidence review](#evidence-for-a-folding-nucleus).
+
 ## Inspect native exchange in TC5b
 
 **Published example · 28 December 2026.** Which hydrogen in a loaded

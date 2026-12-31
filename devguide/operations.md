@@ -169,6 +169,7 @@ Prediction operations below remain proposals.
 | What local structure does the sequence suggest? | `predict_secondary_structure` with a sequence, class definition and method | Classes or probabilities by original position. Compare a coordinate assignment separately. |
 | What stability is being estimated? | `predict_stability` with a form, states, conditions and method | A named observable with units and sign convention. Refuse an unspecified reference state. |
 | What evidence supports a role in folding? | `assess_folding_evidence` with a form, selection and supplied kinetic or protection records | Keep time, resolution, kinetic model and Φ uncertainty. A native contact or sequence frequency alone cannot identify a folding nucleus. |
+| Which regions contain the observed positions? | [Regional methods](../docs/api.md#inspect-all-regions-or-follow-a-source-record) on a `FoldingReview` with a loaded structure index | Inspect the selected overlap, family columns and source records in every region. Follow one record through multiple copies and retain its resolution. |
 | How soluble is this form under stated conditions? | `predict_solubility` with a form, measurement definition, conditions and method | Estimate on the declared scale. A soluble fraction and a concentration have distinct meanings. |
 | What aggregation tendency is estimated? | `predict_aggregation_propensity` with a form, scale, conditions and method | Scoped estimate. A propensity index cannot establish a measured rate. |
 

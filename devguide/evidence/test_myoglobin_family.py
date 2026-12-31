@@ -40,6 +40,34 @@ def review(system):
     )
 
 
+def test_regional_evidence_on_the_full_chain(system):
+    rows = pulse_observations()
+    report = pmt.biophysics.assess_folding_evidence(
+        system,
+        APO_FORM,
+        structure_form=OXY_FORM,
+        protection=rows,
+        family=myoglobin_profile(),
+        family_start=FAMILY_START,
+    )
+    regions = report.regions_for_structure(0)
+    assert len(regions) == 17
+    assert sum(view.region.assignment == "H" for view in regions) == 8
+    assert sum(len(view.sites) for view in regions) == 153
+    assert sum(bool(view.protection) for view in regions) == 3
+    for row, first, last, covered, observed in zip(
+        rows, (3, 124, 58), (34, 148, 75), (10, 18, 18), (9, 142, 65), strict=True
+    ):
+        (view,) = report.regions_for_record(row, structure_index=0)
+        assert view.region.groups == tuple(range(first, last + 1))
+        assert view.groups_for(row) == (observed,)
+        assert sum(site.column is not None for site in view.sites) == covered
+        assert view.protection[0] is row
+    (helix,) = report.regions_for_record(rows[2], structure_index=0)
+    assert helix.sites[65 - 58].column_index == 276
+    assert helix.sites[65 - 58].reference_frequency == 22 / 124
+
+
 def test_raw_stockholm_reference_and_counts():
     pytest.importorskip("Bio")
     lines = PANEL.read_text(encoding="ascii").splitlines()

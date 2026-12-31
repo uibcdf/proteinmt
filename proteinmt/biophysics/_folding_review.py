@@ -414,6 +414,8 @@ class FoldingRegion:
             structure_index=self.environment.structure_index,
             group_index=self.anchor_site.group_index,
             anchor_status=self.anchor_site.status,
+            assignment=None if self.region is None else self.region.assignment,
+            extent=None if self.region is None else len(self.region.groups),
             selected=len(self.sites),
             identical=len(self.reference_positions),
             protection=len(self.protection),
@@ -530,14 +532,61 @@ class FoldingReview:
         sites = ()
         if view.region is not None:
             sites = tuple(by_group[g] for g in view.region.overlap)
+        return self._region_view(view, by_group[group_index], sites)
 
+    def regions_for_structure(self, structure_index: int) -> tuple[FoldingRegion, ...]:
+        """Inspect each region intersecting the selection once, in frame order.
+
+        Use the original loaded index. The first selected group in path
+        order anchors each view. Regions without observations stay visible.
+        Check the frame's requested_positions for groups lacking a region.
+        """
+        return self._regions(structure_index)
+
+    def regions_for_record(
+        self,
+        record: Protection | PhiObservation | FoldedFractionChange | FoldingDDG,
+        *,
+        structure_index: int,
+    ) -> tuple[FoldingRegion, ...]:
+        """Follow one original observation to its selected matches in a frame.
+
+        A single interval may reach several regions or copies. An empty
+        result means no selected identical match within a region. Use the
+        returned views' groups_for(record) to inspect the actual overlap.
+        """
+        if not any(
+            record is item
+            for rows in (
+                self.protection,
+                self.phi,
+                self.environment.folding,
+                self.folding_ddg,
+            )
+            for item in rows
+        ):
+            raise ValueError("expected an original record from this review")
+        return self._regions(structure_index, record)
+
+    def _regions(self, structure_index, record=None):
+        frame = self.environment.series.for_structure(structure_index)
+        by_group = {site.group_index: site for site in self.environment.rows}
+        views = []
+        for region in frame.frame.regions:
+            sites = tuple(by_group[group] for group in region.overlap)
+            if record is None or _record_groups(sites, record):
+                view = frame.region_for_group(region.overlap[0])
+                views.append(self._region_view(view, sites[0], sites))
+        return tuple(views)
+
+    def _region_view(self, view, anchor, sites):
         def intersect(records):
             return tuple(record for record in records if _record_groups(sites, record))
 
         return FoldingRegion(
             self.reference,
             view,
-            by_group[group_index],
+            anchor,
             sites,
             intersect(self.protection),
             intersect(self.phi),

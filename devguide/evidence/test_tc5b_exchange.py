@@ -109,6 +109,10 @@ def test_frame_specific_region_reuses_environments_and_original_records(models):
     )
     with pytest.raises(ValueError, match="structure_index"):
         report.region_for_group(5)
+    with pytest.raises(TypeError, match="integer structure index"):
+        report.regions_for_structure(True)
+    with pytest.raises(ValueError, match="outside the requested series"):
+        report.regions_for_record(rows[0], structure_index=1)
     for index, label, start in ((2, "3", 2), (0, "1", 1)):
         view = report.region_for_group(5, structure_index=index)
         frame = report.environment.series.for_structure(index)
@@ -126,11 +130,53 @@ def test_frame_specific_region_reuses_environments_and_original_records(models):
         assert [view.groups_for(record) for record in rows] == [(5,), (5,), (5,), (6,)]
         assert view.phi == view.folding == view.folding_ddg == ()
         assert view.issue is None
+        regions = report.regions_for_structure(index)
+        assert [item.region for item in regions] == list(frame.frame.regions)
+        assert len(regions) == 2
+        assert regions[0].anchor_site is view.anchor_site
+        assert regions[1].protection == ()
+        for record in rows:
+            assert report.regions_for_record(record, structure_index=index) == (view,)
     other = report.region_for_group(10, structure_index=2)
     assert other.region.assignment == view.region.assignment
     assert other.protection == () and other.issue is None
     with pytest.raises(ValueError, match="outside the requested selection"):
         report.region_for_group(3, structure_index=2)
+
+
+def test_one_interval_can_span_regions_without_repeating_an_experiment(
+    models, monkeypatch
+):
+    record = Protection(
+        source="synthetic.interval",
+        reference=tc5b_observations()[0].reference,
+        first=6,
+        last=10,
+        phase="early",
+        assay="illustrative peptide exchange",
+        conditions=None,
+        time_window=None,
+        result="protected",
+    )
+    review = _review(models, (record,), selection=[10, 6, 6], structure_indices=[2])
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("a lookup should use the existing molecular report")
+
+    import molsysmt as msm
+
+    monkeypatch.setattr(msm, "get", unexpected)
+    monkeypatch.setattr(msm, "select", unexpected)
+    monkeypatch.setattr(msm, "convert", unexpected)
+    first, second = review.regions_for_record(record, structure_index=2)
+    assert first.region is not second.region
+    assert first.groups_for(record) == (6,) and second.groups_for(record) == (10,)
+    assert first.protection[0] is second.protection[0] is review.protection[0]
+    assert first.protection[0].resolution == "interval"
+    assert [r.region for r in review.regions_for_structure(2)] == [
+        first.region,
+        second.region,
+    ]
 
 
 def test_context_only_groups_never_add_exchange_records(models):
@@ -140,6 +186,7 @@ def test_context_only_groups_never_add_exchange_records(models):
     assert 6 in view.region.groups and view.region.overlap == (5,)
     assert view.protection == rows[:3]
     assert report.protection == rows
+    assert report.regions_for_record(rows[3], structure_index=2) == ()
     with pytest.raises(ValueError, match="record"):
         view.groups_for(rows[3])
 
@@ -183,6 +230,9 @@ def test_region_uses_this_frames_selection_even_when_the_path_contains_other_sit
     assert selected.protection == (control,) and selected.groups_for(control) == (4,)
     assert hidden.protection == () and hidden.issue is None
     assert 4 not in hidden.reference_positions
+    assert report.regions_for_record(control, structure_index=1) == ()
+    (located,) = report.regions_for_record(control, structure_index=0)
+    assert located.region is selected.region
     assert report.for_position(4).protection == (control,)
     with pytest.raises(ValueError, match="outside the requested selection"):
         report.region_for_group(4, structure_index=1)

@@ -203,6 +203,15 @@ an independent family panel with a verifiable development inventory
 and matched forms and assays. Resolve the direct DDGun error discrepancy
 before treating the archived table as a reproduction of the paper.
 
+**Regional coverage · 30 December 2026.** The [regional methods](../docs/api.md#inspect-all-regions-or-follow-a-source-record)
+on `FoldingReview` support both starting points. A reader can enumerate
+the structural regions of a selected frame or trace an original record
+to each intersecting region. [Lesson 24](../docs/cookbook/24_folding_regions.md)
+checks complete chain coverage, repeated models and partial intervals.
+For the independent review, ask the reader to identify which amides
+were observed, which residues have family columns and which conclusions
+change when the selection excludes one measured group.
+
 **Next independent review.** Give a scientist the sources and questions
 for [TC5b](evidence/tc5b_review.md), [apomyoglobin](evidence/apomyoglobin_review.md),
 [the two TC10b studies](evidence/tc10b_review.md),

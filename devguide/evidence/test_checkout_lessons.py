@@ -32,6 +32,7 @@ COURSE = ROOT / "docs" / "cookbook"
         "21_proteoform_ddg.md",
         "22_folding_context.md",
         "23_myoglobin_contrasts.md",
+        "24_folding_regions.md",
     ],
 )
 def test_checkout_lesson(lesson):

@@ -666,6 +666,42 @@ record in the selected overlap. Other groups may have records even when
 interval intact. See [two models](cookbook/05_folding.md#locate-measurements-within-a-region)
 and [two copies](cookbook/05_folding.md#test-whether-two-records-concern-the-same-change).
 
+### Inspect all regions or follow a source record
+
+Both methods on `FoldingReview` return a tuple of `FoldingRegion` in
+the original region order for one loaded structure. Pass its integer
+index explicitly. Repeated requests for the same index give one set
+of regions. An index outside the loaded series raises `ValueError`.
+
+```python
+views = review.regions_for_structure(0)
+for view in views:
+    print(view.region.assignment, view.region.groups, view.reference_positions)
+
+record = review.protection[0]
+for view in review.regions_for_record(record, structure_index=0):
+    print(view.region.chain_index, view.groups_for(record))
+```
+
+`regions_for_structure` returns every region intersecting the selection,
+including those with no records or no identical correspondence. Its anchor
+is the first selected group in path order. Check
+`review.environment.series.for_structure(0).frame.requested_positions`
+for selected groups with no region. An empty tuple can occur when
+all selected groups lack a region.
+
+`regions_for_record` takes an original object from `review.protection`,
+`review.phi`, `review.environment.folding` or `review.folding_ddg`.
+A copied or foreign record raises `ValueError`. The result contains
+only regions with a selected identical match to the record's position
+or interval. An empty tuple leaves the source record on the review.
+The views preserve the other records at each region and the original
+issues, including any unresolved experimental context.
+
+Use `view.sites` for the family column and the residue environment
+of each selected group. The [regional lesson](cookbook/24_folding_regions.md)
+shows how a fully aligned helix can contain a single measured amide.
+
 ProteinMT delegates molecular operations to MolSysMT. It performs no
 remote retrieval, prediction or molecule generation in these calls.
 The [study readers](cookbook/06_evidence.md) are checkout exercises.

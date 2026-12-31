@@ -387,6 +387,27 @@ original source records.
 These controls test correspondence and counting. They establish no
 folding mechanism, region-wide stability or predictive accuracy.
 
+### Folding observations across regions
+
+**30 December 2026 · C1, M1, F1, B1 and B2.** Give the reader
+the [myoglobin inputs](evidence/myoglobin_family.md#inputs-and-provenance)
+and the [TC5b sources](evidence/tc5b_review.md). Before opening
+[lesson 24](../docs/cookbook/24_folding_regions.md), ask for the
+number of selected structural regions, the covered part of each
+observed helix and the original records that reach it. Repeat with
+the same interval on two copies.
+
+| Control | Observed result |
+| --- | --- |
+| [1MBO A](evidence/test_myoglobin_family.py) | 153 groups in 17 regions, eight assigned H. Three helices have one probe each. The helices containing V10, V66 and A143 have respectively 10/32, 18/18 and 18/25 aligned positions. Only V66 has a column at the probe itself. |
+| [TC5b](evidence/test_tc5b_exchange.py) | Four original readings. With group 6 excluded, three remain in the selected helix. A synthetic interval spanning groups 6–10 reaches two regions when both endpoints are selected. Both hits retain the same source object. |
+| [Two copies](evidence/test_folding_review.py) | The two regional overlaps share a family column and the same interval. The second copy has one unpaired group. A region with only that group reports `no_identical_positions`. |
+
+The 1MBO counts use the simplified assignments on the oxygenated
+structure and the three supplied apo profiles. These are coverage
+checks. The [independent review](implementation_plan.md#folding-and-stability-on-a-loaded-protein)
+remains open.
+
 ### TC5b exchange assignments
 
 **Follow-up · 28 December 2026.** Use the [review material](evidence/tc5b_review.md)

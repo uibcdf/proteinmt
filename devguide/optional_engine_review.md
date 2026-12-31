@@ -559,3 +559,26 @@ networking and model imports blocked. Isolated type checks on CPython
 methods or properties. The complete suite and package build remain
 pending a coordinated Ixtlilton turn under
 [ProteinMT #1](https://git.uibcdf.org/MolI/proteinmt/issues/1).
+
+### Regional folding evidence
+
+**30 December 2026.** The [regional methods](../docs/api.md#inspect-all-regions-or-follow-a-source-record)
+read the existing molecular report. The [TC5b interval control](evidence/test_tc5b_exchange.py)
+blocks MolSysMT selection, conversion and attribute retrieval after loading.
+The [myoglobin control](evidence/test_myoglobin_family.py) checks every
+region on the full chain.
+
+The local MolSysMT extension had changed since lesson 23. This run used
+the archived sources at `250d8f8296865224a1d1b1e53c5eabb2b782bc01`
+and the local `_rust.abi3.so` with SHA-256
+`b28804316ade486876b974a310fe9b0466c3cddc826225888bd255934a24cfbe`.
+Praxis used `34f6c23ef485d294a06fc2aaba0aa5e8609cad85` and PyUnitWizard
+`0.29.8+1.g0185077`. The extension was checked by digest.
+
+On CPython 3.14.10 with Pytest Receptor 1.2.2, 88 selected tests passed.
+They covered public imports and contracts, family coverage, folding
+evidence, protection, Φ, proteoform measurements, the course register,
+core examples and lessons 5, 15, 22, 23 and 24. Isolated type checks
+on CPython 3.12.12 and 3.14.10 resolved 22 functions, 91 records and
+130 public methods or properties. The complete suite and package build
+await a coordinated Ixtlilton turn.

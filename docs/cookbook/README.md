@@ -31,6 +31,7 @@ when substituting your own inputs.
 | [21. Which folding measurement belongs to this pair?](21_proteoform_ddg.md) | Whole-form and single-substitution measurements, uncertainty definitions and a structural reference | Both WW studies, two models of 2KCF and a TC10b control |
 | [22. One measurement, one family column and two copies](22_folding_context.md) | Alignment coverage, sampling, correspondence in each copy and experimental replication | A synthetic two-copy system, the myoglobin family on 1MBO and WW forms on 2KCF |
 | [23. What do two myoglobin studies share at Val66?](23_myoglobin_contrasts.md) | Follow one residue through two numbering systems, a family mismatch and two thermal contrasts | 1MBO, 125 aligned myoglobins, apo protection and the two curves compared with WT by Pinker et al. |
+| [24. Which regions have experimental folding evidence?](24_folding_regions.md) | Inspect every selected region and trace a record across models and copies | 1MBO, TC5b in 1L2Y and a synthetic interval |
 
 ## Setup
 
@@ -77,8 +78,10 @@ Lesson 22 uses the same setup plus the local myoglobin alignment
 and 1MBO file from lesson 15.
 Lesson 23 uses the same myoglobin files, molecular setup and PyUnitWizard.
 It needs no external downloads. IPython is optional for inspecting the summaries.
+Lesson 24 uses the myoglobin inputs from lesson 23 and the TC5b and
+two-copy examples from lesson 5.
 
-To check all twenty-three lessons in a prepared checkout, run the following
+To check all twenty-four lessons in a prepared checkout, run the following
 tests. Each lesson starts with a fresh namespace and shares variables
 between its own cells. A separate check looks for direct calls to each
 public function in the Python cells. The command register covers the
@@ -121,6 +124,7 @@ Keep an independent answer key separate from the worked lessons.
 | V1, V3, B2 and M1, folding measurements by pair | [21](21_proteoform_ddg.md), [two WW pairs](../../devguide/scientific_benchmarks.md#two-ww-pairs-and-one-structure) | Match each energy and uncertainty to its pair. Withhold only the site assignment when the map is unavailable. |
 | F1, F3, B1, B2 and M1, measurements in context | [22](22_folding_context.md), [independent axes](../../devguide/scientific_benchmarks.md#family-and-structure-at-a-measured-position) | Preserve the sample denominator and the original measurement across copies, limited selections and incomplete maps. |
 | F1, B1, B2, V1, V3 and M1, two myoglobin studies | [23](23_myoglobin_contrasts.md), [sources and controls](../../devguide/evidence/myoglobin_contrasts.md) and [notebook review](../../devguide/notebook_review.md) | Keep the two experimental forms separate. Identify which site assignments require a construct assumption and which residue falls outside the alignment. |
+| C1, M1, B1, B2 and F1, regional coverage | [24](24_folding_regions.md), [regional controls](../../devguide/scientific_benchmarks.md#folding-observations-across-regions) | Count aligned positions and observed amides independently. Follow one original record through each selected copy. |
 | B1 and B2, measured properties | [12](12_properties.md), [comparison controls](../../devguide/scientific_benchmarks.md#b2-property-and-variant-comparisons) | Name the blocking condition, preserve bounds under reversal and require a correlation before combining standard uncertainties. |
 | M1, F3, B1 and B2 together | [5](05_folding.md#test-whether-two-records-concern-the-same-change) | Keep one interval and two distinct perturbations across copies. |
 | E1 and E2, evidence changes | [6](06_evidence.md), [saved records](../../devguide/evidence/README.md) | Recover the same occurrences and revisit affected conclusions only. |

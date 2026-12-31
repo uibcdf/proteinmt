@@ -103,6 +103,13 @@ def test_region_preserves_intervals_and_keeps_copies_separate(system, inputs):
     assert first.protection[0] is second.protection[0] is interval
     assert first.groups_for(interval) == (4, 5, 6)
     assert second.groups_for(interval) == (14, 15)
+    regions = report.regions_for_structure(0)
+    assert [r.anchor_site.group_index for r in regions] == [4, 14]
+    assert [r.region for r in regions] == [first.region, second.region]
+    for record in (interval, phi, energy):
+        assert report.regions_for_record(record, structure_index=0) == regions
+    with pytest.raises(ValueError, match="original record"):
+        report.regions_for_record(replace(interval), structure_index=0)
     ambiguous = report.region_for_group(16)
     assert ambiguous.anchor_site.status == "unpaired_group"
     assert ambiguous.groups_for(interval) == (14, 15)
@@ -142,6 +149,10 @@ def test_ambiguous_position_has_no_group_even_when_neighbor_is_selected(
     assert unmatched.region is not None and unmatched.issue == "no_identical_positions"
     assert unmatched.reference_positions == unmatched.protection == ()
     assert unmatched.sites[0].status == "unpaired_group"
+    assert view.regions_for_structure(0)[1].issue == "no_identical_positions"
+    assert view.regions_for_record(interval, structure_index=0) == (
+        view.region_for_group(6),
+    )
     assert unmatched.anchor_site is unmatched.sites[0]
     assert msm.compare(system, before)
     assert msm.compare(system, before, coordinates=True, box=True)
@@ -296,6 +307,7 @@ def test_different_conditions_block_energy_comparison_and_keep_fraction_separate
     assert point.folding_ddg == (energy, second) and energy.value == second.value
     region = review.region_for_group(5)
     assert region.folding == (fraction,) and region.groups_for(fraction) == (5,)
+    assert review.regions_for_record(fraction, structure_index=0) == (region,)
     assert region.folding_ddg == (energy, second)
     assert energy.comparison_issues(second) == ("different_conditions",)
     with pytest.raises(ValueError, match="duplicate"):
@@ -409,7 +421,9 @@ def test_unassessed_chain_retains_the_original_exposure_without_a_region():
     )
     sequence = msm.convert(mol, to_form="string:amino_acids_1", group_indices=groups)
     reference = ProteinForm("181L", sequence, None, None, None)
-    view = assess_folding_evidence(mol, reference, selection=[4]).region_for_group(4)
+    report = assess_folding_evidence(mol, reference, selection=[4])
+    assert report.regions_for_structure(0) == ()
+    view = report.region_for_group(4)
     assert view.issue == "unassessed_chain" and view.region is None
     assert view.anchor_site.status == "unassessed_molecular_chain"
     assert view.environment.anchor.sasa is not None
