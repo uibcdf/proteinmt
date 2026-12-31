@@ -14,6 +14,8 @@ and [working-instruction rules](MOLSYSSUITE_GUIDE.md#durable-working-instruction
 For work under `devguide/`, also read `devguide/AGENTS.md` and its local
 reporting protocol. Keep repository-specific instructions below.
 
+Review [public operation provenance](devguide/architecture.md#recorda-and-supporting-tools)
+when an operation family, provider or recording capability changes.
 
 Use English for repository contributions. Work through the current
 [MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md).

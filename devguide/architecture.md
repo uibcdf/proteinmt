@@ -108,3 +108,41 @@ The [provider review](optional_engine_review.md) records the applicable
 argument, dependency, quantity and diagnostic boundaries. Package import
 and simple profile calculation leave optional scientific providers unloaded.
 The component currently has no attribution session or model execution.
+
+### Public decisions · 30 December 2026
+
+The [suite procedure](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/a358ab04ea8a9d37a8ba3da87a463a090b5315fa/devguide/recorda_review.md)
+applies to the [public API](../docs/api.md) under
+[ProteinMT #1](https://git.uibcdf.org/MolI/proteinmt/issues/1).
+Review the following decisions when the family, provider or capture
+capability changes. The table identifies what a future record would
+need to explain under the caller's policy.
+
+| Family | Decision and evidence | Delegation |
+| --- | --- | --- |
+| Characterization | Region and environment selection, frame identity, boundary support, contact threshold, comparison axes and exclusions | MolSysMT owns molecular inputs, assignments, geometry and correspondence. Retain the actual child identity when available. |
+| Family | Counting units, panel membership, coverage, weighting, comparison, fragment placement and domain support | ProteinMT interprets the supplied alignment. MolSysMT owns molecular maps and environments. |
+| Function | Evidence for the stated claim, subject scope, conflicts, coverage and unresolved assignments | ProteinMT interprets supplied claims and existing placements. |
+| Variant | Form identity, correspondence, compatible readings, comparison order and forecast eligibility | MolSysMT owns sequence correspondence. ProteinMT owns the interpretation of the declared forms and observations. |
+| Biophysics | Profile coverage, compatibility of properties, folding contrasts, bounds, uncertainties and attribution to a pair or site | PyUnitWizard handles quantities. MolSysMT supplies the molecular context. ProteinMT decides which supplied records can be placed or compared. |
+| Design | Requirement, supplied evidence, scope and reason for each verdict or abstention | ProteinMT evaluates the brief using the supplied results. |
+
+For [regional folding evidence](../docs/api.md#inspect-all-regions-or-follow-a-source-record),
+`assess_folding_evidence` owns the molecular review. Its result methods
+`region_for_group`, `regions_for_structure` and `regions_for_record`
+retrieve existing placements by group, frame or source identity. The
+selection and original correspondence already determine the overlap.
+Treat these as accessors. Revisit this decision if a lookup starts
+choosing an evidence threshold, a new map or a scientific interpretation.
+
+**Current coverage.** Inspection of the six public namespaces on CPython
+3.14.10 found 22 functions and zero `return_recorda` parameters.
+The package has no Recorda integration. The ordinary paths are exercised
+by the [API checks](../tests/test_public_api.py) and [regional controls](evidence/test_tc5b_exchange.py).
+An actual session, journal inspection and policy filtering remain open.
+At the first integration, check one real decision with ordinary and
+explicit returns, nested child identities, an excluded group, bounded
+data and a partial outcome. Reopen the saved operation to verify the
+executed scope, sources and reasons. The [central inventory](https://git.uibcdf.org/MolI/MolSysSuite/src/branch/main/devguide/recorda_reviews.toml)
+needs a reference to this review once its revision is available to
+MolSysSuite.
