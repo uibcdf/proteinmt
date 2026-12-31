@@ -458,6 +458,23 @@ also challenged the general association. [Compare the sampling rules](protein_fa
 match controls for burial and report which positions were actually
 assayed. An unmeasured position supplies no negative label.
 
+### Folding Φ and conservation in Pin1 WW
+
+**30 December 2026.** [Lesson 26](../docs/cookbook/26_phi_conservation.md)
+checks which TC10b records have a reported value and then examines
+the single-site series in [Dave et al.](https://doi.org/10.1016/j.jmb.2016.02.008)
+at 55 °C. The [study record](evidence/ww_phi.md) preserves the
+denominator, source discrepancies, alignment preparation and two
+exposure rules. The [benchmark](scientific_benchmarks.md#folding-phi-and-conservation-in-pin1-ww)
+shows how the balance changes when the analysis is restricted to
+the positions represented in the authors' consensus.
+
+The family frequencies refer to one local alignment of WW domains.
+The exposure comparison uses absolute solvent-accessible area on the
+native structural reference. The result depends on the selection of
+positions. A claim about a folding nucleus would require an independent
+kinetic assessment and evidence for its applicability to the assayed form.
+
 ## A folding energy change without a substitution
 
 **Executed · 29 December 2026.** In the [Pin WW study](evidence/pin_ww.md)

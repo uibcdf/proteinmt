@@ -625,6 +625,26 @@ python -m devguide.evidence.tc10b_ddg
 python -m pytest --receptor=llm devguide/evidence/test_tc10b_ddg.py
 ```
 
+### Folding Phi and conservation in Pin1 WW
+
+**30 December 2026 · B1, F1, F3 and M1.** Use the [source review](evidence/ww_phi.md)
+and [lesson 26](../docs/cookbook/26_phi_conservation.md).
+The [controls](evidence/test_ww_phi.py) check the raw seed accessions,
+the original letters, the structural numbering and the reported spans.
+The lesson checks the full comparison on all 20 models.
+
+| Control | Observation |
+| --- | --- |
+| Count the single-site section | 62 comparisons at 32 positions. Of these, 44 have a reported Φ at 55 °C at 26 positions. |
+| Require 75% observed weight under both family rules | S19 has only two observed letters. The comparison retains 25 positions. |
+| Require overlapping area ranges | Of 148 pairs, 43 have overlapping Φ spans. The larger span coincides with a higher reference frequency in 45 pairs, a lower frequency in 59 and a tie in one. |
+| Restrict to the authors' consensus positions | With 20 eligible positions, 30 pairs have a higher frequency, 28 a lower one and none tie. |
+| Require both means to fall within the other area range | The corresponding higher and lower counts are 16 and 22 for the full set, then 11 and 10 for the subset. |
+| Divide each protein's vote among its domains | All 25 frequencies change. The direction counts agree under both weighting rules. |
+
+Pairs share positions. The counts describe the selected panel and the
+reported Φ spans. Independent review remains open.
+
 ### Pin WW and a change in chemical state
 
 **B2 and V3 control · 29 December 2026.** The [archived comparison](evidence/pin_ww.md)

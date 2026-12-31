@@ -171,3 +171,5 @@ Group 5 occurs in both coverage tuples. Two individual records concern
 that group, each with its own comparator. The interval stays one source
 observation even when the second copy supplies only a partial match.
 Use `groups_for` to report the overlap for a particular assay.
+
+[Next, compare reported folding Φ and conservation](26_phi_conservation.md).

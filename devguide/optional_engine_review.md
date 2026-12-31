@@ -598,3 +598,18 @@ proteoforms, course registration, core examples and lessons 5, 10, 15,
 22, 23, 24 and 25. Isolated type checks on CPython 3.12.12 and 3.14.10
 resolved 22 functions, 92 records and 131 public methods or properties.
 The full suite and package build await a coordinated Ixtlilton turn.
+
+### WW kinetic evidence and family sampling
+
+**30 December 2026.** [Lesson 26](../docs/cookbook/26_phi_conservation.md)
+uses the same MolSysMT, Praxis and PyUnitWizard inputs as the regional
+coverage study. The [WW preparation record](evidence/ww_phi.md#family-inputs)
+documents the one-time alignment with the same two verified wheels as
+the TIM study. The checkout reads the resulting Stockholm file with
+Biopython 1.88. The core package uses its existing public operations.
+
+On CPython 3.14.10 with Pytest Receptor 1.2.2, 154 selected tests passed.
+They covered the public API, imports, family analysis, folding evidence,
+TC10b and WW controls, the course register, core examples and lessons
+5, 7, 16, 17, 22, 25 and 26. The complete suite and package build
+remain pending a coordinated Ixtlilton turn.

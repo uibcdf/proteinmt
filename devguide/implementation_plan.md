@@ -220,6 +220,16 @@ For a kinetic comparison, require the original assay population and
 uncertainty at each measured position. Compare sampling and exposure
 before interpreting any association with conservation.
 
+**Kinetic evidence and family sampling · 30 December 2026.** The
+[Pin1 WW study](evidence/ww_phi.md) distinguishes tested sites,
+reported results and positions retained by the authors. The
+[lesson](../docs/cookbook/26_phi_conservation.md) compares 25
+eligible positions and repeats the analysis on the 20 represented
+in the consensus. Use the [second-reader questions](evidence/ww_phi.md#before-reading-the-results)
+to verify the exclusions, exposure axis and family denominator.
+For a further study, require independent evidence for the assayed
+forms, a declared sampling rule and a control for residue size.
+
 **Next independent review.** Give a scientist the sources and questions
 for [TC5b](evidence/tc5b_review.md), [apomyoglobin](evidence/apomyoglobin_review.md),
 [the two TC10b studies](evidence/tc10b_review.md),
