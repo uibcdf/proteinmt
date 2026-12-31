@@ -1,6 +1,12 @@
 """Optional scientific libraries available through the suite channel."""
 
 LIBRARIES = {
+    "recorda": {
+        "type": "soft",
+        "pypi": None,
+        "conda": "recorda>=0.3.3",
+        "channel": "uibcdf",
+    },
     "molsysmt": {
         "type": "soft",
         "pypi": None,

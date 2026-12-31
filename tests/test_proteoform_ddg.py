@@ -1,5 +1,7 @@
 """Check the two measurement scopes using an already supplied position map."""
 
+import subprocess
+import sys
 from dataclasses import replace
 
 import pytest
@@ -21,6 +23,31 @@ MAP = pmt.characterization.PositionEvidence(
     ("identical", "substitution", "identical"),
 )
 PAIR = v.ProteoformComparison(v.compare_forms(REF, ALT), MAP, MAP, 16)
+
+
+def test_energy_after_first_use_in_a_temporary_unit_context():
+    # A fresh interpreter has no defaults inherited from a molecular provider.
+    script = """
+import proteinmt as pmt
+import pyunitwizard as puw
+
+def read():
+    reference = pmt.variant.ProteinForm("r", "ACD", "panel", "full", "one")
+    alternate = pmt.variant.ProteinForm("a", "AGD", "panel", "full", "one")
+    row = pmt.biophysics.review_folding_ddg(
+        reference, alternate, source="control", kind="measurement",
+        states="F and U", conditions="assay A", process="folding",
+        order="alternate_minus_reference", value="1 kcal/mol"
+    )
+    assert abs(puw.get_value(row.value, to_unit="kJ/mol") - 4.184) < 1e-9
+
+with puw.context(default_form="pint", standard_units=["kcal/mol", "nm", "ps"]):
+    read()
+policy = puw.configure.get_standard_units()
+read()
+assert puw.configure.get_standard_units() == policy
+"""
+    subprocess.run([sys.executable, "-B", "-c", script], check=True, timeout=30)
 
 
 def measured(reference=REF, alternate=ALT, **fields):

@@ -1,9 +1,7 @@
 """Inspect supplied protection and kinetic evidence on a loaded reference."""
 
-import sys
 from collections import Counter
 from collections.abc import Iterable, Mapping
-from contextlib import nullcontext
 from dataclasses import dataclass, field
 from math import isclose, isfinite
 from numbers import Real
@@ -16,6 +14,7 @@ from proteinmt._folding_evidence import (
     _substitution,
 )
 from proteinmt._measurements import _scalar_quantity
+from proteinmt._recording import _operation, _source_inputs
 from proteinmt._sequence import _check_position, _check_reference
 from proteinmt.biophysics._positions import CopyPosition, _copy_positions
 from proteinmt.characterization import Region, RegionEnvironment
@@ -308,6 +307,29 @@ class FoldingPosition:
         )
 
     @property
+    def early_protection(self) -> tuple[Protection, ...]:
+        """Early records resolved to this residue or a named atom."""
+        return tuple(
+            row
+            for row in self.protection
+            if row.phase == "early" and row.resolution != "interval"
+        )
+
+    @property
+    def native_protection(self) -> tuple[Protection, ...]:
+        """Native records resolved to this residue or a named atom."""
+        return tuple(
+            row
+            for row in self.protection
+            if row.phase == "native" and row.resolution != "interval"
+        )
+
+    @property
+    def interval_protection(self) -> tuple[Protection, ...]:
+        """Overlapping intervals in either phase, each at its original resolution."""
+        return tuple(row for row in self.protection if row.resolution == "interval")
+
+    @property
     def measured_phi(self):
         """Reported measurements with a resolved contrast and kinetic context."""
         return tuple(p for p in self.phi if p.kind == "measurement" and not p.issues)
@@ -515,6 +537,39 @@ class FoldingRegion:
         )
 
 
+@dataclass(frozen=True, slots=True)
+class FoldingGroup:
+    """One loaded residue and frame, with separate positional and regional evidence."""
+
+    region: FoldingRegion
+    position: FoldingPosition | None
+    exchange: tuple[ExchangePlacement, ...] | None
+
+    @property
+    def site(self) -> FamilySite:
+        """Original selected group, including a possible failed correspondence."""
+        return self.region.anchor_site
+
+    def _repr_pretty_(self, printer, cycle):
+        point = self.position
+        _summary(
+            printer,
+            self,
+            group_index=self.site.group_index,
+            group_id=self.site.group_id,
+            structure_index=self.region.environment.structure_index,
+            status=self.site.status,
+            reference_position=self.site.reference_position,
+            family_column=self.site.column_index,
+            early=None if point is None else len(point.early_protection),
+            native=None if point is None else len(point.native_protection),
+            intervals=None if point is None else len(point.interval_protection),
+            measured_phi=None if point is None else len(point.measured_phi),
+            measured_ddg=None if point is None else len(point.measured_ddg),
+            region_issue=self.region.issue,
+        )
+
+
 def _record_identity(row):
     if isinstance(row, Protection):
         return row.reference, None, row.source
@@ -604,6 +659,22 @@ class FoldingReview:
         if site.status != "identical":
             return None
         return self.for_position(site.reference_position)
+
+    def inspect_group(
+        self, group_index: int, *, structure_index: int | None = None
+    ) -> FoldingGroup:
+        """Inspect a selected residue and its region without repeating molecular work.
+
+        Use the original MolSysMT group index. Choose an original frame for
+        multiple structures. A nonidentical anchor retains the local environment
+        and regional coverage but cannot inherit a neighbor's observations.
+        """
+        region = self.region_for_group(group_index, structure_index=structure_index)
+        site = region.anchor_site
+        if site.status != "identical":
+            return FoldingGroup(region, None, None)
+        position = self.for_position(site.reference_position)
+        return FoldingGroup(region, position, self._exchange_at(group_index, position))
 
     def region_for_group(
         self, group_index: int, *, structure_index: int | None = None
@@ -710,6 +781,11 @@ class FoldingReview:
         point = self.for_group(group_index)
         if point is None:
             return None
+        return self._exchange_at(group_index, point)
+
+    def _exchange_at(
+        self, group_index: int, point: FoldingPosition
+    ) -> tuple[ExchangePlacement, ...]:
         atoms = self._hydrogens.get(group_index)
         placements = []
         for row in point.protection:
@@ -755,7 +831,6 @@ def _record_review(run, review):
     rows = env.rows
     placements = env.placements
     frames = env.series.frames
-    sources = (*review.protection, *review.phi, *review.folding_ddg)
     exchange = Counter()
     for row in rows:
         for match in review.exchange_for_group(row.group_index) or ():
@@ -819,7 +894,6 @@ def _record_review(run, review):
             "folding_ddg_issues": dict(
                 Counter(issue for row in review.folding_ddg for issue in row.issues)
             ),
-            "sources": [row.source for row in sources] if len(sources) <= 32 else None,
             "folded_fraction_sources_omitted": bool(env.folding),
         },
         structured=True,
@@ -859,39 +933,33 @@ def assess_folding_evidence(
     review and its operation record. Use safe form and source identifiers
     when recording. Raw sequences and measurement values stay in the review.
     """
-    if type(return_recorda) is not bool:
-        raise TypeError("return_recorda must be a bool")
-    provider = sys.modules.get("recorda")
-    if return_recorda:
-        from proteinmt._providers import recording
-
-        provider = recording()
-    call = getattr(provider, "call", None)
-    boundary = nullcontext()
-    if callable(call):
-        boundary = call(
-            "proteinmt.biophysics.assess_folding_evidence",
-            profile="folding_evidence",
-            return_recorda=return_recorda,
-            inputs={
-                "reference": reference.form_id
-                if isinstance(reference, ProteinForm)
-                else None,
-                "structure_form": structure_form.form_id
-                if isinstance(structure_form, ProteinForm)
-                else None,
-                "molecular_system": provider.Omitted(),
-            },
-            parameters={
-                "family_start": family_start,
-                "molecule_type": molecule_type,
-                "syntax": syntax,
-                "max_alignment_cells": max_alignment_cells,
-                "contacts_requested": contact_threshold is not None,
-            },
-            implementation={"package": "proteinmt", "method": "folding_evidence@1"},
-        )
-    with boundary as run:
+    with _operation(
+        "biophysics.assess_folding_evidence",
+        "folding_evidence",
+        return_recorda,
+        revision=2,
+        inputs=lambda: {
+            "reference": reference.form_id
+            if isinstance(reference, ProteinForm)
+            else None,
+            "structure_form": structure_form.form_id
+            if isinstance(structure_form, ProteinForm)
+            else None,
+            **_source_inputs(
+                ("protection", protection, Protection),
+                ("phi", phi, PhiObservation),
+                ("folding_ddg", folding_ddg, FoldingDDG),
+            ),
+        },
+        omit=("molecular_system",),
+        parameters={
+            "family_start": family_start,
+            "molecule_type": molecule_type,
+            "syntax": syntax,
+            "max_alignment_cells": max_alignment_cells,
+            "contacts_requested": contact_threshold is not None,
+        },
+    ) as run:
         result = _assess(
             molecular_system,
             reference,

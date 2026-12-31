@@ -275,9 +275,10 @@ and retains the original assessment. Multiple copies add no observations.
 | Function | Input and result |
 | --- | --- |
 | `pmt.variant.compare_forms` | Two `ProteinForm` records. Inspect `differences` and `unresolved` separately for sequence, background, processing and chemical state. |
-| `pmt.variant.compare_proteoforms` | The same two forms and an optional `max_alignment_cells` limit. Inspect `forms`, both position maps, `changes` and `issues`. |
+| `pmt.variant.compare_proteoforms` | Two forms, optional `features` and a `max_alignment_cells` limit. Inspect `forms`, both position maps, `changes`, `issues` and `feature_placements`. |
 | `pmt.variant.review_observation` | One form, a `Readout` and a `Reading` or `None`. Inspect the usable value and any issues. |
 | `pmt.variant.review_contrast` | Reference and alternate forms, readout, both readings and optionally a saved `Forecast`. Inspect `difference` and `agreement` independently. |
+| `pmt.variant.assess_variant_effects` | A reference, ordered alternates or comparisons, a common `Readout` and one `VariantObservation` per occurrence. Inspect `rows`, `observed` and `for_form(id)`. |
 
 Record a distinct identifier for each form. The reported difference
 is alternate minus reference for a matched endpoint. The [forms
@@ -285,7 +286,7 @@ lesson](cookbook/04_forms.md) illustrates missing and mismatched readings.
 
 ### Compare two proteoforms
 
-`compare_proteoforms(reference, alternate, *, max_alignment_cells=None)`
+`compare_proteoforms(reference, alternate, *, features=(), max_alignment_cells=None, return_recorda=False)`
 returns a `ProteoformComparison`. With two complete uppercase, ungapped
 sequences it uses MolSysMT's default scoring profile with penalized end
 gaps. Each direction retains the assignments shared by all optimal
@@ -304,6 +305,60 @@ Check `issues` before treating the changes as complete. An ambiguous
 repeat can leave other substitutions fully located. Processing and
 chemistry remain on `forms` even when all letters match. See
 [lesson 19](cookbook/19_proteoforms.md).
+
+Supply each `ProteoformFeature(form, source, kind, label, intervals=(), occupancy=None)`
+on the exact form that the source describes. Use `isoform`, `processing`
+or `modification`. Each interval is one alternative, in zero-based
+half-open sequence coordinates. Supply separate records for independent
+events. A modification can carry a reported fractional occupancy.
+
+Each `FeaturePlacement` identifies the source feature and interval, the
+other form and the counterpart position and pair status for each letter.
+An unlocalized assertion yields one entry with `interval=None`. A gap
+has no counterpart. A correspondence can be discontinuous or contain
+substitutions. Inspect `issues` even when indices are present. A unique
+sequence match cannot resolve competing experimental sites or transfer
+chemistry. [Lesson 37](cookbook/37_feature_sites.md) demonstrates both axes.
+
+### Review a series of variants
+
+`assess_variant_effects(reference, variants, *, readout, observations, return_recorda=False)`
+returns `VariantEffects`. Order and repeated occurrences matter. Pair
+each `ProteinForm` or previous `ProteoformComparison` with one
+`VariantObservation(reference_reading, alternate_reading, forecast=None, uncertainty=None, uncertainty_definition=None)`.
+Use `None` for a missing reading. Each comparison must have the exact
+requested reference. A reused form ID must have consistent declarations.
+An empty batch or unequal lengths are input errors.
+
+`Readout(assay, endpoint, conditions, scale)` specifies the complete
+dimensionless question. `rows` retains all occurrences and `observed`
+keeps usable differences, including zero. `for_form(form_id)` selects
+every occurrence of an alternate. Inspect each `VariantEffect` in order.
+
+- `observation` retains both readings and the original uncertainty of
+  the pair. `uncertainty_issues` distinguishes a missing error term from
+  an unknown definition. `difference` and `uncertainty` require compatible readings.
+  No uncertainty is inferred, propagated or used for a significance test.
+- `contrast.reference.issues` and `contrast.alternate.issues` explain missing
+  or incompatible values. `contrast.agreement` compares the point direction
+  with an archived forecast strictly earlier than the alternate reading.
+  `forecast_issues` on that contrast explains an ineligible prediction.
+- `substitution` requires a usable difference and a supplied comparison
+  with a complete map, one substitution and matching declared background,
+  processing and chemistry. Check `substitution_issues` and the independent
+  `comparison.features` before interpreting this sequence context. The
+  experiment still compares whole forms. No causal effect is estimated.
+
+[Lesson 38](cookbook/38_variant_effects.md) covers replicates and mismatch.
+For physical measurements use [property comparisons](#biophysics) or
+[folding energies](#folding-measurements-for-a-proteoform-pair).
+
+Both variant operations support keyword-only `return_recorda=True` for
+`(complete_result, operation_record)` with the optional `recording` extra.
+An active session can capture ordinary calls under `proteoform_comparison`
+and `variant_effects`. Use safe form, source and readout identifiers.
+The summaries omit raw observations and letters. See the
+[recording scope](../devguide/architecture.md#variant-review-records).
 
 ## Design
 
@@ -677,6 +732,27 @@ Reuse that projection in the following two lookups.
 
 The molecular lookup checks the original reference sequence. It makes
 no claim about the sample identity, chemical state or origin of coordinates.
+
+### Inspect a group and its region
+
+Use `report.inspect_group(group_index, structure_index=...)` on a
+`FoldingReview`. Select the original MolSysMT group, which is a residue
+in a protein. Specify the original structure index when there are multiple
+distinct frames. The `FoldingGroup` reuses the loaded review.
+
+- `site` preserves the selected group and correspondence status.
+  `region.coverage` concerns the selected overlap in this copy and frame.
+- `position` is the `FoldingPosition` for an identical pair. Its
+  `conservation`, `measured_phi` and `measured_ddg` keep distinct evidence.
+  `early_protection` and `native_protection` select individual residue or
+  atom records, including missing results. `interval_protection` retains
+  overlapping intervals in either phase. Check each record's result.
+- `exchange` contains the original proton placements on this group.
+  For a group without identical correspondence both `position` and
+  `exchange` are `None`. An empty exchange tuple means a matched position
+  has no supplied named proton. Regional records can belong to neighbors.
+
+Compare [three groups of one helix](cookbook/39_folding_group.md).
 
 ### Find the observations in a region
 

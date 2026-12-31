@@ -5,6 +5,15 @@ from math import isfinite
 _REVERSE_RELATION = {"=": "=", "<": ">", "<=": ">=", ">": "<", ">=": "<="}
 
 
+def _uncertainty_issues(record):
+    """Describe the reported uncertainty independently of measurement eligibility."""
+    if record.uncertainty is None:
+        return ("missing_uncertainty",)
+    if record.uncertainty_definition is None:
+        return ("unknown_uncertainty_definition",)
+    return ()
+
+
 def _scalar_quantity(value, unit, name):
     """Validate a reported scalar in the explicit unit required by the endpoint."""
     from proteinmt._providers import quantities
@@ -12,7 +21,7 @@ def _scalar_quantity(value, unit, name):
     puw = quantities()
     quantity = puw.ensure_quantity(
         value,
-        dimensionality=puw.get_dimensionality("1 " + unit),
+        dimensionality=puw.get_dimensionality(puw.quantity(1, unit)),
         to_unit=unit,
         standardized=False,
     )

@@ -236,6 +236,15 @@ The [source review](evidence/phi_exposure.md) records the difference
 between the two exposure conventions and the conditional CAfn2 numbering.
 An independent reader still needs to verify the source interpretation.
 
+**Group inspection · 31 December 2026.** [Lesson 39](../docs/cookbook/39_folding_group.md)
+uses `FoldingReview.inspect_group` to inspect a selected residue and
+its region on the original frame. Individual early and native records,
+overlapping intervals, family observations, Φ and ΔΔG remain distinct.
+Three groups share one helix and one observed position. One experimental
+form carries the Pfam excerpt and protection. A second carries a conditional
+thermal comparison. Verify the construct assignment independently before
+claiming sample equivalence. No essentiality score has been qualified.
+
 **Next independent review.** Give a scientist the sources and questions
 for [TC5b](evidence/tc5b_review.md), [apomyoglobin](evidence/apomyoglobin_review.md),
 [the two TC10b studies](evidence/tc10b_review.md),
@@ -434,11 +443,23 @@ versions of the three support libraries.
 
 ## Phase 4 · Variants and proteoforms
 
+**V1 and V3 · 31 December 2026.** [Lesson 37](../docs/cookbook/37_feature_sites.md)
+places supplied isoform, processing and modification reports on both
+sequence axes. Alternative source sites and ambiguous sequence mapping
+are independently visible. [Lesson 38](../docs/cookbook/38_variant_effects.md)
+uses `variant.assess_variant_effects` for an ordered series on one
+dimensionless readout. Explicit pairs preserve repeated forms, paired
+uncertainty, missing measurements, conditions and prior forecasts.
+A precomputed map can supply single-substitution context. The synthetic
+cases test interpretation. The next independent case needs documented
+sample identities, alternative localization evidence, assay definitions
+and paired uncertainties. V2 prediction remains a separate review.
+
 **Implemented subset · 29 December 2026.** The [V1 comparison](variants_and_proteoforms.md#compare-complete-sequences)
 now covers two complete declared sequences. [Lesson 19](../docs/cookbook/19_proteoforms.md)
 separates localized changes, unknown correspondence and chemical
-differences. Linking a reported processing event or modification to
-independent site evidence remains open.
+differences. This first comparison left the independent site evidence
+for the subsequent V1 delivery.
 
 **V1** requires two specified forms. Establish reference, processing,
 chemical state and correspondence using the owning tools. Exercise a
@@ -584,8 +605,9 @@ provide the following gates.
   sampling and folding with the archived sources. Resolve disagreements
   before treating the examples as usability evidence.
 - Qualify the installed package in the coordinated Linux turn and
-  reconcile membership with MolSysSuite. The [folding record](architecture.md#folding-review-record)
-  has source evidence. Repeat it against the installed provider.
+  reconcile membership with MolSysSuite. The [folding](architecture.md#folding-review-record)
+  and [variant records](architecture.md#variant-review-records) have source
+  evidence. Repeat the checks against the installed provider.
 - Review shared annotations and obtain development inventories before
   any family holdout. Run the fixed local V3 control and the eligible
   panel separately. Preserve checkpoint identity and missing labels.

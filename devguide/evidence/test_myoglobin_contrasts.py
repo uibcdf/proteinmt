@@ -93,6 +93,16 @@ def test_native_alignment_and_apo_observations_cannot_be_relabelled(loaded):
         "substitution",
     )
     assert review.for_group(121) is None
+    substitution = review.inspect_group(121)
+    assert substitution.site is site
+    assert substitution.position is substitution.exchange is None
+    observed = review.inspect_group(65)
+    assert observed.position.reference_position == 66
+    assert observed.position.measured_ddg == (review.folding_ddg[0],)
+    assert observed.position.conservation.column_index == 276
+    assert (
+        observed.position.early_protection == observed.position.native_protection == ()
+    )
     coverage = review.region_for_group(121).coverage
     assert coverage.selected_groups == (121,)
     assert coverage.identical_groups == coverage.family_groups == ()

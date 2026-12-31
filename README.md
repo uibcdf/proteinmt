@@ -63,6 +63,9 @@ replay the full studies from the checkout.
 | A family and a loaded protein | Which residues are conserved, where are they and which have comparable folding measurements? | [Inspect conservation and folding evidence](#inspect-conservation-and-folding-evidence) |
 | A folding measurement and a family profile | Which alignment column and which copies describe this position? | [Follow a measurement across copies](docs/cookbook/22_folding_context.md) |
 | Two studies with the same residue label | Which observations can I locate on one structure, and what depends on the experimental form? | [Inspect Val66 in myoglobin](docs/cookbook/23_myoglobin_contrasts.md) |
+| A reported modification or processing event | Which sites have an unambiguous counterpart on the other sequence? | [Trace an event between forms](docs/cookbook/37_feature_sites.md) |
+| Paired variant readings and archived forecasts | Which comparisons have a difference, uncertainty and an eligible forecast? | [Review a series of variants](docs/cookbook/38_variant_effects.md) |
+| A residue in a loaded helix | Which observations belong to that residue and which refer to its neighbors? | [Inspect a group and its region](docs/cookbook/39_folding_group.md) |
 | A loaded protein and folding experiments | Which regions contain the observed residues and how much of each region is aligned? | [Inspect regional evidence](docs/cookbook/24_folding_regions.md) |
 | A region with partial measurements | Which positions have individual results, interval coverage or family counts? | [Check coverage at Val66](docs/cookbook/25_regional_coverage.md) |
 | Reported folding Φ and an aligned family | How does the comparison change with exposure, sampling and the positions examined? | [Inspect TC10b and Pin1 WW](docs/cookbook/26_phi_conservation.md) |

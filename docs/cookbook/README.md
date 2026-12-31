@@ -44,6 +44,9 @@ when substituting your own inputs.
 | [34. Which evidence tests an early folding prediction?](34_early_archive.md) | Distinguish early labels from native protection | Benchmark30 and two archived score sets |
 | [35. Which claims survive a changed map or a missing product reading?](35_component_reviews.md) | Trace saved proposals and specimen identity | ModelMT example, 1TCD and PeptideMT literature review |
 | [36. Do the differences in a historical enzyme table agree?](36_enzyme_table.md) | Separate absent measurements from a printed zero | Sullivan et al., Table 1 |
+| [37. Where was a processing event or modification reported?](37_feature_sites.md) | Source localization and sequence ambiguity | Synthetic precursor and mature form |
+| [38. Which variant differences were observed?](38_variant_effects.md) | Paired uncertainty, repeated forms and earlier forecasts | Synthetic reading panel |
+| [39. What evidence belongs to one residue in a helix?](39_folding_group.md) | Individual observations and regional coverage | 1MBO, Pfam, early protection and two conditional thermal contrasts |
 
 ## Setup
 
@@ -110,7 +113,10 @@ Lesson 34 uses Biopython. Lesson 35 needs ModelMT and the PeptideMT
 source checkout including its example and review sheet. See the
 [input register](../../devguide/evidence/follow_up.md) for exact revisions.
 
-To check all thirty-six lessons in a prepared checkout, run the following
+Lesson 37 uses MolSysMT and Biopython. Lesson 38 uses the core package.
+Lesson 39 uses the molecular setup and the offline myoglobin inputs.
+
+To check all thirty-nine lessons in a prepared checkout, run the following
 tests. Each lesson starts with a fresh namespace and shares variables
 between its own cells. A separate check looks for direct calls to each
 public function in the Python cells. The command register covers the
@@ -166,6 +172,9 @@ Keep an independent answer key separate from the worked lessons.
 | B1, early folding | [34](34_early_archive.md), [source checks](../../devguide/evidence/follow_up.md#early-folding) | Reproduce the training population and the original binary labels before comparing ranks. |
 | D5, receiving evidence | [35](35_component_reviews.md), [component checks](../../devguide/evidence/follow_up.md#component-reviews) | Preserve the failed attempt and unaffected map. Withhold the missing product result. |
 | D1 and D4, source arithmetic | [36](36_enzyme_table.md), [source check](../../devguide/evidence/follow_up.md#historical-enzyme-table) | Preserve both reported and recomputed differences, including a discrepancy. |
+| V1, site evidence | [37](37_feature_sites.md), [reciprocal controls](../../devguide/evidence/test_variant_context.py) | A resolved sequence pair cannot choose between experimental alternatives. |
+| V3, supplied series | [38](38_variant_effects.md), [pairing checks](../../tests/test_variant_effects.py) | Separate a measured zero, unavailable contrast and disagreement with an earlier forecast. |
+| B1, B2 and F1, one group | [39](39_folding_group.md), [placement checks](../../devguide/evidence/test_myoglobin_contrasts.py) | Three selected members of one helix share one observed group. A second study has a different reference. |
 | B1 and B2, measured properties | [12](12_properties.md), [comparison controls](../../devguide/scientific_benchmarks.md#b2-property-and-variant-comparisons) | Name the blocking condition, preserve bounds under reversal and require a correlation before combining standard uncertainties. |
 | M1, F3, B1 and B2 together | [5](05_folding.md#test-whether-two-records-concern-the-same-change) | Keep one interval and two distinct perturbations across copies. |
 | E1 and E2, evidence changes | [6](06_evidence.md), [saved records](../../devguide/evidence/README.md) | Recover the same occurrences and revisit affected conclusions only. |

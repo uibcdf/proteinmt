@@ -290,6 +290,45 @@ def test_native_protection_is_independent_of_early_protection(report, inputs):
     assert replace(view, phi=(), folding_ddg=()).coverage.individual_groups == ()
 
 
+def test_group_inspection_keeps_resolution_copy_and_frame(report, inputs, monkeypatch):
+    from proteinmt import _providers
+
+    def unexpected():
+        pytest.fail("group inspection must reuse molecular placements")
+
+    monkeypatch.setattr(_providers, "molecular_tools", unexpected)
+    _, interval, phi, energy = inputs
+    native = replace(
+        interval,
+        source="native site",
+        phase="native",
+        first=5,
+        last=5,
+        time_window=None,
+        result="reported",
+    )
+    early = replace(native, source="early site", phase="early", result=None)
+    review = replace(report, protection=(interval, native, early))
+    for index in (5, 15):
+        group = review.inspect_group(index, structure_index=0)
+        assert group.site is review.environment.for_group(index)
+        assert group.region.anchor_site is group.site and group.exchange == ()
+        assert group.region.coverage.selected_groups == (index,)
+        point = group.position
+        assert point.conservation is None
+        assert point.reference_position == 5 and len(point.placements) == 2
+        assert point.early_protection == (early,) and point.native_protection == (
+            native,
+        )
+        assert point.interval_protection == (interval,)
+        assert point.measured_phi == (phi,) and point.measured_ddg == (energy,)
+        assert point.measured_phi[0].alternate != energy.forms.alternate
+    with pytest.raises(ValueError, match="selection"):
+        review.inspect_group(6)
+    with pytest.raises(TypeError, match="integer"):
+        review.inspect_group(True)
+
+
 def test_energy_coverage_keeps_reported_limits_and_excludes_predictions(report, inputs):
     _, _, _, energy = inputs
     view = replace(report.region_for_group(5), phi=(), protection=())
@@ -460,6 +499,9 @@ def test_unassessed_chain_retains_the_original_exposure_without_a_region():
     assert view.coverage.extent is None and view.coverage.issue == "unassessed_chain"
     assert view.coverage.selected_groups == ()
     assert view.anchor_site.status == "unassessed_molecular_chain"
+    unassessed = report.inspect_group(4)
+    assert unassessed.position is unassessed.exchange is None
+    assert unassessed.region.issue == "unassessed_chain"
     assert view.environment.anchor.sasa is not None
     assert view.environment.rows == view.sites == view.reference_positions == ()
 

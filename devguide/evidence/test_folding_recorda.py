@@ -36,7 +36,7 @@ else:
 try:
     assess_folding_evidence(None, APO_FORM, family_start=0, return_recorda=True)
 except ImportError as error:
-    assert "recorda" in str(error)
+    assert "recorda" in str(error) and "uibcdf" in str(error)
 else:
     raise AssertionError("expected missing provider")
 """
@@ -101,7 +101,7 @@ def test_session_and_private_record(case, tmp_path, monkeypatch):
     assert parent["inputs"]["reference"] == APO_FORM.form_id
     assert parent["outputs"]["placement"]["exchange_placements"] == {"missing_atom": 3}
     assert parent["outputs"]["evidence"]["form_differences"] == ["chemical_state"]
-    assert parent["outputs"]["evidence"]["sources"] == [
+    assert [parent["inputs"][f"protection_source_{i}"] for i in range(3)] == [
         p.source for p in native.protection
     ]
     assert APO_FORM.sequence not in view.to_json()
@@ -117,6 +117,7 @@ def test_policy_and_large_selection(case, tmp_path):
 
     for name, policy in (
         ("hidden", recorda.CapturePolicy(inputs=False, outputs=False)),
+        ("counts", recorda.CapturePolicy(inputs=False)),
         ("excluded", recorda.CapturePolicy(profiles=("unrelated",))),
         ("full", recorda.CapturePolicy()),
     ):
@@ -132,6 +133,9 @@ def test_policy_and_large_selection(case, tmp_path):
         elif name == "hidden":
             assert view.operation_id
             assert all(not op["inputs"] and not op["outputs"] for op in view.operations)
+        elif name == "counts":
+            assert view.operations[0]["outputs"]["evidence"]["protection"] == 3
+            assert all(row.source not in view.to_json() for row in result.protection)
         else:
             placement = view.operations[0]["outputs"]["placement"]
             assert placement["groups"] == 153 and placement["group_indices"] is None

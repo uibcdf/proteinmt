@@ -37,7 +37,8 @@ with TemporaryDirectory() as directory:
     assert facts["placement"]["pair_status"] == {"identical": 3}
     assert facts["placement"]["exchange_placements"] == {"missing_atom": 3}
     assert facts["evidence"]["form_differences"] == ["chemical_state"]
-    assert facts["evidence"]["sources"] == [p.source for p in review.protection]
+    sources = [parent["inputs"][f"protection_source_{i}"] for i in range(3)]
+    assert sources == [p.source for p in review.protection]
     assert any(
         op["name"] == "molsysmt.topology.get_invariant_sequence_pairs"
         and op["parent_id"] == saved.operation_id

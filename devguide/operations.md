@@ -187,11 +187,14 @@ existing physicochemical descriptors. LandscapeMT owns ensemble populations.
 | What effect is predicted (V2)? | `predict_variant_effects` with reference, variants, endpoint, conditions and method | Estimates with coverage and reasons to abstain. A reference mismatch must identify the affected occurrence. |
 
 **Available for V1.** [Compare two declared forms](../docs/api.md#compare-two-proteoforms)
-and inspect individual changes supported on both sequence axes.
-The [measurement review](../docs/api.md#variant) covers one named
-dimensionless readout at a time.
+and inspect changes supported on both sequence axes. Supply source
+assertions for isoforms, processing and modifications on their original
+forms. Check each alternative interval and the correspondence separately.
 
-**Available for V3.** [Review measured folding ΔΔG by pair](../docs/api.md#folding-measurements-for-a-proteoform-pair)
+**Available for V3.** [Inspect a series of paired readings](../docs/api.md#review-a-series-of-variants)
+with `variant.assess_variant_effects` for one named dimensionless readout.
+Preserve replicates, missing comparators and archived forecasts.
+[Review measured folding ΔΔG by pair](../docs/api.md#folding-measurements-for-a-proteoform-pair)
 with `biophysics.review_proteoform_ddg`. Follow an individual source,
 its uncertainty and the limits on assigning it to a substitution.
 

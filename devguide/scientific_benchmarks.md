@@ -286,6 +286,19 @@ answer and an undeclared input. The 1S3P example has no accuracy reference.
 
 ## Folding evidence on a loaded protein
 
+**Group and region · 31 December 2026.** [Lesson 39](../docs/cookbook/39_folding_group.md)
+uses the [1MBO inputs](evidence/myoglobin_contrasts.md) and
+[Pfam excerpt](evidence/myoglobin_family.md). Selected groups 64, 65
+and 66 are in one helix. Only 65 has an individual pulse record in
+the excerpt. The reference letters have counts 122/125, 22/124 and
+122/125 respectively. Neither neighbor inherits a pulse. A missing
+hydrogen retains the experimental assignment. The conditional thermal
+review maps group 65 to reference position 66 and withholds a position
+at group 121. The [two-copy control](evidence/test_folding_review.py)
+checks interval resolution and separate alternates for Φ and ΔΔG.
+The [two-frame control](evidence/test_ww_substitution.py) keeps the
+source measurement when the region assignment changes.
+
 **Acceptance case for [the joint review](implementation_plan.md#folding-and-stability-on-a-loaded-protein).**
 Start with a supplied reference, two molecular copies and a protection
 measurement covering reference positions 4–6. Positions are zero-based.
@@ -718,6 +731,15 @@ archives do not establish method generalization to an unseen family.
 
 ## V1 complete forms
 
+**31 December 2026.** The [source-site control](../docs/cookbook/37_feature_sites.md)
+places a precursor segment against a gap and retains two candidate
+intervals for one modification. Only one of the two has an invariant
+partner. Neither inherits a fraction of the occupancy. The
+[map tests](evidence/test_variant_context.py) also require a split
+counterpart, a budget limit, unresolved letters and reversed lookup.
+These invented assertions test correspondence, with no independent
+evidence of chemistry or processing.
+
 **Executed control · 29 December 2026.** [Lesson 19](../docs/cookbook/19_proteoforms.md)
 locates a deletion on two complete axes and checks its inverse.
 An ambiguous repeat leaves one independently supported substitution.
@@ -728,6 +750,26 @@ difference in the first pair and exactly one substitution at position
 10 in the second. No structural placement follows from these maps alone.
 
 ## V3 observed effects
+
+**31 December 2026.** [Lesson 38](../docs/cookbook/38_variant_effects.md)
+preserves four occurrences and two usable differences, +2 and 0.
+The paired standard error of 0.4 belongs to the first observation.
+The earlier direction disagrees. A same-day forecast leaves the same
+measurement and no eligible direction. [Batch checks](../tests/test_variant_effects.py)
+retain both readings when context differs and prevent a mismatched
+reference map from entering a series. [Molecular controls](evidence/test_variant_context.py)
+recover the same form difference for a complete map, an unevaluated map
+and no map. Only the first supplies a unique substitution.
+
+**Energy regression.** With PyUnitWizard `0185077ff7654830a2f58be71b4d999e76f034a1`
+in a fresh process, first using `puw.context(default_form="pint",
+standard_units=["kcal/mol", "nm", "ps"])` and then asking for
+`puw.get_dimensionality("1 kJ/mol")` raised `KeyError("string")` after
+context exit. Five isolated energy checks failed. Asking PyUnitWizard for
+the dimensionality of `puw.quantity(1, unit)` preserves the explicit unit
+and the caller's standards. The [fresh-process regression](../tests/test_proteoform_ddg.py)
+recovers 4.184 kJ/mol for 1 kcal/mol both inside and after the context.
+The underlying string introspection remains a provider issue.
 
 Check [folded fractions](biophysical_properties.md#review-observed-folding-changes)
 with a measured zero, missing reading and a change of conditions.

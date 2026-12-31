@@ -169,6 +169,28 @@ python -B -m pytest --receptor=llm -p no:cacheprovider \
   'devguide/evidence/test_checkout_lessons.py::test_checkout_lesson[36_enzyme_table.md]'
 ```
 
+**Variant and group follow-up · 31 December 2026.** The same Linux source
+setup passed a separate selection of 181 checks. Counts overlap the
+earlier selection. [Lessons 37–39](../../docs/cookbook/README.md#benchmark-register)
+use synthetic observations and the existing myoglobin sources.
+The [recording review](../architecture.md#variant-review-records)
+identifies the covered operations and input policy. Reproduce this
+selection with Bash from the project root.
+
+```bash
+python -B -m pytest --receptor=llm -p no:cacheprovider \
+  tests/test_{proteoform_ddg,proteoforms,variant_effects,folding_forms,properties,public_api,cookbook}.py \
+  devguide/evidence/test_{variant_context,proteoform_maps,proteoform_measurements,form_review,folding_review,apomyoglobin,myoglobin_contrasts,ww_substitution,folding_recorda}.py \
+  devguide/evidence/test_checkout_lessons.py::test_every_study_command_has_a_course_lesson \
+  'devguide/evidence/test_checkout_lessons.py::test_checkout_lesson[19_proteoforms.md]' \
+  'devguide/evidence/test_checkout_lessons.py::test_checkout_lesson[21_proteoform_ddg.md]' \
+  'devguide/evidence/test_checkout_lessons.py::test_checkout_lesson[22_folding_context.md]' \
+  'devguide/evidence/test_checkout_lessons.py::test_checkout_lesson[23_myoglobin_contrasts.md]' \
+  'devguide/evidence/test_checkout_lessons.py::test_checkout_lesson[32_folding_record.md]' \
+  'devguide/evidence/test_checkout_lessons.py::test_checkout_lesson[37_feature_sites.md]' \
+  'devguide/evidence/test_checkout_lessons.py::test_checkout_lesson[39_folding_group.md]'
+```
+
 Check the [package workflow](../../.github/workflows/ci.yml) in an
 isolated environment during an [operator-confirmed Ixtlilton turn](https://git.uibcdf.org/MolI/MolI-Infraestructura/src/branch/main/operations/ixtlilton-local-ci.md).
 Use the operator's transient service and agreed wall time. First check
@@ -214,5 +236,6 @@ evidence from the reviewed `pyproject.toml`.
 
 Recorda is an optional MolI provider outside the registered member graph.
 The [Recorda inventory](https://git.uibcdf.org/MolI/MolSysSuite/src/branch/main/devguide/recorda_reviews.toml)
-still says deferred. The owner can review the folding operation for
-source status when the new revision and central evidence are available.
+still says deferred at the checked central revision. Review the folding,
+proteoform and paired-observation operations together for source status
+once the component revision and central evidence are available.

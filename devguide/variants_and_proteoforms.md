@@ -1,6 +1,6 @@
 # Variants, constructs and proteoforms
 
-**Proposed scope.** Describe the difference between a supplied reference
+**Scope.** Describe the difference between a supplied reference
 and a specified form before interpreting any predicted effect. Preserve
 the biological question when the coordinate model lacks part of the protein.
 
@@ -51,6 +51,23 @@ also check reversal, ambiguous symbols and the cell limit. The
 without loading a molecular provider. A changed chemical state supplies
 no modification position by itself.
 
+### Reported sites on either form
+
+**31 December 2026.** [Lesson 37](../docs/cookbook/37_feature_sites.md)
+traces a processing interval, two alternative sites for a single
+modification and an unlocalized isoform report. `ProteoformFeature` binds
+the original source, label and alternatives to an exact `ProteinForm`.
+One record per independent event preserves occupancy at the event level.
+Each `FeaturePlacement` follows the reciprocal map in the appropriate
+direction. A gap in an aligned sequence, missing coordinates, a missing
+source site and an unevaluated map have different meanings.
+
+This is a comparison of supplied evidence. Source retrieval remains in
+Sabueso. The operation cannot verify an isoform relationship, identify a
+chemical modification, transfer occupancy, or reconcile a contradiction
+between an assertion and the declared form. Verify the exact sequence,
+sample and experimental localization before inferring an event.
+
 ## Observed and predicted effects
 
 A sequence difference, a measured effect and a predicted effect can all
@@ -68,6 +85,17 @@ connects V1 with V3 for a reported equilibrium ΔΔG. The
 keeps the uncertainty with each ordered pair. The TC10b control shows
 why a fully mapped sequence difference may still leave the measured
 form comparison unresolved.
+
+**Series of matched readings · 31 December 2026.** [Lesson 38](../docs/cookbook/38_variant_effects.md)
+uses `pmt.variant.assess_variant_effects` with the whole question in one
+`Readout`. One explicit pair per occurrence avoids guessing which control
+goes with a replicate. Rows retain both source readings, the archived
+direction, reported paired uncertainty and the reason when a comparison
+is unavailable. A supplied complete `ProteoformComparison` can locate a
+single substitution. Its scope is the four declared form fields and the
+reciprocal sequence maps. Review all independent site evidence separately.
+This operation accepts dimensionless observations. Use the separate
+physical operations for quantities and censored energies.
 
 **Illustrative review.** A parent and a variant have matched readings
 of 10 and 12 on a declared scale. The observed difference is +2 under

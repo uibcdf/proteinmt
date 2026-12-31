@@ -102,8 +102,13 @@ def test_one_contrast_survives_both_local_assignments(review):
     assert point.predicted_ddg == ()
     assert copy.site.environment.requested == 2
     assert copy.site.environment.regions.counts == {"C": 1, "E": 1}
+    with pytest.raises(ValueError, match="structure_index"):
+        review.inspect_group(12)
     for frame, assignment in [(0, "C"), (1, "E")]:
-        region = review.region_for_group(12, structure_index=frame)
+        inspected = review.inspect_group(12, structure_index=frame)
+        assert inspected.site is copy.site
+        assert inspected.position.measured_ddg == (row,)
+        region = inspected.region
         assert region.region.assignment == assignment
         assert region.folding_ddg == (row,)
         assert region.groups_for(row) == (12,)

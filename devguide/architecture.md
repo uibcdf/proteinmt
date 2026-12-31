@@ -129,7 +129,7 @@ need to explain under the caller's policy.
 
 For [regional folding evidence](../docs/api.md#inspect-all-regions-or-follow-a-source-record),
 `assess_folding_evidence` owns the molecular review. Its result methods
-`region_for_group`, `regions_for_structure` and `regions_for_record`
+`inspect_group`, `region_for_group`, `regions_for_structure` and `regions_for_record`
 retrieve existing placements by group, frame or source identity. The
 selection and original correspondence already determine the overlap.
 Treat these as accessors. Revisit this decision if a lookup starts
@@ -148,14 +148,13 @@ limit, units, actual comparison order, conditions, outcome and exclusion
 reason. Link supplied attempt identifiers under the caller's policy.
 The underlying property comparison retains its own measurement scope.
 
-**Initial coverage.** Inspection of the six public namespaces on CPython
-3.14.10 found 22 functions and zero `return_recorda` parameters.
-The package has no Recorda integration. The ordinary paths are exercised
+**Initial coverage.** The original inspection of the six public namespaces
+on CPython 3.14.10 found 22 functions and zero `return_recorda` parameters.
+The package then had no Recorda integration. The ordinary paths are exercised
 by the [API checks](../tests/test_public_api.py) and [regional controls](evidence/test_tc5b_exchange.py).
-An actual session, journal inspection and policy filtering remain open.
-At the first integration, check one real decision with ordinary and
+The first integration called for checking one real decision with ordinary and
 explicit returns, nested child identities, an excluded group, bounded
-data and a partial outcome. Reopen the saved operation to verify the
+data and a partial outcome. Reopen each saved operation to verify the
 executed scope, sources and reasons. The [central inventory](https://git.uibcdf.org/MolI/MolSysSuite/src/branch/main/devguide/recorda_reviews.toml)
 needs a reference to this review once its revision is available to
 MolSysSuite.
@@ -193,5 +192,51 @@ three missing atoms and a chemical-state difference. An excluded
 profile, suppressed inputs and outputs, 153 selected groups, an
 absent provider and a failure with the original exception were checked.
 Temporary journals were removed. See the [source checks](evidence/follow_up.md#validation-scope).
-The remaining families retain the review decisions above. Revisit when
-another operation makes an independent choice or the provider changes.
+
+**Source identifier correction · 31 December 2026.** The first summary
+put source identifiers in the output. With `folding_evidence@2`, indexed
+source identifiers belong to inputs. Suppressing inputs while keeping
+counts now omits these identifiers. Lists and tuples of up to 32 records
+across protection, Φ and ΔΔG are supported. For other iterables or larger
+selections `sources_omitted` prevents a second read of the input.
+[Lesson 32](../docs/cookbook/32_folding_record.md) reads the revised fields.
+
+### Variant review records
+
+**31 December 2026 · source check.** Of 23 public functions, three
+offer `return_recorda`. In addition to the folding review above,
+`variant.compare_proteoforms` records the ordered forms, effective map
+method and budget, sequence lengths, change counts and placement issues
+under `proteoform_comparison@1`. The two MolSysMT maps keep their own
+operation identities. `variant.assess_variant_effects` records the common
+dimensionless readout, occurrence counts, available comparisons, paired
+uncertainties, disagreements and reasons for exclusions under
+`variant_effects@1`. Supplying a comparison reuses the original map.
+Reading a saved direction runs no prediction method.
+
+Use safe readout and source identifiers. Inputs can include up to 32
+feature sources or 12 paired occurrences with five fields per occurrence
+for form, sources and forecast revision. One-shot iterators and larger
+inputs use `sources_omitted`. Raw letters, labels, occupancies, readings
+and uncertainty magnitudes stay in the native results. The input and
+output filters act independently. The [session tests](evidence/test_variant_context.py)
+reopened ordinary nested and private calls, checked exact child counts,
+partial and failed outcomes, policy exclusions and an iterator consumed once.
+Run with the source pins above and Pytest Receptor 1.2.2.
+
+```bash
+python -B -m pytest --receptor=llm -p no:cacheprovider \
+  devguide/evidence/test_variant_context.py devguide/evidence/test_folding_recorda.py \
+  'devguide/evidence/test_checkout_lessons.py::test_checkout_lesson[32_folding_record.md]'
+```
+
+Fourteen checks passed on Linux with CPython 3.14.10. ArgDigest
+normalizes the ordered public requests. DepDigest resolves optional
+providers at use, including Recorda 0.3.3 on the uibcdf channel.
+These new controls have no new physical units, remote requests,
+scientific engines or diagnostic event types. Existing argument
+exceptions and per-observation limitations remain inspectable.
+PyUnitWizard continues to own the energy conversions. Standalone form
+and contrast helpers, other scientific operations and installed
+qualification remain outside these three checks. Revisit at the next
+independent operation, provider change or installed package review.

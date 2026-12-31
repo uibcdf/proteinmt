@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 from proteinmt._display import _summary
 from proteinmt._folding_evidence import FoldingDDG
+from proteinmt._measurements import _uncertainty_issues
 from proteinmt.biophysics._folding_review import FoldingReview
 from proteinmt.biophysics._positions import CopyPosition
 from proteinmt.family import FamilyPosition, FamilySite
@@ -36,11 +37,7 @@ class ProteoformDDGEntry:
     @property
     def uncertainty_issues(self) -> tuple[str, ...]:
         """Describe missing uncertainty information independently of the value."""
-        if self.record.uncertainty is None:
-            return ("missing_uncertainty",)
-        if self.record.uncertainty_definition is None:
-            return ("unknown_uncertainty_definition",)
-        return ()
+        return _uncertainty_issues(self.record)
 
 
 @dataclass(frozen=True, slots=True)
@@ -136,15 +133,12 @@ def _entry(comparison, record, states, conditions):
 
     # An incomplete alignment limits localization only. Conversely, a single
     # surviving change in a partial map need not be the only difference.
-    issues.extend(forms.sequence_only_issues)
+    issues.extend(comparison.substitution_issues)
     issues.extend(record.issues)
-    issues.extend(comparison.issues)
     change = None
     if not issues:
         changes = comparison.changes
-        if len(changes) != 1 or changes[0].kind != "substitution":
-            issues.append("no_single_substitution")
-        elif record.reference_position != changes[0].reference_span[0]:
+        if record.reference_position != changes[0].reference_span[0]:
             issues.append("different_position")
         elif record.value is None or record.relation is None:
             issues.append("incomplete_record")

@@ -8,6 +8,12 @@ supplies runnable examples. This document also records future questions.
 
 ## Public API audit
 
+**31 December 2026.** The package now exposes 23 functions across the
+same six namespaces. A [series of observations](../docs/cookbook/38_variant_effects.md)
+uses ordered pairs. [Source sites](../docs/cookbook/37_feature_sites.md)
+and [molecular group inspection](../docs/cookbook/39_folding_group.md)
+extend existing operations. Independent usability review remains open.
+
 **Follow-up · 29 December 2026.** The [six-namespace review](notebook_review.md)
 tracks 78 calls across all 22 functions and follows one measurement into
 its supporting records. Ten additional IPython summaries expose form
@@ -427,15 +433,21 @@ copy covers a fragment, report that scope before comparing the two.
 See the [sequence control](scientific_benchmarks.md#single-sequence-profile).
 
 **Two distinct questions about a variant.** Use the same reference, endpoint
-and conditions. Preserve the original readings, the forecast and any
-disagreement. Each operation can stand alone.
+and conditions. The observation call is available. A `Readout` groups
+assay, endpoint, conditions and scale. Supply one `VariantObservation`
+per occurrence, including any archived forecast. A separate prediction
+operation remains proposed.
 
 ```python
 observed = pmt.variant.assess_variant_effects(
-    reference, variants, observations=readings, endpoint=endpoint, conditions=context
+    reference, variants, observations=pairs, readout=readout
 )
 predicted = pmt.variant.predict_variant_effects(
-    reference, variants, endpoint=endpoint, conditions=context, engine=method
+    reference,
+    variants,
+    endpoint=readout.endpoint,
+    conditions=readout.conditions,
+    engine=method,
 )
 ```
 
