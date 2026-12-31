@@ -4,6 +4,25 @@ from numbers import Integral
 
 from argdigest import arg_digest
 
+from proteinmt.characterization._environment_series import EnvironmentSeries
+from proteinmt.characterization._reports import EnvironmentReport
+
+
+def _environment(value, context):
+    if isinstance(value, EnvironmentReport):
+        return EnvironmentSeries((value,), value.contact_threshold)
+    if not isinstance(value, EnvironmentSeries):
+        raise TypeError("expected an EnvironmentReport or EnvironmentSeries")
+    return value
+
+
+@arg_digest.map(
+    argument_digestion=False,
+    environment={"kind": "proteinmt", "rules": [_environment]},
+)
+def summary_request(environment):
+    return environment
+
 
 def _molecule_type(value, context):
     if value not in ("protein", "peptide"):

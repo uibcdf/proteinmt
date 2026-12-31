@@ -21,6 +21,7 @@ Keep the deposited `group_id` as a label.
 | --- | --- |
 | `pmt.characterization.get_structural_regions` | One system. Inspect `regions`, `requested_positions` and `backbone`. Regions retain their full extent, overlap and boundary evidence. |
 | `pmt.characterization.get_residue_environment` | One system. Inspect `rows` for exposure and coverage, and set `contact_threshold="4 angstroms"` to include neighbors. |
+| `pmt.characterization.summarize_structure` | An existing environment report or series. Inspect [counts by chain and changes within a state](#summarize-an-existing-environment). |
 | `pmt.characterization.compare_structural_regions` | Query and reference systems. Choose one chain per side. `for_group(i)` distinguishes changes of assignment, extent and unresolved correspondence. |
 | `pmt.characterization.compare_residue_environments` | Query and reference systems, `selection` and a length threshold. Compare contacts and exposure. Set `with_distances=True` for pair distances. |
 | `pmt.characterization.compare_assignments` | An existing region report and a `PositionEvidence` from a MolSysMT correspondence report. Supply `reference_report` for a second system. Inspect matching, differing and unpaired groups. |
@@ -35,6 +36,35 @@ unweighted summary over distinct indices. For either comparison, the
 first system is the query. Each system has its own chain and structure
 indices. Either single-frame argument set to `None` selects frame 0
 on that side, even when both systems are the same object.
+
+### Summarize an existing environment
+
+`summarize_structure(environment, *, return_recorda=False)` reuses the
+measurements from `get_residue_environment`. The result preserves
+`series.frames` in request order. Its own `frames` count each loaded
+structure index once. Duplicate requests with inconsistent chemical
+states raise an error. Use `frame = summary.for_structure(i)` and
+inspect `frame.report` for all requested rows, `frame.excluded_groups`
+for non-amino acids and `frame.residues` for distinct selected amino
+acids. `frame.for_chain(k)` restricts the same summary to a loaded
+chain index. `None` selects residues with no assigned chain.
+
+| Read on a residue summary | Interpretation |
+| --- | --- |
+| `assignments` and `supported` | Original labels and the subset supported by chain order. |
+| `coverage` and `fraction("H")` | Supported residues over selected amino acids, then helical residues over supported residues. An empty denominator gives `None`. The other classes are `E` and `C`. |
+| `regions`, `clipped` and `unbounded` | Each intersected run once, runs extending outside the selection and runs with uncertain limits. A run can belong to both subsets. |
+| `region_issues`, `heavy_atom_issues`, `sasa_issues` and `contact_issues` | Reasons keyed by original group index. A contact calculation can be unrequested. A measured zero remains a value. |
+
+Use `summary.for_state(k)` for groups with `selection_changes` or
+`incomplete_support` across the selected frames of one chemical state.
+Compare `class_changes` with `repeated_support`, the groups supported
+in at least two frames. Compare `extent_changes` with `repeated_bounds`,
+which requires two bounded runs of the same class at that group.
+`summary.for_group(i, chemical_state_index=k)` returns the regional
+observations underlying the comparison. See [181L](cookbook/51_structure_summary.md)
+and [Trp-Cage](cookbook/52_frame_changes.md). The optional Recorda
+profile is `structure_summary`.
 
 ### Look up one residue
 
@@ -91,6 +121,9 @@ selection raises `ValueError`. Boolean and noninteger indices raise
 | `pmt.family.review_family_partition` | Check a [supplied inventory](#check-a-family-partition) for shared annotations, indirect links, missing assignments and exact sequence repeats. |
 | `pmt.family.compare_conservation_profiles` | Two profiles sharing the ungapped reference. Inspect changed frequencies and contributing source positions. |
 | `pmt.family.project_family_environment` | A loaded system and a profile, or `None` with `reference_sequence`. Inspect `placements` and `for_group(i)`. Only identical matches receive column values. |
+| `pmt.family.review_deposited_sequence` | Match a MolSysMT declaration to the [existing copies and sequence](#read-the-deposited-numbering). |
+| `pmt.family.review_coordinate_evidence` | Read [supplied coordinate records](#inspect-the-origin-of-coordinates) by structure, copy, interval or region. |
+| `pmt.family.compare_coordinate_evidence` | Inspect source changes on the same projection and system revision. |
 | `pmt.family.assess_domain_architecture` | A `pmt.variant.ProteinForm` and supplied `DomainMatch` records. Inspect `assessments`, `ordered`, `coverage`, `for_family(id)`, `for_position(i)` or `for_group(environment, group_index)`. |
 
 Each column index and ungapped reference position starts at zero.
@@ -104,6 +137,69 @@ position within each ungapped occurrence. Gaps return `None` and
 unresolved letters retain their place. When comparing alignments,
 `review.changed_occurrences(position)` reports changed contributors
 even when the letter counts agree.
+
+### Read the deposited numbering
+
+`review_deposited_sequence(environment, declaration, *, source, reference_start=None, return_recorda=False)`
+uses a `FamilyEnvironment` with or without family data. Pass the
+`molsysmt.deposited_sequence@1` result of
+`msm.topology.get_deposited_sequence(original_document)`. Identify the
+document in `source`. MolSysMT reads the document, converts the monomers
+and supplies the molecular correspondence. The comparison requires the
+exact loaded chain ID and the full reference sequence. To check an
+explicit contiguous fragment, supply its zero-based `reference_start`.
+This offset is independent of `family_start`. Check that both documents
+use the same chain identifiers. PDBx may use a label asym ID where a
+PDB file uses an author chain ID. An ID match alone cannot establish
+which copy a depositor intended. A conversion to one-letter codes also
+cannot establish the chemical identity of a modified residue.
+
+Use `for_chain(k).issue` for unavailable IDs, absent declarations,
+unresolved monomers and sequence discrepancies. An affected copy retains
+any declared rows without assigning them to the reference. Duplicate
+loaded IDs are ambiguous and raise an error. `for_position(i)` returns
+one row or `None` per copy in placement order. `for_group(g)` follows
+a selected identical pair. Each row separates `deposit_index`,
+`reference_position`, `group_index` and three file identifiers.
+`for_chain(k).for_label("9", numbering="author", insertion_code=None)`
+returns all exact matches without an insertion code. Pass the code to
+select an insertion. `numbering="pdb"` uses PDB numbering, while
+`"label"` addresses the label sequence ID without an insertion code.
+See [two different numbering schemes](cookbook/53_deposit_numbers.md).
+
+### Inspect the origin of coordinates
+
+`review_coordinate_evidence(environment, *, system_id, records=(), return_recorda=False)`
+uses the same kind of environment. Supply an identifier for the exact
+loaded revision, including any preparation. Each `CoordinateRecord`
+requires that `system_id`, a `source` identifier, `structure_index`,
+`chain_index`, `reference_position`, `group_index` and `origin` as
+keywords. All indices start at zero. An `observed` or `reconstructed`
+claim requires an identical pair. An `unavailable` claim requires an
+explicit gap and `group_index=None`. A source may report a position
+only once per structure and chain. Unreported origins stay `unknown`,
+including gaps. Disagreements remain `conflicting`. Keep the original
+documents to verify the claims and the extent of atom coverage.
+
+Pass `structure_index` for multiple distinct structures. `for_position(i)`
+reads one position per copy. `for_group(g)` reads a selected identical
+pair or returns `None` for a selected unpaired residue. Use
+`for_chain(k, start=i, stop=j)` for a half-open interval of the full
+reference, or omit both bounds for the complete copy. The coverage
+reports `counts` across all those positions and `selected_counts` for
+the selected overlap. `region_for_group(g)` follows the structural run
+in path order, lists `unmapped_groups` separately and retains the
+original `RegionEnvironment` in `environment`. Use `region` for the
+run and `issue` for the reason when it is unresolved.
+
+`compare_coordinate_evidence(before, after, *, return_recorda=False)`
+requires the same environment object and system ID. `changes` keeps
+additions, revisions and withdrawals in structure, chain and position
+order. Reordering the records has no effect. `origin_changes` is the
+subset whose reported origin changed. See the [correction exercise](cookbook/54_coordinate_history.md).
+The three family operations above support `return_recorda=True` for
+`(result, operation_record)` under the profiles `deposited_sequence`,
+`coordinate_evidence` and `coordinate_revision` respectively.
 
 ### Check a family partition
 
@@ -957,6 +1053,13 @@ distinct frames. The `FoldingGroup` reuses the loaded review.
 Compare [three groups of one helix](cookbook/39_folding_group.md).
 
 ### Find the observations in a region
+
+For a protection measurement, create a coordinate review from
+`review.environment`. Pass the original protection record to
+`review.coordinates_for_protection(record, history, structure_index=i)`.
+It returns one coordinate coverage per copy across the inclusive
+measurement interval, including unselected positions. The record retains
+its experimental resolution and specimen. See the [Val66 example](cookbook/55_protection_context.md).
 
 Use `review.region_for_group(i, structure_index=j)` on the
 `FoldingReview` returned by `assess_folding_evidence`. The same frame

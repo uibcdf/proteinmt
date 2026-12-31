@@ -71,6 +71,15 @@ A verified biological terminus, the independent region
 answer key and the [user review](validation.md#does-the-operation-help-a-scientist)
 remain open. Check C1 without a family, database or viewer.
 
+**31 December 2026 · selection and state.** Require the
+[chain summary](../docs/cookbook/51_structure_summary.md) to preserve
+the two H labels on the incomplete 181L input and leave their
+conditional fraction undefined. Repeating the first Trp-Cage model
+cannot create a second independent reading. Check assignment and
+extent separately in the [fixed and moving selections](../docs/cookbook/52_frame_changes.md).
+The [synthetic controls](../tests/test_structure_summary.py) also
+withhold comparisons across states and through an uncertain end.
+
 ## M1 molecular correspondence
 
 **Proposed.** Use [two copies](reference_use_cases.md#one-protein-and-its-regions)
@@ -108,8 +117,19 @@ repeat, a mapping budget limit and unchanged topology, coordinates and
 box. A [single-row control](evidence/family_profile.md#family-and-structure-controls)
 maps a gapped reference to both copies. The [Pfam control](evidence/tim_family.md#compare-the-maps-to-the-deposit)
 compares all 244 pairs on each copy with expected chain IDs and residue
-labels from the deposit. Coordinate origins, a wider state check and
-independent review remain outstanding.
+labels from the deposit. That control left coordinate origins, a wider
+state check and independent review outstanding.
+
+**31 December 2026 · five coordinate records.** The [new controls](evidence/structural_evidence.md)
+check both 1TCD copies against separate PDB records and a BinaryCIF
+scheme. Require 497 identical placements and one gap, but only four
+positive coordinate records and one documented absence in the supplied
+excerpt. Withhold the five records and require 498 unknown origins.
+Test source conflicts and corrections on the same projection. Check
+group and chain indices, coordinates, box and structure-associated
+chemical state before and after review. Require a documented preparation
+history for a real reconstruction. The conflict in the
+[exercise](../docs/cookbook/54_coordinate_history.md) is fictional.
 
 ## F1 family projection
 

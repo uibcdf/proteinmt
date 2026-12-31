@@ -33,10 +33,14 @@ def _check_position(position, sequence):
 
 
 def _check_interval(source, start, stop):
+    _check_sequence_interval(source.sequence, start, stop)
+
+
+def _check_sequence_interval(sequence, start, stop):
     for bound in (start, stop):
         if isinstance(bound, bool) or not isinstance(bound, Integral):
             raise TypeError("expected integer interval boundaries")
-    if not 0 <= start < stop <= len(source.sequence):
+    if not 0 <= start < stop <= len(sequence):
         raise ValueError("expected a nonempty interval within the source sequence")
 
 

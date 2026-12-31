@@ -7,6 +7,17 @@ A useful result answers a protein question directly in Python. The
 The [capability map](scientific_capabilities.md) connects the nine phases
 to the [seven proposed scientific areas](operations.md).
 
+## What supports a statement about this structure?
+
+**31 December 2026.** The [structural milestones](implementation_plan.md#ten-milestones-for-structural-evidence)
+start with a loaded system. Inspect the [selected residues and model
+differences](../docs/cookbook/51_structure_summary.md) before introducing
+a sequence. For an existing molecular correspondence, check the
+[deposit and coordinate history](evidence/structural_evidence.md).
+Keep experimental scope separate when locating [one amide probe](../docs/cookbook/55_protection_context.md).
+The next scientific review needs a documented reconstruction, a verified
+biological boundary and a first pass by an independent reader.
+
 ## Which positions support a comparison?
 
 **31 December 2026.** The [ten follow-up milestones](implementation_plan.md#ten-follow-up-milestones-for-position-evidence)

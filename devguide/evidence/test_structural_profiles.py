@@ -75,6 +75,12 @@ def test_moving_selection_preserves_frame_absences_and_does_not_expand_scores(mo
         view.region_for_group(4)
     with pytest.raises(ValueError, match="selection"):
         view.region_for_group(4, structure_index=1)
+    history = pmt.family.review_coordinate_evidence(moving, system_id="Trp-Cage")
+    assert history.for_position(4, structure_index=0)[0].selected
+    assert not history.for_position(4, structure_index=1)[0].selected
+    assert history.region_for_group(4, structure_index=0).counts == {"unknown": 7}
+    with pytest.raises(ValueError, match="selection"):
+        history.for_group(4, structure_index=1)
 
 
 @pytest.mark.parametrize(
@@ -83,9 +89,8 @@ def test_moving_selection_preserves_frame_absences_and_does_not_expand_scores(mo
 def test_unresolved_pair_never_contributes_even_inside_a_region(models, symbol, reason):
     system, original = models
     sequence = original[:4] + symbol + original[5:]
-    view = b.project_position_profiles(
-        place(system, sequence, [4, 5]), comparison(sequence)
-    )
+    placed = place(system, sequence, [4, 5])
+    view = b.project_position_profiles(placed, comparison(sequence))
     assert view.for_group(4).site.status == reason
     assert view.for_group(4).support is None
     assert view.for_position(4).shared is True
@@ -94,6 +99,12 @@ def test_unresolved_pair_never_contributes_even_inside_a_region(models, symbol, 
     assert context.support[context.environment.region.groups.index(4)] is None
     assert 4 not in context.coverage.positions
     assert context.selected_coverage.shared_positions == (5,)
+    history = pmt.family.review_coordinate_evidence(placed, system_id="Trp-Cage")
+    assert history.for_group(4) is None and history.for_position(4)[0].status == reason
+    region = history.region_for_group(5)
+    assert region.unmapped_groups == (4,)
+    assert region.selected_counts == {"unknown": 1}
+    assert len(region.rows) + 1 == len(region.region.groups)
 
 
 def test_unevaluated_map_and_empty_selection_do_not_delete_source_positions(models):

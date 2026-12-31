@@ -7,6 +7,39 @@ answer and a test that can disprove it. The phase numbers and identifiers
 are planning references. Follow the [reporting protocol](reporting_protocol.md)
 for independently closable work.
 
+## Ten milestones for structural evidence
+
+**31 December 2026 · experimental API.** The next open question after
+[position evidence](#ten-follow-up-milestones-for-position-evidence)
+was which residues and coordinates actually support a statement about
+a loaded protein. The [phase 1 checks](#phase-1--molecular-integration-and-characterization)
+and the [M1 benchmark](scientific_benchmarks.md#m1-molecular-correspondence)
+provide the acceptance criteria. The following implementations have
+[source controls](evidence/structural_evidence.md). Each can be exercised
+without a database query, viewer or predictor.
+
+| Milestone | Implemented answer | Control |
+| --- | --- | --- |
+| 1. C1, composition | Count distinct selected amino acids by frame and chain. Retain input order, duplicates and excluded groups for inspection. | [A water and a repeated residue](../docs/cookbook/51_structure_summary.md) |
+| 2. C1, region limits | Distinguish a run clipped by the selection from one whose physical extent is uncertain. | [Open end](../tests/test_structure_summary.py) |
+| 3. C1, measurement coverage | Compare raw assignments with supported counts and inspect reasons for missing areas, atoms and contacts. | [Two 181L inputs](../docs/cookbook/51_structure_summary.md) |
+| 4. C1, model differences | Distinguish changes in assignment, extent and selection within a chemical state. | [Two Trp-Cage models](../docs/cookbook/52_frame_changes.md) |
+| 5. M1 and F1, declared construct | Match a MolSysMT sequence declaration to an existing copy and a whole reference or explicit interval. Retain its family placement. | [1TCD and a fragment](evidence/test_coordinate_history.py) |
+| 6. M1, numbering | Trace label, PDB and author numbers, including insertions and missing or repeated labels. | [1TCD and 5IP4](../docs/cookbook/53_deposit_numbers.md) |
+| 7. M1, coordinate origin | Validate supplied records against the exact revision, frame, chain, reference position and group. Keep unknown and conflicting evidence explicit. | [Five original records](evidence/coordinate_history.py) |
+| 8. M1 and C1, regional coverage | Inspect a complete interval, one region and its selected overlap. List unpaired groups separately. | [Moving and unresolved groups](evidence/test_structural_profiles.py) |
+| 9. E2, corrections | Identify changed sources, withdrawals and changed origins with a fixed projection. | [Explicitly hypothetical reconstruction](../docs/cookbook/54_coordinate_history.md) |
+| 10. M1 and B1, protection intervals | Follow an original measurement through each copy without extending the experiment to neighboring residues. | [Val66](../docs/cookbook/55_protection_context.md) and [two copies](evidence/test_folding_review.py) |
+
+**What remains open.** Seek a separately documented reconstruction and
+an independent construct boundary. Have the reader finish the [original
+exercise](../docs/cookbook/45_reader_packet.md) before seeing the worked
+examples. For the package review, repeat the eight additions since the
+last [installation test](evidence/installed_review.md) from an installed
+build, then reconcile the [operation inventory](architecture.md#structural-evidence-records)
+and dependency graph with MolSysSuite. Earlier assay, method and component
+reviews keep their own [evidence requirements](#current-decisions-on-the-ten-milestones).
+
 ## Ten follow-up milestones for position evidence
 
 **31 December 2026 · source implementation.** These controls address

@@ -3,8 +3,11 @@
 from dataclasses import dataclass
 
 from proteinmt._display import _summary
-from proteinmt._sequence import RESOLVED_SYMBOLS
-from proteinmt.family._family_environment import FamilySite, _check_chain_axis
+from proteinmt.family._family_environment import (
+    FamilySite,
+    _check_chain_axis,
+    _copy_match,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -29,14 +32,7 @@ class CopyPosition:
 
 def _copy_position(copy, sequence, position, selected):
     """Read one checked chain map without repeating the alignment."""
-    status, group = copy.issue, None
-    if status is None and copy.positions is None:
-        status = "missing_map"
-    if status is None:
-        group = copy.positions.reference_indices[position]
-        status = copy.positions.pair_status[position]
-        if group is not None and sequence[position] not in RESOLVED_SYMBOLS:
-            status = "unresolved_reference"
+    status, group = _copy_match(copy, sequence, position)
     return CopyPosition(copy.chain.chain_index, status, group, selected.get(group))
 
 

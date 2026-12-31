@@ -17,6 +17,7 @@ from proteinmt.biophysics import (
     review_folding_ddg,
     review_proteoform_ddg,
 )
+from proteinmt.family import review_coordinate_evidence
 from proteinmt.variant import ProteinForm, Reading, Readout, compare_proteoforms
 
 
@@ -75,6 +76,25 @@ def test_single_interval_two_copies_two_distinct_substitutions(report, inputs):
     assert report.for_position(4).protection[0] is interval
     assert report.for_position(3).protection == report.for_position(7).protection == ()
     assert report.for_position(6).phi == report.for_position(6).folding_ddg == ()
+
+
+def test_coordinate_coverage_keeps_original_inclusive_interval_and_each_copy(
+    report, inputs
+):
+    interval = inputs[1]
+    history = review_coordinate_evidence(report.environment, system_id="two copies")
+    left, right = report.coordinates_for_protection(interval, history)
+    assert left.chain_index != right.chain_index
+    for view in (left, right):
+        assert [row.reference_position for row in view.rows] == [4, 5, 6]
+        assert view.counts == {"unknown": 3} and view.selected_counts == {"unknown": 1}
+    with pytest.raises(ValueError, match="original protection"):
+        report.coordinates_for_protection(replace(interval), history)
+    other = review_coordinate_evidence(
+        replace(report.environment), system_id="two copies"
+    )
+    with pytest.raises(ValueError, match="molecular projection"):
+        report.coordinates_for_protection(interval, other)
 
 
 def test_region_preserves_intervals_and_keeps_copies_separate(system, inputs):
@@ -504,6 +524,10 @@ def test_unassessed_chain_retains_the_original_exposure_without_a_region():
     assert unassessed.region.issue == "unassessed_chain"
     assert view.environment.anchor.sasa is not None
     assert view.environment.rows == view.sites == view.reference_positions == ()
+    history = review_coordinate_evidence(report.environment, system_id="181L")
+    region = history.region_for_group(4)
+    assert region.issue == "unassessed_chain" and region.region is None
+    assert region.counts == {} and region.environment.anchor.sasa is not None
 
 
 def test_coordinates_alone_do_not_supply_a_folding_observation():

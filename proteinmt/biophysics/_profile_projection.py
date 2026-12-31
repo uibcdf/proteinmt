@@ -16,7 +16,7 @@ from proteinmt.biophysics._profile_comparison import (
     ProfileSupport,
     _coverage,
 )
-from proteinmt.characterization import ProteinPath, RegionEnvironment
+from proteinmt.characterization import RegionEnvironment
 from proteinmt.family._family_environment import (
     ChainPlacement,
     FamilyEnvironment,
@@ -184,12 +184,6 @@ def _project(source, environment):
     copies, matches = [], {}
     for placement in environment.placements:
         _check_chain_axis(placement, sequence)
-        mapping, chain = placement.positions, placement.chain
-        if mapping is not None and (
-            not isinstance(chain, ProteinPath)
-            or mapping.selected_reference_indices != chain.groups
-        ):
-            raise ValueError("chain map differs from the molecular group axis")
         positions = tuple(
             _copy_position(placement, sequence, i, selected)
             for i in range(len(sequence))

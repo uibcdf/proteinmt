@@ -18,6 +18,7 @@ from proteinmt._recording import _operation, _source_inputs
 from proteinmt._sequence import _check_position, _check_reference
 from proteinmt.biophysics._positions import CopyPosition, _copy_positions
 from proteinmt.characterization import Region, RegionEnvironment
+from proteinmt.family._coordinates import CoordinateCoverage, CoordinateReview
 from proteinmt.family._family_environment import (
     FamilyEnvironment,
     FamilyPosition,
@@ -702,6 +703,37 @@ class FoldingReview:
         Check the frame's requested_positions for groups lacking a region.
         """
         return self._regions(structure_index)
+
+    def coordinates_for_protection(
+        self,
+        record: Protection,
+        history: CoordinateReview,
+        *,
+        structure_index: int | None = None,
+    ) -> tuple[CoordinateCoverage, ...]:
+        """Read coordinate origins across a protection interval, once per copy.
+
+        The original record retains its experimental form and resolution.
+        Positions outside the display remain part of the interval.
+        """
+        if not any(record is item for item in self.protection):
+            raise ValueError("expected an original protection record from this review")
+        if not isinstance(history, CoordinateReview):
+            raise TypeError("expected a CoordinateReview")
+        if history.environment is not self.environment:
+            raise ValueError(
+                "coordinate history requires this review's molecular projection"
+            )
+        frame = history._frame(structure_index)
+        return tuple(
+            history.for_chain(
+                placement.chain.chain_index,
+                start=record.first,
+                stop=record.last + 1,
+                structure_index=frame,
+            )
+            for placement in self.environment.placements
+        )
 
     def regions_for_record(
         self,

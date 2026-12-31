@@ -16,6 +16,10 @@ The [Linux installation study](installed_review.md) records the
 complete suite, local wheel, Recorda and fixed controls with the
 installed disorder provider.
 
+The [structural evidence study](structural_evidence.md) connects
+lessons 51–55 to chain summaries, deposited numbering, coordinate
+records and coverage of a protection measurement on a loaded protein.
+
 The [position evidence study](profile_support.md) evaluates the public
 API on the original CAID3 and Benchmark30 records and checks the
 sequence maps on 5IP4, Trp-Cage and 1MBO. It also records the family

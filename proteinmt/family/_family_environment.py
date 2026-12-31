@@ -2,7 +2,7 @@
 
 from collections import defaultdict
 from collections.abc import Iterable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from numbers import Integral
 
 from proteinmt._display import _summary
@@ -31,6 +31,7 @@ class ChainPlacement:
     chain: ProteinPath | UnassessedChain
     positions: PositionEvidence | None
     issue: str | None
+    chain_id: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -226,6 +227,24 @@ def _check_chain_axis(placement, sequence):
     mapping = placement.positions
     if mapping is not None and mapping.query_indices != tuple(range(len(sequence))):
         raise ValueError("chain map must cover the ordered subject axis")
+    if mapping is not None and (
+        not isinstance(placement.chain, ProteinPath)
+        or mapping.selected_reference_indices != placement.chain.groups
+    ):
+        raise ValueError("chain map differs from the molecular group axis")
+
+
+def _copy_match(placement, sequence, position):
+    """Read one source position after checking the complete chain axis."""
+    if placement.issue is not None:
+        return placement.issue, None
+    if placement.positions is None:
+        return "missing_map", None
+    group = placement.positions.reference_indices[position]
+    status = placement.positions.pair_status[position]
+    if group is not None and sequence[position] not in RESOLVED_SYMBOLS:
+        status = "unresolved_reference"
+    return status, group
 
 
 def _place(system, chain, sequence, max_alignment_cells):
@@ -355,6 +374,10 @@ def project_family_environment(
             placement = ChainPlacement(chain, None, "non_reference_state")
         else:
             placement = _place(molecular_system, chain, sequence, max_alignment_cells)
+        labels = {selected[g].chain_id for g in overlap}
+        if len(labels) != 1:
+            raise ValueError("inconsistent chain labels on the loaded copy")
+        placement = replace(placement, chain_id=labels.pop())
         placements.append(placement)
         mapped = _mapped_groups(placement)
         for g in overlap:

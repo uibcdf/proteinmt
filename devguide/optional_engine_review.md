@@ -6,6 +6,20 @@ Python component. The [public interface](../docs/api.md) is experimental.
 No model, remote service, executable adapter, automatic download or
 prediction runtime is selected.
 
+## Structural evidence on an existing projection
+
+**31 December 2026.** The [structural review](evidence/structural_evidence.md)
+adds no dependency. The optional `structure` provider supplies group
+and chain identifiers, the correspondence, document reader and amino
+acid conversion. The declaration review consumes a
+`molsysmt.deposited_sequence@1` report. The pinned source documents
+`topology.get_deposited_sequence` as unreleased. Verify the operation
+and schema on the target installation before relying on the document
+examples. The minimum version in the manifest alone cannot establish
+support for them. No local file reader or residue dictionary is needed
+in ProteinMT. The new [Recorda profiles](architecture.md#structural-evidence-records)
+have source evidence only.
+
 ## Foundation
 
 The official generator ran in an empty directory from MolSysSuite

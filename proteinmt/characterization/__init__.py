@@ -48,6 +48,13 @@ from proteinmt.characterization._structural_regions import (
     compare_assignments,
     get_structural_regions,
 )
+from proteinmt.characterization._summary import (
+    ResidueSummary,
+    StructureFrame,
+    StructureState,
+    StructureSummary,
+    summarize_structure,
+)
 
 __all__ = [
     "AreaSummary",
@@ -78,7 +85,11 @@ __all__ = [
     "RequestedPosition",
     "ResidueChange",
     "ResidueEnvironment",
+    "ResidueSummary",
     "SpatialNeighbor",
+    "StructureFrame",
+    "StructureState",
+    "StructureSummary",
     "SurfaceContext",
     "UnassessedChain",
     "compare_assignments",
@@ -86,4 +97,5 @@ __all__ = [
     "compare_structural_regions",
     "get_residue_environment",
     "get_structural_regions",
+    "summarize_structure",
 ]

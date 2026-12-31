@@ -1,6 +1,6 @@
 """Single-structure results shared by characterization and series summaries."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from numbers import Integral
 
 from proteinmt._display import _summary
@@ -192,6 +192,7 @@ class GroupObservation:
     molecule_index: int | None
     molecule_type: str | None
     chain_index: int | None
+    chain_id: str | None = field(default=None, kw_only=True)
     assignment: str
     heavy_atom_status: str
     missing_heavy_atoms: tuple[str, ...] | None

@@ -129,6 +129,20 @@ class EnvironmentProfile:
         )
 
 
+def _measurement_issues(row):
+    """Apply one eligibility rule in series and structural summaries."""
+    coverage_issue = (
+        None
+        if row.heavy_atom_status == "assessed"
+        else f"{row.heavy_atom_status}_heavy_atoms"
+    )
+    sasa_issue = row.sasa_issue or coverage_issue
+    contact_issue = row.contact_issue or coverage_issue
+    if contact_issue is None and row.chain_residues is None:
+        contact_issue = "unknown_chain_or_molecule"
+    return sasa_issue, contact_issue
+
+
 def _observation(report, group):
     frame = report.frame
     index, label = frame.structure_index, frame.structure_id
@@ -137,21 +151,12 @@ def _observation(report, group):
         return EnvironmentObservation(
             index, label, None, "not_selected", "not_selected", None
         )
-    coverage_issue = (
-        None
-        if row.heavy_atom_status == "assessed"
-        else f"{row.heavy_atom_status}_heavy_atoms"
-    )
-    sasa_issue = row.sasa_issue or coverage_issue
-    contact_issue = row.contact_issue or coverage_issue
+    sasa_issue, contact_issue = _measurement_issues(row)
     neighbors = None
     if contact_issue is None:
-        if row.chain_residues is None:
-            contact_issue = "unknown_chain_or_molecule"
-        else:
-            neighbors = tuple(
-                n for n in row.neighbors if n.group_index in row.chain_residues.assessed
-            )
+        neighbors = tuple(
+            n for n in row.neighbors if n.group_index in row.chain_residues.assessed
+        )
     return EnvironmentObservation(
         index, label, row, sasa_issue, contact_issue, neighbors
     )

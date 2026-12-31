@@ -58,6 +58,11 @@ when substituting your own inputs.
 | [48. Which part of a region was selected in each frame?](48_profile_frames.md) | Follow a moving selection through a repeated frame | Trp-Cage and a constant profile |
 | [49. Does one family dominate the comparison?](49_family_panel.md) | Check shared annotations, equal weights and omissions | Five illustrative proteins |
 | [50. Can a benchmark label be placed on a different specimen?](50_archive_context.md) | Interpret family coverage and a molecular match | S461 annotations, CAID3, Benchmark30 and 1MBO |
+| [51. How much of the selection supports a helix?](51_structure_summary.md) | Count residues, separate labels from supported regions and inspect coverage | Two 181L inputs |
+| [52. Did the residue change class or did the boundary move?](52_frame_changes.md) | Compare distinct structures within a chemical state | Trp-Cage and a moving selection |
+| [53. Which residue does “3” identify?](53_deposit_numbers.md) | Match a deposited sequence and look up a number in a specific copy | 1TCD and 5IP4 |
+| [54. Which coordinates have a source?](54_coordinate_history.md) | Audit a region and correct a hypothetical conflict | 1TCD |
+| [55. How far does a protection measurement reach?](55_protection_context.md) | Trace an amide probe to a helix in a different specimen | 1MBO |
 
 ## Setup
 
@@ -138,7 +143,10 @@ Lessons 49 and 50 use NetworkX through the `family` extra. For the
 optional archive and molecular sections of lesson 50 use the
 [profile study inputs](../../devguide/evidence/profile_support.md#run-the-controls).
 
-To check all 50 lessons in a prepared checkout, run the following
+Lessons 51–55 use the molecular setup and [verified local inputs](../../devguide/evidence/structural_evidence.md).
+Lesson 53 needs MolSysMT with `topology.get_deposited_sequence`.
+
+To check all 55 lessons in a prepared checkout, run the following
 tests. Each lesson starts with a fresh namespace and shares variables
 between its own cells. A separate check looks for direct calls to each
 public function in the Python cells. The command register covers the
@@ -208,6 +216,9 @@ Keep an independent answer key separate from the worked lessons.
 | C1 and B1, ensembles | [48](48_profile_frames.md), [frames](../../devguide/evidence/test_structural_profiles.py) | Count each frame once and keep absences visible. |
 | F3, sampling | [49](49_family_panel.md), [split controls](../../tests/test_profile_support.py) | An unscored protein connects two annotated targets. |
 | B1 and F3, archived panels | [50](50_archive_context.md), [study](../../devguide/evidence/profile_support.md) | Inspect paired support by protein and family. Keep the structure and reference assay distinct. |
+| C1, structural support | [51](51_structure_summary.md), [52](52_frame_changes.md) | Inspect the denominator, boundary evidence and missing selection per model. |
+| M1, declarations and evidence | [53](53_deposit_numbers.md), [54](54_coordinate_history.md), [controls](../../devguide/evidence/test_coordinate_history.py) | Distinguish chain labels, missing declarations, gaps and conflicting sources. |
+| M1 and B1, experimental scope | [55](55_protection_context.md), [interval controls](../../devguide/evidence/test_folding_review.py) | Keep the source resolution while inspecting a complete region. |
 | B1 and B2, measured properties | [12](12_properties.md), [comparison controls](../../devguide/scientific_benchmarks.md#b2-property-and-variant-comparisons) | Name the blocking condition, preserve bounds under reversal and require a correlation before combining standard uncertainties. |
 | M1, F3, B1 and B2 together | [5](05_folding.md#test-whether-two-records-concern-the-same-change) | Keep one interval and two distinct perturbations across copies. |
 | E1 and E2, evidence changes | [6](06_evidence.md), [saved records](../../devguide/evidence/README.md) | Recover the same occurrences and revisit affected conclusions only. |

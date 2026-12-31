@@ -241,6 +241,33 @@ and contrast helpers, other scientific operations and installed
 qualification remain outside these three checks. Revisit at the next
 independent operation, provider change or installed package review.
 
+### Structural evidence records
+
+**31 December 2026 · source follow-up.** The six namespaces now
+expose 34 functions. Fifteen have optional `return_recorda`.
+The following four extend the [position review](#position-evidence-records).
+The [source study](evidence/structural_evidence.md) records their
+environment, controls and limitations.
+
+| Public decision | Recorda profile | Evidence retained |
+| --- | --- | --- |
+| `characterization.summarize_structure` | `structure_summary` | Requested and distinct frames, states, selected amino acids, exclusions, unsupported groups and counts of changed classes and extents. |
+| `family.review_deposited_sequence` | `deposited_sequence` | Source ID, schema, declared offset, MolSysMT conversion attempts, numbering, placement and copy issues. |
+| `family.review_coordinate_evidence` | `coordinate_evidence` | System revision, supplied source IDs when materialized and short, structure and chain axes, counts of positions, unknown origins and explicit claims. |
+| `family.compare_coordinate_evidence` | `coordinate_revision` | System revision, available source IDs, changed positions, changes of origin and transition counts. |
+
+ArgDigest checks the input reports and axes. DepDigest resolves
+MolSysMT for sequence conversion and Recorda on explicit request.
+The summary and coordinate operations reuse existing molecular reports.
+Accessors, including the protection interval lookup, perform no new
+measurement. A caller's active session controls capture. Supply
+nonconfidential identifiers. Long axes retain counts, and iterator
+inputs are consumed once with their source IDs omitted. Keep the
+source documents, sequences, records and molecular objects separately.
+Reopen the [installed comparison](evidence/installed_review.md) for
+all eight additions since that run before claiming installed support.
+Central inventory acceptance belongs to MolSysSuite.
+
 ### Position evidence records
 
 **31 December 2026 · source follow-up.** Four additions bring the

@@ -1,5 +1,21 @@
 """Summarize supplied alignments and place their evidence on molecular copies."""
 
+from proteinmt.family._coordinates import (
+    CoordinateChange,
+    CoordinateCoverage,
+    CoordinatePosition,
+    CoordinateRecord,
+    CoordinateReview,
+    CoordinateRevision,
+    compare_coordinate_evidence,
+    review_coordinate_evidence,
+)
+from proteinmt.family._deposit import (
+    DepositedChain,
+    DepositedPosition,
+    DepositReview,
+    review_deposited_sequence,
+)
 from proteinmt.family._domains import (
     DomainArchitecture,
     DomainAssessment,
@@ -38,6 +54,15 @@ __all__ = [
     "Column",
     "ConservationComparison",
     "ConservationProfile",
+    "CoordinateChange",
+    "CoordinateCoverage",
+    "CoordinatePosition",
+    "CoordinateRecord",
+    "CoordinateReview",
+    "CoordinateRevision",
+    "DepositReview",
+    "DepositedChain",
+    "DepositedPosition",
     "DomainArchitecture",
     "DomainAssessment",
     "DomainCoverage",
@@ -53,8 +78,11 @@ __all__ = [
     "SamplingWeights",
     "assess_domain_architecture",
     "compare_conservation_profiles",
+    "compare_coordinate_evidence",
     "get_conservation_profile",
     "project_family_environment",
+    "review_deposited_sequence",
+    "review_coordinate_evidence",
     "review_family_partition",
     "review_family_sampling",
 ]
