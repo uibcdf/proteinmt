@@ -167,3 +167,8 @@ Define the response to unsupported letters, missing sequence provenance
 and different constructs. Revisit on changes to the build, model, parser,
 device, precision, reference, intended use or applicable terms. See the
 [phase 5 review](../implementation_plan.md#phase-5--prediction-and-representation).
+
+**31 December 2026.** The [coordinated CPU replay](installed_review.md#fixed-disorder-controls)
+repeated this test on a fresh build and evaluated the installed method
+on the pinned CAID3 population. The score comparison, family counts
+and outstanding qualification questions are recorded there.

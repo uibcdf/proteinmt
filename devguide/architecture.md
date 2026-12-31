@@ -274,3 +274,11 @@ and provider diagnostics continue to propagate. See the
 [comparison tests](../tests/test_comparisons.py), [design checks](../tests/test_design_properties.py)
 and [combined studies](evidence/test_combined_studies.py). Reopen the
 review when an operation, provider, policy or input definition changes.
+
+**Installed follow-up.** The [Linux run](evidence/installed_review.md)
+checked these seven public operations with private ProteinMT and
+Recorda wheels at the specified revisions. It includes the native
+and per-call returns, a caller-owned journal, disabled groups,
+exclusions, failed calls and actual MolSysMT child operations.
+Other public operations retain their existing scope. The central
+inventory requires owner review before it can reflect these findings.

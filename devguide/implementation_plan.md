@@ -16,7 +16,7 @@ The dated observations below preserve previous dependency and evidence states.
 | Milestone | Delivery | Remaining decision |
 | --- | --- | --- |
 | 1. Disorder | [Common positions](../docs/cookbook/40_common_positions.md) and a [separate installed comparison](../docs/cookbook/28_disorder_panel.md) with a fixed checkpoint and family counts | Withhold a public predictor pending exact development membership, independent families and reuse review. |
-| 2. Installation and provenance | [Seven operation boundaries](architecture.md#comparison-and-design-records) and the [local validation procedure](evidence/combined_studies.md#reproduction) | Check the wheel separately from source. MolSysSuite owns the central graph and Recorda inventory. |
+| 2. Installation and provenance | [Seven operation boundaries](architecture.md#comparison-and-design-records) and [Linux results](evidence/installed_review.md) for source, wheel and installed Recorda | MolSysSuite owns the central graph and Recorda inventory. Distribution and other environments remain separate. |
 | 3. Independent reader | [Verified blank packet](../docs/cookbook/45_reader_packet.md) for 1TCD, Pfam and 1MBO | A different researcher must record a first pass and resolve differences with the sources. |
 | 4. Integrated measurements | [Three specimens](../docs/cookbook/42_ww_specimens.md), family counts and two 2KCF frames | Seek an independent reading of the site assignment and assay conditions. |
 | 5. ΔΔG methods | [Coverage and error API](../docs/cookbook/41_paired_errors.md) and [four S669 checks](evidence/combined_studies.md#s669-metrics) | Keep the DDGun discrepancy open. Obtain the original S461 family roster before a holdout claim. |
@@ -26,7 +26,7 @@ The dated observations below preserve previous dependency and evidence states.
 | 9. ModelMT | [Original deposit and crystal](../docs/cookbook/43_model_axes.md) with verified directional confidence | Repeat on an independent deposit before generalizing the reader. |
 | 10. PeptideMT | [Whole-product API and tdTomato](../docs/cookbook/44_fluorescence.md) with one ion and an independent product reading | Review specimen identity limits with both owners and retain the three-format exercise. |
 
-Prioritize independent evidence and the central installation review
+Prioritize independent evidence and the central registry review
 before expanding the method catalogue. A new archive replay cannot
 resolve missing experimental metadata or establish a training split.
 
@@ -619,6 +619,16 @@ These exchanges can be checked with supplied records independently of
 phase 7. Verify one public handoff at a time with its owner.
 
 ## Evidence required for the next decisions
+
+**After the coordinated turn.** The [installed review](evidence/installed_review.md)
+completed the Linux wheel, Recorda and CPU checks requested below.
+All 740 source tests passed. The separate installed selections passed
+199 package checks and 41 integration checks. The [CAID3 comparison](evidence/installed_review.md#fixed-disorder-controls)
+covers 318 inputs. The [tdTomato example](evidence/combined_studies.md#tdtomato)
+and [P52270 deposit](evidence/combined_studies.md#model-and-crystal)
+now supply the original product and structural controls. Follow the
+[current decisions](#current-decisions-on-the-ten-milestones) for the
+remaining owner and scientific reviews.
 
 **31 December 2026.** The [source review](evidence/follow_up.md)
 and [lessons 32–36](../docs/cookbook/README.md#benchmark-register)

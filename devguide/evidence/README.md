@@ -12,6 +12,10 @@ forms, model and crystal copies of TIM, two tdTomato experiments and
 archived method comparisons. Follow the [reader exercise](../../docs/cookbook/45_reader_packet.md)
 to prepare a separate first pass.
 
+The [Linux installation study](installed_review.md) records the
+complete suite, local wheel, Recorda and fixed controls with the
+installed disorder provider.
+
 The [CAID3 study](caid_disorder.md) separately compares two archived
 disorder submissions and records an input mismatch. [Lesson 13](../../docs/cookbook/13_disorder.md)
 shows how to inspect the saved counts or recompute them with local files.

@@ -59,7 +59,16 @@ network access in the worker.
 python -B -c 'from devguide.evidence.disorder_panel import replay; print(replay("disorder_pdb.fasta", "predictions.zip", installed=True))'
 ```
 
-The current checkout reproduced the archive and stopped at the missing
-metapredict dependency on the explicit path. Family membership and
-training overlap require separate records. The [provider review](../../devguide/evidence/metapredict_check.md#disposition)
+The first checkout lacked the provider. The [coordinated replay](../../devguide/evidence/installed_review.md#fixed-disorder-controls)
+ran the installed method on 318 eligible inputs. Check 99,118 labelled
+positions and 232 proteins with both classes. The installed mean AUROC
+per protein rounds to 0.880390, compared with 0.880369 for the archived
+V3 submission. The largest score difference over all 160,277 positions
+is 0.000576579. Keep the two sources separate.
+
+Give each of the 181 scored groups equal weight and the installed mean
+becomes 0.880015. Which proteins were outside the group analysis?
+[Lesson 33](33_family_archives.md) accounts for missing annotations.
+Training overlap still requires a separate inventory. The
+[provider review](../../devguide/evidence/metapredict_check.md#disposition)
 retains the qualification decision.

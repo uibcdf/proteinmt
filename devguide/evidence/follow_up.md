@@ -239,3 +239,13 @@ The [Recorda inventory](https://git.uibcdf.org/MolI/MolSysSuite/src/branch/main/
 still says deferred at the checked central revision. Review the folding,
 proteoform and paired-observation operations together for source status
 once the component revision and central evidence are available.
+
+**Later on 31 December.** The [coordinated run](installed_review.md)
+completed the installation and both CPU checks. The earlier first CPU
+command without `--installed` only prints the archived hashes. For a
+real control use `python -B -m devguide.evidence.metapredict_check --installed`.
+The [recording review](../architecture.md#comparison-and-design-records)
+now covers seven operations with installed evidence. A local proposal
+for the six graph edges, exception removal and updated review inventory
+passed dependency and governance checks on an isolated copy. Applying
+the proposal remains with the central owner.
