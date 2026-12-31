@@ -64,6 +64,7 @@ replay the full studies from the checkout.
 | A folding measurement and a family profile | Which alignment column and which copies describe this position? | [Follow a measurement across copies](docs/cookbook/22_folding_context.md) |
 | Two studies with the same residue label | Which observations can I locate on one structure, and what depends on the experimental form? | [Inspect Val66 in myoglobin](docs/cookbook/23_myoglobin_contrasts.md) |
 | A loaded protein and folding experiments | Which regions contain the observed residues and how much of each region is aligned? | [Inspect regional evidence](docs/cookbook/24_folding_regions.md) |
+| A region with partial measurements | Which positions have individual results, interval coverage or family counts? | [Check coverage at Val66](docs/cookbook/25_regional_coverage.md) |
 | A protection interval or a reported Φ | Which copies contain the position, and which substitution was measured? | [Trace an experiment on two copies](devguide/folding_and_stability.md#trace-an-experiment-on-two-copies) |
 | An NMR exchange measurement | Which proton in the loaded structure does the measurement describe? | [Inspect the published TC5b example](devguide/folding_and_stability.md#inspect-native-exchange-in-tc5b) |
 | A measurement and several models | Which observations fall in the selected part of a particular helix in each model? | [Trace a region across models](docs/cookbook/05_folding.md#locate-measurements-within-a-region) |

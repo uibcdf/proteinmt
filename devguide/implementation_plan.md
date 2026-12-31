@@ -212,6 +212,14 @@ For the independent review, ask the reader to identify which amides
 were observed, which residues have family columns and which conclusions
 change when the selection excludes one measured group.
 
+**Coverage by resolution · 30 December 2026.** The [coverage property](../docs/api.md#coverage-of-a-folding-region)
+distinguishes full extent, selected groups, identical correspondence,
+family coverage and reported experimental positions. [Lesson 25](../docs/cookbook/25_regional_coverage.md)
+tests exclusion of the measured residue and unavailable sample counts.
+For a kinetic comparison, require the original assay population and
+uncertainty at each measured position. Compare sampling and exposure
+before interpreting any association with conservation.
+
 **Next independent review.** Give a scientist the sources and questions
 for [TC5b](evidence/tc5b_review.md), [apomyoglobin](evidence/apomyoglobin_review.md),
 [the two TC10b studies](evidence/tc10b_review.md),

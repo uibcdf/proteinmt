@@ -130,6 +130,11 @@ def test_frame_specific_region_reuses_environments_and_original_records(models):
         assert [view.groups_for(record) for record in rows] == [(5,), (5,), (5,), (6,)]
         assert view.phi == view.folding == view.folding_ddg == ()
         assert view.issue is None
+        assert view.coverage.extent == 8 - start
+        assert (
+            view.coverage.selected_groups == view.coverage.individual_groups == (5, 6)
+        )
+        assert view.coverage.family_groups is view.coverage.counted_groups is None
         regions = report.regions_for_structure(index)
         assert [item.region for item in regions] == list(frame.frame.regions)
         assert len(regions) == 2
@@ -173,6 +178,9 @@ def test_one_interval_can_span_regions_without_repeating_an_experiment(
     assert first.groups_for(record) == (6,) and second.groups_for(record) == (10,)
     assert first.protection[0] is second.protection[0] is review.protection[0]
     assert first.protection[0].resolution == "interval"
+    for view, group in ((first, 6), (second, 10)):
+        assert view.coverage.interval_groups == (group,)
+        assert view.coverage.individual_groups == ()
     assert [r.region for r in review.regions_for_structure(2)] == [
         first.region,
         second.region,
@@ -230,6 +238,9 @@ def test_region_uses_this_frames_selection_even_when_the_path_contains_other_sit
     assert selected.protection == (control,) and selected.groups_for(control) == (4,)
     assert hidden.protection == () and hidden.issue is None
     assert 4 not in hidden.reference_positions
+    assert (
+        selected.coverage.individual_groups == hidden.coverage.individual_groups == ()
+    )
     assert report.regions_for_record(control, structure_index=1) == ()
     (located,) = report.regions_for_record(control, structure_index=0)
     assert located.region is selected.region

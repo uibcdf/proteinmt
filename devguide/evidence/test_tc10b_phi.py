@@ -58,4 +58,7 @@ def test_reported_phi_follows_2jof_without_counting_models_as_measurements():
         assert (placement.site.group_name, placement.site.group_id) == (name, label)
     assert report.for_group(19).phi == ()
     assert report.for_group(18).phi[0].value == 0.0
+    assert (
+        18 in report.region_for_group(18, structure_index=0).coverage.individual_groups
+    )
     assert replace(report, phi=rows[:1]).for_group(18).phi == ()

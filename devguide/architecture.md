@@ -135,6 +135,13 @@ selection and original correspondence already determine the overlap.
 Treat these as accessors. Revisit this decision if a lookup starts
 choosing an evidence threshold, a new map or a scientific interpretation.
 
+**Regional coverage · 30 December 2026.** The `FoldingRegion.coverage`
+property selects which reported results contribute to the position counts.
+A future recording boundary must identify the resolution rule, original
+source scope and exclusions when a consumer uses those counts. The
+underlying maps and measurements already belong to the parent review.
+See the [coverage contract](../docs/api.md#coverage-of-a-folding-region).
+
 **Current coverage.** Inspection of the six public namespaces on CPython
 3.14.10 found 22 functions and zero `return_recorda` parameters.
 The package has no Recorda integration. The ordinary paths are exercised

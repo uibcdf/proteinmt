@@ -63,9 +63,41 @@ def test_regional_evidence_on_the_full_chain(system):
         assert view.groups_for(row) == (observed,)
         assert sum(site.column is not None for site in view.sites) == covered
         assert view.protection[0] is row
+        coverage = view.coverage
+        assert coverage.extent == last - first + 1
+        assert (
+            coverage.selected_groups == coverage.identical_groups == view.region.groups
+        )
+        assert len(coverage.counted_groups) == len(coverage.family_groups) == covered
+        assert coverage.individual_groups == (observed,)
+        assert coverage.interval_groups == ()
     (helix,) = report.regions_for_record(rows[2], structure_index=0)
     assert helix.sites[65 - 58].column_index == 276
     assert helix.sites[65 - 58].reference_frequency == 22 / 124
+
+
+def test_excluding_val66_changes_coverage_without_changing_the_helix(system):
+    panel = myoglobin_profile()
+    rows = pulse_observations()
+    groups = tuple(g for g in range(58, 76) if g != 65)
+    report = pmt.biophysics.assess_folding_evidence(
+        system,
+        APO_FORM,
+        structure_form=OXY_FORM,
+        family=panel,
+        family_start=FAMILY_START,
+        protection=rows,
+        selection=groups,
+    )
+    (view,) = report.regions_for_structure(0)
+    assert view.region.groups == tuple(range(58, 76))
+    assert view.coverage.extent == 18
+    assert view.coverage.selected_groups == view.coverage.identical_groups == groups
+    assert view.coverage.family_groups == view.coverage.counted_groups == groups
+    assert view.coverage.individual_groups == view.coverage.interval_groups == ()
+    assert report.for_position(65).protection[0] is rows[2]
+    assert report.for_position(65).conservation.column is panel.columns[276]
+    assert report.regions_for_record(rows[2], structure_index=0) == ()
 
 
 def test_raw_stockholm_reference_and_counts():
@@ -189,3 +221,7 @@ def test_explicit_repeat_and_missing_sample_counts(system):
     assert missing.reference_frequency is None
     assert env.conservation_at(9).issues == ("outside_family_interval",)
     assert env.family.issues[0].reason == "missing_sample_id"
+    review = pmt.biophysics.FoldingReview(APO_FORM, env, (), ())
+    coverage = review.region_for_group(position).coverage
+    assert coverage.family_groups == (position,)
+    assert coverage.counted_groups is None

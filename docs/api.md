@@ -214,6 +214,10 @@ correspondences. Coordinate origin requires separate evidence. See the
 one `FunctionalHypothesis` and an optional iterable of `FunctionalEvidence`.
 It returns a `FunctionalAssessment`. [Lesson 10](cookbook/10_function.md)
 reviews one original claim on a fragment and two molecular copies.
+For the source statements supporting a stored field, use Sabueso's
+`Card.annotation_support`. Use the ProteinMT review to ask how a
+specified claim and its context apply to the subject form and to
+each loaded copy. See the [scope comparison](../devguide/public_api_design.md#functional-claims).
 
 ### Describe the source
 
@@ -701,6 +705,39 @@ issues, including any unresolved experimental context.
 Use `view.sites` for the family column and the residue environment
 of each selected group. The [regional lesson](cookbook/24_folding_regions.md)
 shows how a fully aligned helix can contain a single measured amide.
+
+### Coverage of a folding region
+
+Use `view.coverage` to get a `pmt.biophysics.FoldingCoverage` for one
+region on one copy and frame. In IPython, evaluate the object on its
+own line for the counts. Each group tuple contains original MolSysMT
+indices once in path order. Read `view.family` for the supplied profile.
+
+| Field | Meaning |
+| --- | --- |
+| `extent` | Number of groups in the full structural region. `None` if the anchor has no region. |
+| `selected_groups` | Selected overlap, including unresolved mappings. |
+| `identical_groups` | Selected groups with an identical reference match. |
+| `family_groups` | Identical matches with an alignment column. `None` if no family was supplied. |
+| `counted_groups` | Identical matches with counts in the requested unit. `None` if the profile or its counts are unavailable. |
+| `individual_groups` | Identical matches with an individual experimental result. |
+| `interval_groups` | Identical matches inside a reported protection interval. |
+| `issue` | The region's reason for unavailable correspondence, if any. |
+
+An empty tuple means the corresponding set has no members. Check
+`issue` before interpreting an empty set. A group may occur in both
+experimental tuples. Use `view.groups_for(record)` for a particular
+source, and inspect the original conditions and resolution on that
+record. Coverage counts positions across the supplied assays.
+
+Protection coverage requires a result, an individual exchange
+measurement or a reported comparison of pulse profiles. A reported
+measurement of Φ or ΔΔG counts at its mapped position, including a
+zero or an energy limit. Check the record's `issues` separately for
+interpretation. Folded fractions require an available `delta`.
+Predictions and records with missing results remain in their source
+collections. [Lesson 25](cookbook/25_regional_coverage.md) shows how
+the counts change when one measured group leaves the selection.
 
 ProteinMT delegates molecular operations to MolSysMT. It performs no
 remote retrieval, prediction or molecule generation in these calls.

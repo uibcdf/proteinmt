@@ -408,6 +408,24 @@ structure and the three supplied apo profiles. These are coverage
 checks. The [independent review](implementation_plan.md#folding-and-stability-on-a-loaded-protein)
 remains open.
 
+### Coverage by experimental resolution
+
+**30 December 2026.** The [coverage lesson](../docs/cookbook/25_regional_coverage.md)
+uses the previous structure and observations. Give a reader the
+original positions and selection before showing the summary. Ask which
+counts refer to positions, samples and original observations.
+
+| Control | Expected result |
+| --- | --- |
+| [Val66](evidence/test_myoglobin_family.py) | The helix spans groups 58–75. All 18 have family counts. Group 65 alone has an individual result. Excluding it leaves 17 selected, 17 counted and zero individual results. |
+| Fragment with missing sample ID | One aligned position and unavailable sample counts. The next position lies outside the fragment. |
+| [TC5b](evidence/test_tc5b_exchange.py) | Three readings at one proton and one reading at another cover two groups. An interval across two regions preserves the single source record. |
+| [Two copies](evidence/test_folding_review.py) | The interval reaches three and two groups. Each copy has one position with individual results. A prediction or missing value alone gives no experimental coverage. |
+| [TC10b](evidence/test_tc10b_phi.py) | The reported zero at P19 contributes one individual position. Unresolved form metadata still limits attribution. |
+
+The coverage unit is the selected molecular group on a specific copy
+and model. Refer to the original record for its experimental unit.
+
 ### TC5b exchange assignments
 
 **Follow-up · 28 December 2026.** Use the [review material](evidence/tc5b_review.md)

@@ -582,3 +582,19 @@ core examples and lessons 5, 15, 22, 23 and 24. Isolated type checks
 on CPython 3.12.12 and 3.14.10 resolved 22 functions, 91 records and
 130 public methods or properties. The complete suite and package build
 await a coordinated Ixtlilton turn.
+
+### Regional coverage and functional scope
+
+**30 December 2026.** The [coverage property](../docs/api.md#coverage-of-a-folding-region)
+uses the existing family profile, selected sites and source records.
+The [functional scope review](public_api_design.md#functional-claims)
+checked the Sabueso source interfaces locally and exercised the ProteinMT
+controls on two copies of the doublecortin fragment.
+
+With the preceding scientific inputs, CPython 3.14.10 and Pytest Receptor
+1.2.2, 134 selected tests passed. They covered public contracts, imports,
+family fragments and environments, functional claims, folding records,
+proteoforms, course registration, core examples and lessons 5, 10, 15,
+22, 23, 24 and 25. Isolated type checks on CPython 3.12.12 and 3.14.10
+resolved 22 functions, 92 records and 131 public methods or properties.
+The full suite and package build await a coordinated Ixtlilton turn.

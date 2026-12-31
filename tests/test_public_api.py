@@ -97,6 +97,7 @@ def test_annotations_identify_the_public_frame_and_observation_types():
         assert get_type_hints(report.region_for_group)["return"] is c.RegionEnvironment
     b = pmt.biophysics
     assert get_type_hints(b.FoldingReview.region_for_group)["return"] is b.FoldingRegion
+    assert get_type_hints(b.FoldingRegion.coverage.fget)["return"] is b.FoldingCoverage
     for method in (
         b.FoldingReview.regions_for_structure,
         b.FoldingReview.regions_for_record,

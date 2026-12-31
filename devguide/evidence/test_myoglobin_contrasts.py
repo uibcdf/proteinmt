@@ -93,6 +93,9 @@ def test_native_alignment_and_apo_observations_cannot_be_relabelled(loaded):
         "substitution",
     )
     assert review.for_group(121) is None
+    coverage = review.region_for_group(121).coverage
+    assert coverage.selected_groups == (121,)
+    assert coverage.identical_groups == coverage.family_groups == ()
     assert "chemical_state" in review.structure_comparison.differences
 
 
@@ -156,6 +159,9 @@ def test_identical_structure_site_does_not_guarantee_family_coverage(
     ) == [["A"], [serial]]
     point = review.for_group(group)
     assert not point.protection and point.measured_ddg == (record,)
+    coverage = review.region_for_group(group).coverage
+    assert coverage.individual_groups == (group,)
+    assert coverage.family_groups == ((group,) if group == 65 else ())
     support = context.conservation
     if group == 65:
         assert support.column == panel.columns[276]

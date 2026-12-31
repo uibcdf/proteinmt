@@ -351,6 +351,38 @@ def _record_groups(sites, record):
 
 
 @dataclass(frozen=True, slots=True)
+class FoldingCoverage:
+    """Coverage on the original group axis of one region, copy and frame.
+
+    Each tuple follows path order. A group can have both an individual
+    observation and interval coverage. None denotes unavailable coverage.
+    """
+
+    extent: int | None
+    selected_groups: tuple[int, ...]
+    identical_groups: tuple[int, ...]
+    family_groups: tuple[int, ...] | None
+    counted_groups: tuple[int, ...] | None
+    individual_groups: tuple[int, ...]
+    interval_groups: tuple[int, ...]
+    issue: str | None
+
+    def _repr_pretty_(self, printer, cycle):
+        _summary(
+            printer,
+            self,
+            extent=self.extent,
+            selected=len(self.selected_groups),
+            identical=len(self.identical_groups),
+            aligned=None if self.family_groups is None else len(self.family_groups),
+            counted=None if self.counted_groups is None else len(self.counted_groups),
+            individual=len(self.individual_groups),
+            interval=len(self.interval_groups),
+            issue=self.issue,
+        )
+
+
+@dataclass(frozen=True, slots=True)
 class FoldingRegion:
     """One structural region with the original source records it intersects.
 
@@ -370,6 +402,7 @@ class FoldingRegion:
     folding: tuple[FoldedFractionChange, ...]
     folding_ddg: tuple[FoldingDDG, ...]
     structure_comparison: FormComparison | None
+    family: ConservationProfile | None = field(default=None, repr=False)
 
     @property
     def region(self) -> Region | None:
@@ -380,6 +413,59 @@ class FoldingRegion:
         """Identically placed reference positions in the region's selected overlap."""
         return tuple(
             s.reference_position for s in self.sites if s.status == "identical"
+        )
+
+    @property
+    def coverage(self) -> FoldingCoverage:
+        """Count positions with reported measurements at their original resolution.
+
+        Keep the source records and their interpretation issues on this
+        region. Use groups_for to inspect each assay individually.
+        """
+        selected = tuple(site.group_index for site in self.sites)
+        matched = tuple(site for site in self.sites if site.status == "identical")
+        identical = tuple(site.group_index for site in matched)
+        aligned = counted = None
+        if self.family is not None:
+            aligned = tuple(
+                s.group_index for s in matched if s.column_index is not None
+            )
+            if self.family.columns is not None:
+                counted = tuple(s.group_index for s in matched if s.column is not None)
+
+        individual = set()
+        intervals = set()
+        for row in self.protection:
+            if row.result is None and not (
+                isinstance(row.exchange, ExchangeMeasurement)
+                or isinstance(row.exchange, PulseProfile)
+                and row.exchange.curve_comparison
+            ):
+                continue
+            groups = _record_groups(matched, row)
+            if row.resolution == "interval":
+                intervals.update(groups)
+            else:
+                individual.update(groups)
+        for row in self.phi:
+            if row.kind == "measurement" and row.value is not None:
+                individual.update(_record_groups(matched, row))
+        for row in self.folding:
+            if row.delta is not None:
+                individual.update(_record_groups(matched, row))
+        for row in self.folding_ddg:
+            if row.kind == "measurement" and row.reported_value is not None:
+                individual.update(_record_groups(matched, row))
+
+        return FoldingCoverage(
+            extent=None if self.region is None else len(self.region.groups),
+            selected_groups=selected,
+            identical_groups=identical,
+            family_groups=aligned,
+            counted_groups=counted,
+            individual_groups=tuple(g for g in identical if g in individual),
+            interval_groups=tuple(g for g in identical if g in intervals),
+            issue=self.issue,
         )
 
     @property
@@ -593,6 +679,7 @@ class FoldingReview:
             intersect(self.environment.folding),
             intersect(self.environment.folding_ddg),
             self.structure_comparison,
+            self.environment.family,
         )
 
     def pulse_profiles_at(self, refolding_time) -> tuple[Protection, ...]:

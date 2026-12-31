@@ -10,6 +10,7 @@ from proteinmt._folding_evidence import (
 from proteinmt.biophysics._folding_review import (
     ExchangeMeasurement,
     ExchangePlacement,
+    FoldingCoverage,
     FoldingPosition,
     FoldingRegion,
     FoldingReview,
@@ -45,6 +46,7 @@ __all__ = [
     "ExchangeMeasurement",
     "ExchangePlacement",
     "FoldedFractionChange",
+    "FoldingCoverage",
     "FoldingDDG",
     "FoldingPosition",
     "FoldingPredictionComparison",

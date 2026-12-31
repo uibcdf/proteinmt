@@ -171,3 +171,5 @@ ambiguous placement. The kinetic and equilibrium records refer to
 different experimental pairs at the same reference position. Report
 the original interval, the two placements and the separate contrasts
 when describing the evidence for this region.
+
+[Next, inspect the coverage of each region](25_regional_coverage.md).

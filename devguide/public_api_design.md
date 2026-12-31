@@ -139,6 +139,24 @@ The [tests](../tests/test_function.py) keep score reporting and explicit
 negation separate. The [molecular controls](evidence/test_functional_annotation.py)
 check that an identical sequence cannot establish identity of forms.
 
+**Scope check · 30 December 2026.** At Sabueso revision
+`c45fce89b81e1ff64d8625ff82267c42fbe64cbc`, `Card.annotation_support`
+links stored field values to their source statements, flags gaps and
+preserves alternative assertions. `Card.residue_knowledge` reads the
+source positions and tracks. `Card.compare_constructs` checks the
+deposited construct against the card. Use those operations directly
+for those questions. See the [source reader](https://git.uibcdf.org/MolI/sabueso/src/commit/c45fce89b81e1ff64d8625ff82267c42fbe64cbc/sabueso/core/annotation_support.py#L127)
+and [card methods](https://git.uibcdf.org/MolI/sabueso/src/commit/c45fce89b81e1ff64d8625ff82267c42fbe64cbc/sabueso/core/card.py).
+
+The [functional control](evidence/test_functional_annotation.py) uses
+an illustrative claim on the doublecortin reference interval `[250, 257)`.
+All seven positions match the subject sequence. The deposited copies
+represent three and seven positions respectively. Both retain the same
+source evidence, with `subject_status=None` for the distinct form.
+This is the specific question that warrants `assess_functional_annotation`.
+Keep the source-only path for supplied hypotheses and explicit directions
+when a reader needs a baseline for that comparison.
+
 ### Single sequence profiles
 
 **28 December 2026.** [`biophysics.review_position_profile`](../docs/api.md#single-sequence-profiles)

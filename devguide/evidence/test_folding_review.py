@@ -103,6 +103,13 @@ def test_region_preserves_intervals_and_keeps_copies_separate(system, inputs):
     assert first.protection[0] is second.protection[0] is interval
     assert first.groups_for(interval) == (4, 5, 6)
     assert second.groups_for(interval) == (14, 15)
+    assert first.coverage.individual_groups == (5,)
+    assert first.coverage.interval_groups == (4, 5, 6)
+    assert second.coverage.selected_groups == (14, 15, 16)
+    assert second.coverage.identical_groups == (14, 15)
+    assert second.coverage.counted_groups == second.coverage.family_groups == (14, 15)
+    assert second.coverage.individual_groups == (15,)
+    assert second.coverage.interval_groups == (14, 15)
     regions = report.regions_for_structure(0)
     assert [r.anchor_site.group_index for r in regions] == [4, 14]
     assert [r.region for r in regions] == [first.region, second.region]
@@ -147,6 +154,9 @@ def test_ambiguous_position_has_no_group_even_when_neighbor_is_selected(
     assert view.environment.for_group(16).status == "unpaired_group"
     unmatched = view.region_for_group(16)
     assert unmatched.region is not None and unmatched.issue == "no_identical_positions"
+    assert unmatched.coverage.issue == "no_identical_positions"
+    assert unmatched.coverage.selected_groups == (16,)
+    assert unmatched.coverage.identical_groups == ()
     assert unmatched.reference_positions == unmatched.protection == ()
     assert unmatched.sites[0].status == "unpaired_group"
     assert view.regions_for_structure(0)[1].issue == "no_identical_positions"
@@ -244,6 +254,14 @@ def test_withdrawal_and_prediction_leave_measurement_absent(report, inputs):
         assert point.measured_phi == ()
         assert point.protection == (interval,) and point.folding_ddg == (energy,)
     assert saved.for_group(15).predicted_phi == (predicted,)
+    only_prediction = replace(
+        saved, protection=(), environment=replace(saved.environment, folding_ddg=())
+    )
+    assert only_prediction.region_for_group(15).coverage.individual_groups == ()
+    zero = replace(only_prediction, phi=(replace(phi, value=0.0),))
+    assert zero.region_for_group(15).coverage.individual_groups == (15,)
+    missing = replace(zero, phi=(replace(phi, value=None),))
+    assert missing.region_for_group(15).coverage.individual_groups == ()
     assert report.for_group(15).measured_phi == (phi,)
     with pytest.raises(ValueError, match="method_revision"):
         replace(phi, kind="prediction")
@@ -267,6 +285,19 @@ def test_native_protection_is_independent_of_early_protection(report, inputs):
     assert combined.for_position(5).protection == (interval, native)
     assert native.resolution == "residue" and native.result is None
     assert combined.for_position(6).protection == (interval,)
+    view = combined.region_for_group(5)
+    assert view.coverage.interval_groups == (5,)
+    assert replace(view, phi=(), folding_ddg=()).coverage.individual_groups == ()
+
+
+def test_energy_coverage_keeps_reported_limits_and_excludes_predictions(report, inputs):
+    _, _, _, energy = inputs
+    view = replace(report.region_for_group(5), phi=(), protection=())
+    assert view.coverage.individual_groups == (5,)
+    prediction = replace(energy, kind="prediction")
+    assert replace(view, folding_ddg=(prediction,)).coverage.individual_groups == ()
+    missing = replace(energy, reported_value=None, value=None, form_value=None)
+    assert replace(view, folding_ddg=(missing,)).coverage.individual_groups == ()
 
 
 def test_different_conditions_block_energy_comparison_and_keep_fraction_separate(
@@ -307,6 +338,7 @@ def test_different_conditions_block_energy_comparison_and_keep_fraction_separate
     assert point.folding_ddg == (energy, second) and energy.value == second.value
     region = review.region_for_group(5)
     assert region.folding == (fraction,) and region.groups_for(fraction) == (5,)
+    assert replace(region, phi=(), folding_ddg=()).coverage.individual_groups == (5,)
     assert review.regions_for_record(fraction, structure_index=0) == (region,)
     assert region.folding_ddg == (energy, second)
     assert energy.comparison_issues(second) == ("different_conditions",)
@@ -425,6 +457,8 @@ def test_unassessed_chain_retains_the_original_exposure_without_a_region():
     assert report.regions_for_structure(0) == ()
     view = report.region_for_group(4)
     assert view.issue == "unassessed_chain" and view.region is None
+    assert view.coverage.extent is None and view.coverage.issue == "unassessed_chain"
+    assert view.coverage.selected_groups == ()
     assert view.anchor_site.status == "unassessed_molecular_chain"
     assert view.environment.anchor.sasa is not None
     assert view.environment.rows == view.sites == view.reference_positions == ()
