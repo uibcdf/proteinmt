@@ -102,7 +102,8 @@ The scientific result must stand on its own. A journal ID alone cannot
 restore a missing model or recover a position map. A result can be portable
 even when execution cannot be reproduced. Verify enabled, disabled and
 unavailable capture paths, failure handling and redaction independently.
-The current review exercises no ProteinMT journal integration.
+The initial review predated journal integration. See the [current
+recording inventory](#biophysical-review-records) and dated checks below.
 
 The [provider review](optional_engine_review.md) records the applicable
 argument, dependency, quantity and diagnostic boundaries. Package import
@@ -240,6 +241,35 @@ PyUnitWizard continues to own the energy conversions. Standalone form
 and contrast helpers, other scientific operations and installed
 qualification remain outside these three checks. Revisit at the next
 independent operation, provider change or installed package review.
+
+### Biophysical review records
+
+**31 December 2026 · source follow-up.** Four additional public
+functions bring the total to 38 across six namespaces. They and the
+existing `compare_properties` accept keyword-only `return_recorda`,
+bringing the recorded operations to 20. Seven have earlier installed
+evidence. The [biophysical study](evidence/biophysical_review.md)
+documents the new source checks.
+
+| Public operation | Profile | What the record explains |
+| --- | --- | --- |
+| `biophysics.review_exposure` | `protein_exposure` | Scale source, optional system ID, coordinate rule, original frame scope, exclusions and eligible ratios. The existing `structure_summary` runs as a child. |
+| `biophysics.compare_exposure` | `exposure_comparison` | Ordered frame and chain indices, pairing axis, group support for areas and ratios, and unmatched counts. |
+| `biophysics.review_property_series` | `property_series` | Form IDs, source IDs for short materialized tables, endpoints, limits, missing fields and differences from a declared structural specimen. |
+| `biophysics.compare_property_series` | `property_series_comparison` | Explicit pairing, subtraction order, unpaired and reused inputs, withheld results and propagated uncertainty counts. |
+| `biophysics.compare_properties` | `property_comparison` | Actual sources and endpoints, sign convention, correlation, result unit, bound and exclusion reasons for each comparison. |
+
+The last call retains its identity inside both the series comparison
+and the verification of a supplied property comparison. Earlier records
+predate that child. Capture policy applies to each operation. Keep
+identifiers nonconfidential. Retain the original molecular reports,
+scale table and assay records separately. ArgDigest validates inputs,
+DepDigest resolves the optional providers and PyUnitWizard handles
+physical quantities. These decisions consume the existing measurements.
+No new molecular engine, acquisition route, attribution service or
+package dependency was introduced. Review this inventory when the
+provider, eligibility rule, public operation or capture policy changes.
+Installed evidence and MolSysSuite acceptance remain separate.
 
 ### Structural evidence records
 

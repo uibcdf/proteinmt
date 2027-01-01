@@ -299,3 +299,182 @@ def test_reject_invalid_records_and_request():
     ):
         with pytest.raises(ValueError):
             replace(FIRST, **options)
+
+
+def _series():
+    reference = bio.review_property_series(REF, (FIRST, replace(FIRST, source="spare")))
+    alternate = bio.review_property_series(
+        ALT,
+        (
+            SECOND,
+            replace(SECOND, source="bound", relation=">=", uncertainty=None),
+            replace(SECOND, source="missing", value=None, uncertainty=None),
+            replace(
+                SECOND,
+                source="unmatched",
+                conditions=replace(CONDITIONS, temperature="310 K"),
+            ),
+            replace(
+                SECOND, source="unspecified", conditions=replace(CONDITIONS, ph=None)
+            ),
+        ),
+    )
+    return reference, alternate
+
+
+def test_property_inventory_preserves_originals_limits_and_missing_conditions(puw):
+    first, second = _series()
+    assert first.for_source("study.r").reading is FIRST
+    assert puw.get_value(second.for_source("study.a").value, to_unit="kJ/mol") == 12
+    assert puw.get_value(first.rows[0].conditions.observation_time, to_unit="s") == 60
+    assert second.counts == {"point": 3, "limit": 1, "missing": 1}
+    assert second.for_source("missing").relation is None
+    assert second.for_source("missing").issues == ("missing_value",)
+    assert second.for_source("bound").relation == ">="
+    assert second.for_source("bound").uncertainty_issues == ("missing_uncertainty",)
+    assert second.for_source("unspecified").issues == ("unknown_ph",)
+    assert first.compatible_sources("study.r", second) == ("study.a", "bound")
+    assert second.compatible_sources("unspecified", first) == ()
+    assert first.for_endpoint("molar_solubility") == ()
+    assert second.for_endpoint("molar_energy") == second.rows
+    assert bio.review_property_series(REF, [SECOND]).rows[0].issues == (
+        "different_form",
+    )
+    assert bio.review_property_series(REF, []).counts == {}
+
+
+def test_mixed_endpoint_inventory_handles_absolute_temperatures_and_molar_zero(puw):
+    temperature = replace(
+        FIRST,
+        source="transition",
+        endpoint="transition_temperature",
+        definition="midpoint",
+        value=puw.quantity(25, "degC"),
+        uncertainty="1 K",
+    )
+    soluble = replace(
+        FIRST,
+        source="soluble",
+        endpoint="molar_solubility",
+        definition="equilibrium",
+        value="0 mM",
+        uncertainty="0.1 mM",
+        uncertainty_definition=None,
+    )
+    with puw.context(
+        default_form="pint", standard_units=["kcal/mol", "angstrom", "ps"]
+    ):
+        policy = puw.configure.get_standard_units()
+        report = bio.review_property_series(REF, iter([temperature, soluble, FIRST]))
+        assert puw.configure.get_standard_units() == policy
+        assert puw.get_value(report.rows[0].value, to_unit="K") == pytest.approx(298.15)
+        assert puw.get_value(report.rows[1].value, to_unit="mol/L") == 0
+        assert puw.get_value(
+            report.rows[1].uncertainty, to_unit="mol/L"
+        ) == pytest.approx(0.0001)
+        assert report.rows[1].uncertainty_issues == ("unknown_uncertainty_definition",)
+        assert report.for_endpoint("molar_energy")[0].reading is FIRST
+    with pytest.raises(ValueError):
+        bio.review_property_series(
+            REF, [replace(temperature, uncertainty=puw.quantity(1, "degC"))]
+        )
+    with pytest.raises(ValueError):
+        bio.review_property_series(REF, [replace(soluble, value="-1 mM")])
+
+
+def test_property_pairing_is_explicit_and_discloses_reuse_and_unpaired_sources(puw):
+    left, right = _series()
+    pairs = [
+        bio.PropertyPair("study.r", name, 0)
+        for name in ("study.a", "bound", "missing", "unmatched")
+    ]
+    result = bio.compare_property_series(left, right, pairs=iter(pairs))
+    assert result.counts == {"point": 1, "limit": 1, "withheld": 2}
+    assert result.unpaired_reference == ("spare",)
+    assert result.unpaired_alternate == ("unspecified",)
+    assert result.reused_reference == ("study.r",) and not result.reused_alternate
+    assert result.for_pair("spare", "bound") is None
+    assert result.for_pair("study.r", "study.a") == _compare(correlation=0)
+    assert puw.get_value(result.rows[0].uncertainty, to_unit="kJ/mol") == pytest.approx(
+        0.5
+    )
+    assert result.rows[1].relation == ">=" and result.rows[1].uncertainty is None
+    assert result.rows[2].issues == ("alternate_missing_value",)
+    assert result.rows[3].issues == ("different_temperature",)
+    other = bio.compare_property_series(
+        left, right, pairs=pairs, order="reference_minus_alternate"
+    )
+    assert other.rows[1].relation == "<="
+    assert puw.get_value(other.rows[1].difference, to_unit="kJ/mol") == -2
+    assert bio.compare_property_series(left, right, pairs=[]).unpaired_reference == (
+        "study.r",
+        "spare",
+    )
+
+
+def test_series_rejects_unknown_ids_duplicates_and_invalid_correlations():
+    left, right = _series()
+    with pytest.raises(ValueError, match="distinct"):
+        bio.review_property_series(REF, [FIRST, FIRST])
+    with pytest.raises(TypeError):
+        bio.review_property_series(REF, {"one": FIRST})
+    with pytest.raises(ValueError):
+        left.for_endpoint("other")
+    with pytest.raises(TypeError):
+        bio.compare_property_series(left, right, pairs=[("study.r", "bound")])
+    for pairs in [
+        [bio.PropertyPair("study.r", "other")],
+        [bio.PropertyPair("study.r", "bound", True)],
+        [bio.PropertyPair("study.r", "bound")] * 2,
+    ]:
+        with pytest.raises(ValueError):
+            bio.compare_property_series(left, right, pairs=pairs)
+    with pytest.raises(ValueError):
+        bio.compare_property_series(left, left, pairs=[])
+
+
+def test_recorded_pairs_reopen_individually_and_follow_capture_policy(tmp_path):
+    rec = pytest.importorskip("recorda")
+    if not hasattr(rec, "call"):
+        pytest.skip("requires recorda.call")
+    _, right = _series()
+    path = tmp_path / "properties.jsonl"
+    pairs = [
+        bio.PropertyPair("study.r", "study.a", 0),
+        bio.PropertyPair("study.r", "missing"),
+    ]
+    with rec.session("series", path=path):
+        left, review = bio.review_property_series(
+            REF, iter([FIRST]), return_recorda=True
+        )
+        result, view = bio.compare_property_series(
+            left, right, pairs=pairs, return_recorda=True
+        )
+    assert rec.inspect_operation(path, review.operation_id) == review
+    assert review.operations[0]["inputs"]["sources_omitted"] is True
+    assert rec.inspect_operation(path, view.operation_id) == view
+    root, point, missing = view.operations
+    assert root["outputs"]["comparisons"]["counts"] == result.counts
+    assert point["outputs"]["comparison"]["uncertainty_propagated"] is True
+    assert missing["outputs"]["comparison"]["issues"] == ["alternate_missing_value"]
+    assert point["inputs"]["reference_source"] == FIRST.source
+    assert REF.sequence not in view.to_json()
+    with rec.session(
+        "hidden",
+        path=tmp_path / "private.jsonl",
+        capture_policy=rec.CapturePolicy(inputs=False),
+    ):
+        _, hidden = bio.compare_property_series(
+            left, right, pairs=pairs, return_recorda=True
+        )
+    assert (
+        FIRST.source not in hidden.to_json() and SECOND.source not in hidden.to_json()
+    )
+    failure = tmp_path / "error.jsonl"
+    with rec.session("error", path=failure):
+        with pytest.raises(ValueError):
+            bio.compare_property_series(
+                left, right, pairs=[*pairs, bio.PropertyPair("study.r", "no")]
+            )
+    (op,) = rec.inspect(failure).operations
+    assert rec.inspect_operation(failure, op["id"]).status == "failed"

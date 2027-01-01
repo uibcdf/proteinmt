@@ -63,6 +63,11 @@ when substituting your own inputs.
 | [53. Which residue does “3” identify?](53_deposit_numbers.md) | Match a deposited sequence and look up a number in a specific copy | 1TCD and 5IP4 |
 | [54. Which coordinates have a source?](54_coordinate_history.md) | Audit a region and correct a hypothetical conflict | 1TCD |
 | [55. How far does a protection measurement reach?](55_protection_context.md) | Trace an amide probe to a helix in a different specimen | 1MBO |
+| [56. How exposed is this part of the protein?](56_protein_exposure.md) | Inspect measured area and apply a named scale to a subset | 181L |
+| [57. Which models contributed to this exposure range?](57_model_exposure.md) | Compare a shared selection and a moving selection | Trp-Cage |
+| [58. Does the comparison survive a coordinate provenance check?](58_copy_exposure.md) | Restrict paired areas to positions with explicit records | 1TCD |
+| [59. Can several assay tables be compared?](59_property_series.md) | Identify eligible reports, name pairs and trace reuse | Synthetic solubility data |
+| [60. Does this assay describe the protein in my structure?](60_property_context.md) | Keep whole-protein measurements with their actual specimens | Myoglobin |
 
 ## Setup
 
@@ -146,7 +151,10 @@ optional archive and molecular sections of lesson 50 use the
 Lessons 51–55 use the molecular setup and [verified local inputs](../../devguide/evidence/structural_evidence.md).
 Lesson 53 needs MolSysMT with `topology.get_deposited_sequence`.
 
-To check all 55 lessons in a prepared checkout, run the following
+Lessons 56–58 and 60 use the molecular setup and the [biophysical study inputs](../../devguide/evidence/biophysical_review.md).
+Lesson 59 uses the package and PyUnitWizard.
+
+To check all 60 lessons in a prepared checkout, run the following
 tests. Each lesson starts with a fresh namespace and shares variables
 between its own cells. A separate check looks for direct calls to each
 public function in the Python cells. The command register covers the
@@ -219,6 +227,8 @@ Keep an independent answer key separate from the worked lessons.
 | C1, structural support | [51](51_structure_summary.md), [52](52_frame_changes.md) | Inspect the denominator, boundary evidence and missing selection per model. |
 | M1, declarations and evidence | [53](53_deposit_numbers.md), [54](54_coordinate_history.md), [controls](../../devguide/evidence/test_coordinate_history.py) | Distinguish chain labels, missing declarations, gaps and conflicting sources. |
 | M1 and B1, experimental scope | [55](55_protection_context.md), [interval controls](../../devguide/evidence/test_folding_review.py) | Keep the source resolution while inspecting a complete region. |
+| B1 and C1, exposure | [56](56_protein_exposure.md), [57](57_model_exposure.md), [58](58_copy_exposure.md) | Compare the contributors to an area total, a relative mean and a difference between copies. |
+| B1 and B2, whole-protein measurements | [59](59_property_series.md), [60](60_property_context.md), [controls](../../tests/test_properties.py) | Resolve measurement pairs and preserve unpaired sources and form differences. |
 | B1 and B2, measured properties | [12](12_properties.md), [comparison controls](../../devguide/scientific_benchmarks.md#b2-property-and-variant-comparisons) | Name the blocking condition, preserve bounds under reversal and require a correlation before combining standard uncertainties. |
 | M1, F3, B1 and B2 together | [5](05_folding.md#test-whether-two-records-concern-the-same-change) | Keep one interval and two distinct perturbations across copies. |
 | E1 and E2, evidence changes | [6](06_evidence.md), [saved records](../../devguide/evidence/README.md) | Recover the same occurrences and revisit affected conclusions only. |

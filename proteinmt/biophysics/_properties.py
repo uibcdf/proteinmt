@@ -7,6 +7,7 @@ from typing import Literal
 
 from proteinmt._display import _summary
 from proteinmt._measurements import _REVERSE_RELATION, _scalar_quantity
+from proteinmt._recording import _operation
 from proteinmt.variant import FormComparison, ProteinForm, _require_text
 
 _Endpoint = Literal["molar_energy", "transition_temperature", "molar_solubility"]
@@ -145,12 +146,13 @@ def _physical(puw, value, unit, name, *, uncertainty=False):
 
 
 def _conditions(puw, reading, side, issues):
+    prefix = f"{side}_" if side else ""
     checked = {}
     for field in fields(AssayConditions):
         key = field.name
         value = getattr(reading.conditions, key)
         if value is None:
-            issues.append(f"{side}_unknown_{key}")
+            issues.append(f"{prefix}unknown_{key}")
         elif key in _CONDITION_UNITS and not _inapplicable(value):
             value = _physical(puw, value, _CONDITION_UNITS[key], key)
         checked[key] = value
@@ -180,19 +182,20 @@ def _difference_relation(alternate, reference):
 
 def _read(puw, reading, form, side, issues):
     """Validate each supplied measurement even when its counterpart is missing."""
+    prefix = f"{side}_" if side else ""
     if reading is None:
-        issues.append(f"{side}_missing_reading")
+        issues.append(f"{prefix}missing_reading")
         return None, None, {}
     if reading.form != form:
-        issues.append(f"{side}_different_form")
+        issues.append(f"{prefix}different_form")
     for name in ("assay", "definition"):
         if getattr(reading, name) is None:
-            issues.append(f"{side}_unknown_{name}")
+            issues.append(f"{prefix}unknown_{name}")
     conditions = _conditions(puw, reading, side, issues)
     unit = _UNITS[reading.endpoint]
     value = uncertainty = None
     if reading.value is None:
-        issues.append(f"{side}_missing_value")
+        issues.append(f"{prefix}missing_value")
     else:
         quantity = _physical(puw, reading.value, unit, reading.endpoint)
         value = float(puw.get_value(quantity, to_unit=unit))
@@ -245,7 +248,8 @@ def compare_properties(
     alternate_reading: PropertyReading | None,
     order: _Order = "alternate_minus_reference",
     correlation: float | None = None,
-) -> PropertyComparison:
+    return_recorda: bool = False,
+) -> PropertyComparison | tuple[PropertyComparison, object]:
     """Compare independently supplied measurements on two declared forms.
 
     Check each measured form against its requested form. Assay, endpoint,
@@ -257,9 +261,51 @@ def compare_properties(
     correlation support uncertainty propagation. No independence assumption
     or interpretation of the biological effect follows from the subtraction.
     """
+    first, second = reference_reading, alternate_reading
+    with _operation(
+        "biophysics.compare_properties",
+        "property_comparison",
+        return_recorda,
+        inputs=lambda: {
+            "reference": reference.form_id
+            if isinstance(reference, ProteinForm)
+            else None,
+            "alternate": alternate.form_id
+            if isinstance(alternate, ProteinForm)
+            else None,
+            "reference_source": first.source
+            if isinstance(first, PropertyReading)
+            else None,
+            "alternate_source": second.source
+            if isinstance(second, PropertyReading)
+            else None,
+        },
+        parameters={"order": order, "correlation": correlation},
+        omit=("reference_reading", "alternate_reading"),
+    ) as run:
+        result = _compare(reference, alternate, first, second, order, correlation)
+        if run is not None and run.captures_outputs:
+            unit = _UNITS[first.endpoint] if result.difference is not None else None
+            run.output(
+                "comparison",
+                {
+                    "provider": "pyunitwizard",
+                    "reference_endpoint": first.endpoint if first else None,
+                    "alternate_endpoint": second.endpoint if second else None,
+                    "relation": result.relation,
+                    "unit": unit,
+                    "issues": result.issues,
+                    "uncertainty_issues": result.uncertainty_issues,
+                    "uncertainty_propagated": result.uncertainty is not None,
+                },
+                structured=True,
+            )
+    return result if run is None else run.result(result)
+
+
+def _compare(reference, alternate, first, second, order, correlation):
     from proteinmt.biophysics._property_arguments import property_request
 
-    first, second = reference_reading, alternate_reading
     forms = property_request(reference, alternate, first, second, order, correlation)
 
     from proteinmt._providers import quantities

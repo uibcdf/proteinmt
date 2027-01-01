@@ -7,6 +7,18 @@ from proteinmt._folding_evidence import (
     review_folded_fraction,
     review_folding_ddg,
 )
+from proteinmt.biophysics._exposure import (
+    ExposureProfile,
+    ExposureReading,
+    ExposureReview,
+    ExposureScope,
+    review_exposure,
+)
+from proteinmt.biophysics._exposure_comparison import (
+    ExposureChange,
+    ExposureComparison,
+    compare_exposure,
+)
 from proteinmt.biophysics._folding_review import (
     ExchangeMeasurement,
     ExchangePlacement,
@@ -62,6 +74,14 @@ from proteinmt.biophysics._properties import (
     PropertyReading,
     compare_properties,
 )
+from proteinmt.biophysics._property_series import (
+    PropertyObservation,
+    PropertyPair,
+    PropertySeries,
+    PropertySeriesComparison,
+    compare_property_series,
+    review_property_series,
+)
 from proteinmt.biophysics._proteoform_ddg import (
     FeatureContext,
     ProteoformDDGEntry,
@@ -75,6 +95,12 @@ __all__ = [
     "CopyPosition",
     "ExchangeMeasurement",
     "ExchangePlacement",
+    "ExposureChange",
+    "ExposureComparison",
+    "ExposureProfile",
+    "ExposureReading",
+    "ExposureReview",
+    "ExposureScope",
     "FeatureContext",
     "FoldedFractionChange",
     "FoldingCoverage",
@@ -105,7 +131,11 @@ __all__ = [
     "ProfileSupport",
     "ProfileUnit",
     "PropertyComparison",
+    "PropertyObservation",
+    "PropertyPair",
     "PropertyReading",
+    "PropertySeries",
+    "PropertySeriesComparison",
     "ProteoformDDGEntry",
     "ProteoformDDGReview",
     "Protection",
@@ -113,14 +143,18 @@ __all__ = [
     "PulseProfile",
     "SubstitutionContext",
     "assess_folding_evidence",
+    "compare_exposure",
     "compare_folding_predictions",
     "compare_position_profiles",
     "compare_profile_panel",
     "compare_properties",
+    "compare_property_series",
     "project_position_profiles",
+    "review_exposure",
     "review_folded_fraction",
     "review_folding_ddg",
     "review_label_revision",
     "review_position_profile",
+    "review_property_series",
     "review_proteoform_ddg",
 ]

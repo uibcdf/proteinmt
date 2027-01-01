@@ -7,6 +7,38 @@ answer and a test that can disprove it. The phase numbers and identifiers
 are planning references. Follow the [reporting protocol](reporting_protocol.md)
 for independently closable work.
 
+## Ten milestones for biophysical characterization
+
+**31 December 2026 · source implementation.** After the [structural
+checks](#ten-milestones-for-structural-evidence), two decisions still
+required work outside the public API. The [WW exercise](evidence/phi_exposure.md)
+normalized areas in its study code. The [property example](../docs/cookbook/12_properties.md)
+covered a single pair. The [new study](evidence/biophysical_review.md)
+brings both decisions into the experimental API and checks the link
+between a measured specimen and an existing molecular projection.
+
+| Milestone | Implemented answer | Acceptance example |
+| --- | --- | --- |
+| 1. B1 and C1, area coverage | Count each selected amino acid once and retain the original measurement and its eligibility. | [Zero, incomplete atoms and omitted water](../tests/test_structure_summary.py) |
+| 2. B1, reference scale | Normalize with positive unit-bearing areas from a named source. Retain unsupported names and values above one. | [Two entries and a complete run](../docs/cookbook/56_protein_exposure.md) |
+| 3. C1, regional exposure | Inspect selected, chain and complete run totals. Withhold a total if any area is missing. | [181L](../docs/cookbook/56_protein_exposure.md) |
+| 4. C1 and B1, multiple models | Preserve contributing structures, missed selections and separate chemical states in a residue's exposure range. | [Trp-Cage](../docs/cookbook/57_model_exposure.md) and [20 WW models](../docs/cookbook/27_relative_exposure.md) |
+| 5. M1, coordinate evidence | Restrict eligibility to explicit observations on the correct frame and copy when requested. | [1TCD source records and a conflict](evidence/test_coordinate_history.py) |
+| 6. B1, paired exposure | Compare areas and ratios on their own common support. Recover unpaired residues and reverse the sign on reversal. | [Two copies and a gap](../docs/cookbook/58_copy_exposure.md) |
+| 7. B1, whole-form inventory | Inspect original and normalized quantities, uncertainty, point values, limits and missing observations by source and endpoint. | [Three endpoints](../tests/test_properties.py) |
+| 8. B2, compatibility | Identify matching assay definitions and conditions with unit conversion. Keep replicate identity open. | [Different pH and equivalent times](../docs/cookbook/59_property_series.md) |
+| 9. B2, paired tables | Evaluate explicit pairs through the existing physical comparison. Preserve repeated controls, omissions and reasons for withholding a result. | [Signed bounds and correlated errors](../tests/test_properties.py) |
+| 10. M1 and B1, specimen identity | Relate a whole-protein inventory to a structural review with matching declared sequences. Retain differences in chemical state and unknown processing. | [Oxy, apo and cyanide-bound myoglobin](../docs/cookbook/60_property_context.md) |
+
+**Next evidence.** Seek a separately sourced assay table with documented
+replicate identities, matched forms and measurement errors. Obtain
+independent reference areas for a declared atom inventory before
+interpreting numerical accuracy. Keep the [original reader exercise](../docs/cookbook/45_reader_packet.md),
+documented reconstruction, biological boundaries and prior experimental
+questions open. Recheck the [recording decisions](architecture.md#biophysical-review-records)
+and the complete installed package in a coordinated turn. The local
+API controls do not qualify a prediction method.
+
 ## Ten milestones for structural evidence
 
 **31 December 2026 · experimental API.** The next open question after

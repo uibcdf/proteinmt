@@ -1,6 +1,7 @@
 """Cross-check the alignment, deposited groups and published probe assignments."""
 
 from collections import Counter
+from dataclasses import replace
 
 import pytest
 
@@ -38,6 +39,45 @@ def review(system):
         protection=pulse_observations(),
         selection=[142, 9, 65, 24, 25, 141, 65],
     )
+
+
+def test_assay_series_keeps_whole_specimen_and_structural_scope_separate(review):
+    b = pmt.biophysics
+    exposure = b.review_exposure(review.environment)
+    row = b.PropertyReading(
+        source="illustrative missing assay",
+        form=APO_FORM,
+        assay=None,
+        endpoint="transition_temperature",
+        definition=None,
+        conditions=b.AssayConditions(),
+        value=None,
+    )
+    series = b.review_property_series(
+        APO_FORM, [row], exposure=exposure, structure_form=OXY_FORM
+    )
+    assert series.exposure is exposure
+    assert series.structure_comparison == review.structure_comparison
+    assert series.structure_comparison.differences == ("chemical_state",)
+    assert series.structure_comparison.unresolved == ("processing",)
+    assert len(series.rows) == 1 and len(exposure.region_for_group(65).rows) == 18
+    assert series.rows[0].reading is row and series.rows[0].value is None
+    with pytest.raises(ValueError, match="together"):
+        b.review_property_series(APO_FORM, [], exposure=exposure)
+    with pytest.raises(ValueError, match="sequence"):
+        b.review_property_series(
+            APO_FORM,
+            [],
+            exposure=exposure,
+            structure_form=replace(OXY_FORM, sequence="A" * 153),
+        )
+    with pytest.raises(TypeError, match="projection"):
+        b.review_property_series(
+            APO_FORM,
+            [],
+            exposure=b.review_exposure(review.environment.series),
+            structure_form=OXY_FORM,
+        )
 
 
 def test_regional_evidence_on_the_full_chain(system):

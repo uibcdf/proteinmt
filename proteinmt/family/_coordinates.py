@@ -244,17 +244,12 @@ class CoordinateReview:
         )
 
 
-def _review(environment, system_id, records):
-    chains = {p.chain.chain_index: p for p in environment.placements}
+def _group_positions(environment):
+    """Index only identical pairs on the complete paths, including unselected groups."""
     sequence = environment.reference_sequence
-    selected = {}
-    for report in environment.series.frames:
-        selected.setdefault(
-            report.frame.structure_index,
-            frozenset(row.group_index for row in report.rows),
-        )
     groups = {}
-    for chain, placement in chains.items():
+    for placement in environment.placements:
+        chain = placement.chain.chain_index
         for i in range(len(sequence)):
             status, group = _copy_match(placement, sequence, i)
             if status == "identical":
@@ -269,6 +264,19 @@ def _review(environment, system_id, records):
         )
         if groups.get(site.group_index) != expected:
             raise ValueError("selected site differs from the complete chain map")
+    return groups
+
+
+def _review(environment, system_id, records):
+    chains = {p.chain.chain_index: p for p in environment.placements}
+    sequence = environment.reference_sequence
+    selected = {}
+    for report in environment.series.frames:
+        selected.setdefault(
+            report.frame.structure_index,
+            frozenset(row.group_index for row in report.rows),
+        )
+    groups = _group_positions(environment)
     by_key = defaultdict(list)
     seen = set()
     for record in records:

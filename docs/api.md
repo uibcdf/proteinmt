@@ -593,6 +593,10 @@ the optional `peptide_product` recording boundary in the
 | `pmt.biophysics.compare_profile_panel` | Compare two saved methods [by protein and by connected family block](#compare-proteins-and-families). |
 | `pmt.biophysics.compare_folding_predictions` | Review [several archived series](#compare-several-folding-predictions) on the same ordered measurements. |
 | `pmt.biophysics.compare_properties` | Two forms and their individual `PropertyReading` records. Check [conditions, bounds and uncertainty](#compare-two-measurements) in `PropertyComparison`. |
+| `pmt.biophysics.review_exposure` | Inspect [absolute and relative exposure](#review-solvent-exposure) in a measured environment, family projection or coordinate review. |
+| `pmt.biophysics.compare_exposure` | Compare [models or copies on shared positions](#compare-exposure-between-models-or-copies) in a single review. |
+| `pmt.biophysics.review_property_series` | Review [an assay table for one specimen](#inspect-a-property-series) with optional molecular context. |
+| `pmt.biophysics.compare_property_series` | Follow [explicit measurement pairs](#pair-two-property-series), exclusions and reused readings. |
 | `pmt.biophysics.review_folded_fraction` | A pair of forms and readings on a folded-fraction scale. Inspect the original contrast, position, `delta` and limits on attribution. |
 | `pmt.biophysics.review_folding_ddg` | Two forms and one reported energy difference. Check the [whole-form and single-substitution results](#two-interpretations-of-a-reported-folding-energy) separately. |
 | `pmt.biophysics.review_proteoform_ddg` | One `ProteoformComparison` and reviewed `FoldingDDG` records. Inspect [measurements by pair](#folding-measurements-for-a-proteoform-pair), supported substitutions, uncertainties and exclusions. |
@@ -819,10 +823,105 @@ kJ/mol. An empty comparison has no estimate. See
 [lesson 41](cookbook/41_paired_errors.md). The optional Recorda profile
 is `folding_prediction_panel`.
 
+### Review solvent exposure
+
+`review_exposure(environment, *, reference_areas=None, source=None, observed_only=False, return_recorda=False)`
+accepts an `EnvironmentReport` or `EnvironmentSeries` from
+`get_residue_environment`. It also accepts a `FamilyEnvironment` or
+`CoordinateReview` to retain the existing correspondence. No coordinates,
+contacts or areas are recalculated. Read `review.structure` for the
+[original selection and missing evidence](#summarize-an-existing-environment).
+
+For relative accessibility, pass a mapping from exact loaded group names
+to positive reference areas, for example `{"GLU": "223 angstrom**2"}`,
+and name the table and convention in `source`. Each ratio is the measured
+solvent-accessible area divided by that group's reference area. Values
+above one remain visible. A missing entry prevents a ratio for that group.
+Omitting the entire scale keeps the absolute analysis available.
+
+| Read on an `ExposureReview` | Result |
+| --- | --- |
+| `for_structure(i)` | An `ExposureScope` with the distinct selected amino acids. Use `for_chain(k)` to restrict it to a loaded chain. |
+| `for_structure(i).for_group(g)` | A single `ExposureReading`. Inspect `area` in nm², `relative`, `area_issue`, `relative_issue` and the original `residue.sasa`. |
+| `for_group(g, chemical_state_index=k)` | An `ExposureProfile` across distinct frames of one state. `observations` uses `None` for selection misses. `relative_indices` identifies the contributors to `relative_range`. Specify the state if several are present. |
+| `region_for_group(g, structure_index=i)` | The complete run on that frame. Read `rows` in path order, `selected` for the overlap and `environment.issue` for an unresolved region. Specify the frame if several are present. |
+
+Within a scope `coverage` is the fraction with eligible areas.
+`total_area` requires a nonempty scope and a measurement for every
+residue. `mean_relative` weights each member of `relative_groups`
+equally. It is undefined when that set is empty. Inspect
+`above_reference` for ratios above one. A measured zero contributes.
+Chemical coverage and area eligibility follow the existing environment
+series. See [181L](cookbook/56_protein_exposure.md).
+
+With a coordinate review, `observed_only=True` requires explicit
+`observed` evidence for that frame and copy. Unmapped, conflicting and
+unknown positions remain in view. The filter changes eligibility alone.
+The original set of atoms occluding the surface stays fixed.
+
+### Compare exposure between models or copies
+
+`compare_exposure(review, *, structure_index, reference_structure_index, chain_index=None, reference_chain_index=None, return_recorda=False)`
+uses query minus reference within one chemical state. Omit both chain
+indices to compare selected groups by loaded index. Different chain
+indices require a projection. Only identical pairs at the same reference
+position can then be compared. Use `unpaired_query` and
+`unpaired_reference` to recover positions outside that common support.
+
+`for_group(g)` takes a selected query index and returns its
+`ExposureChange` or `None` for an unpaired group. Each change retains
+both readings. Inspect `area_groups` for the contributors to
+`total_delta_area`, and `relative_groups` for the contributors to
+`mean_delta_relative`. Ratios also require matching group names.
+`relative_issues` records exclusions on either side. Empty support
+gives `None` for that aggregate. See [two models](cookbook/57_model_exposure.md)
+and [two copies](cookbook/58_copy_exposure.md).
+
+### Inspect a property series
+
+`review_property_series(form, readings, *, exposure=None, structure_form=None, return_recorda=False)`
+accepts an ordered iterable of `PropertyReading` records with distinct
+source IDs. An empty series is valid. Use `for_endpoint(name)` or
+`for_source(id)` for individual `PropertyObservation` records. Inspect
+the original `reading` alongside `value`, `relation`, `conditions`,
+`uncertainty` and both issue lists. Normalized quantities use the
+[endpoint units below](#compare-two-measurements). `counts` distinguishes
+reported points, limits and missing values before any pair checks.
+
+To supply structural context, provide both a projected `ExposureReview`
+and a declared `structure_form`. Both forms must share the projection's
+complete reference sequence. For different forms, inspect
+`structure_comparison.differences` and `structure_comparison.unresolved`.
+An identical declaration needs no separate comparison. The operation
+checks the supplied declarations. It cannot certify the actual preparation
+or assign a whole-protein value to individual residues. See the
+[myoglobin example](cookbook/60_property_context.md).
+
+### Pair two property series
+
+Use `left.compatible_sources(source, right)` to find readings with
+matching endpoints, assay definitions and conditions. This check
+establishes neither replicate identity nor a finite difference between
+two limits. Supply the intended `PropertyPair(reference_source, alternate_source, correlation=None)`
+records to `compare_property_series(reference, alternate, *, pairs, order="alternate_minus_reference", return_recorda=False)`.
+The operation validates the complete pairing before comparing readings.
+Repeated pairs and unknown IDs raise errors.
+
+`rows` preserves one `PropertyComparison` per request, including
+withheld differences. `for_pair(a, b)` returns `None` for known IDs
+that were never paired. Inspect `unpaired_reference`, `unpaired_alternate`,
+`reused_reference` and `reused_alternate` separately. `counts`
+summarizes outcomes without pooling measurements. See the
+[solubility exercise](cookbook/59_property_series.md).
+
+These four calls and `compare_properties` support `return_recorda=True`
+for `(result, operation_record)`. The [operation inventory](../devguide/architecture.md#biophysical-review-records)
+describes the nested records and omissions.
+
 ### Compare two measurements
 
 `compare_properties(reference, alternate, *, reference_reading,
-alternate_reading, order="alternate_minus_reference", correlation=None)`
+alternate_reading, order="alternate_minus_reference", correlation=None, return_recorda=False)`
 compares one measured scalar on each of two distinct `ProteinForm`
 records. Use PyUnitWizard for physical quantities. [Lesson 12](cookbook/12_properties.md)
 shows how to interpret an excluded comparison and a censored result.

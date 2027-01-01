@@ -33,6 +33,7 @@ def _python_cells(document, *, before=None):
         COURSE / "41_paired_errors.md",
         COURSE / "46_label_revision.md",
         COURSE / "49_family_panel.md",
+        COURSE / "59_property_series.md",
     ],
 )
 def test_installed_examples(document):

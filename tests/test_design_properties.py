@@ -74,7 +74,9 @@ def test_design_record_keeps_limits_orders_and_omissions(tmp_path):
         )
     assert assessment.attempts == (attempt,)
     assert rec.inspect_operation(path, journal.operation_id) == journal
-    (op,) = journal.operations
+    op, comparison = journal.operations
+    assert comparison["outputs"]["comparison"]["relation"] == "<="
+    assert comparison["outputs"]["comparison"]["unit"] == "kJ/mol"
     assert op["inputs"]["attempt_0"] == "trial-p"
     assert op["parameters"]["rule_0_threshold"] == "2000 J/mol"
     assert op["parameters"]["rule_0_comparison_unit"] == "kJ/mol"

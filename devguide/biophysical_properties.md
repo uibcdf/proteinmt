@@ -55,6 +55,31 @@ Physical quantities require a property-specific definition and the
 existing PyUnitWizard boundary. A new prediction method requires its
 own review.
 
+## Solvent exposure and whole-protein measurements
+
+**31 December 2026 · experimental API.** Start with the
+[loaded environment](protein_characterization.md#inspect-residue-accessibility).
+Use [`review_exposure`](../docs/api.md#review-solvent-exposure) for a
+regional total, the relative exposure of individual groups or the
+observed range across a chemical state. The caller chooses and names
+the scale. [Lesson 56](../docs/cookbook/56_protein_exposure.md) uses two
+entries from a published table. [Lesson 27](../docs/cookbook/27_relative_exposure.md)
+uses all the required entries to revisit a previous result.
+
+Ask separately which positions support a comparison between two
+models and what remains when requiring coordinate records. Inspect
+the [paired denominators](../docs/api.md#compare-exposure-between-models-or-copies).
+The measured area, the supplied reference area and the accessible
+fraction in an experimental assay would answer different questions.
+
+For an [assay series](../docs/api.md#inspect-a-property-series), keep
+the original values, the units used by the study and every incomplete
+row. Inspect candidate matches before specifying [measurement pairs](../docs/api.md#pair-two-property-series).
+Only compare observations under compatible definitions. Keep the
+limits, uncertainty definitions and reuse of controls visible. The
+[myoglobin case](../docs/cookbook/60_property_context.md) illustrates
+why the assay may remain separate from a loaded structure.
+
 ## Review observed folding changes
 
 The [checkout example](protein_families_and_evolution.md#inspect-conserved-residues-on-a-loaded-protein)

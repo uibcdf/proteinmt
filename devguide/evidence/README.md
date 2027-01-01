@@ -16,6 +16,10 @@ The [Linux installation study](installed_review.md) records the
 complete suite, local wheel, Recorda and fixed controls with the
 installed disorder provider.
 
+The [biophysical review](biophysical_review.md) covers lessons 56–60
+and the replay of lesson 27. It checks when area comparisons and
+assay contrasts have comparable inputs, counts and units.
+
 The [structural evidence study](structural_evidence.md) connects
 lessons 51–55 to chain summaries, deposited numbering, coordinate
 records and coverage of a protection measurement on a loaded protein.

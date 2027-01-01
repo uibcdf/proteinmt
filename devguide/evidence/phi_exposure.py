@@ -66,10 +66,24 @@ def fn_observations(sampling):
     return result
 
 
-def relative_ww_observations():
-    """Rescale the two endpoints of the existing WW exposure summaries."""
+AREA_SOURCE = "Tien et al. (2013), Table 1, theoretical ASA"
+
+
+def reference_areas():
+    """Ask MolSysMT for group names and attach the published area unit."""
+    import molsysmt as msm
     import pyunitwizard as puw
 
+    return {
+        msm.convert(
+            "amino_acids_1:" + code, to_form="string:amino_acids_3"
+        ).upper(): puw.quantity(area, "angstrom**2")
+        for code, area in MAX_AREA.items()
+    }
+
+
+def relative_ww_observations():
+    """Recover the WW exposure ranges through the public API."""
     sampling = ww_sampling()
     env = pmt.family.project_family_environment(
         load_2kcf(),
@@ -80,6 +94,9 @@ def relative_ww_observations():
         structure_indices=tuple(range(20)),
         selection=list(range(2, 36)),
     )
+    exposure = pmt.biophysics.review_exposure(
+        env, reference_areas=reference_areas(), source=AREA_SOURCE
+    )
     result = {}
     for row in site_summaries():
         site = env.for_group(int(row.label[1:]) - 4)
@@ -88,12 +105,10 @@ def relative_ww_observations():
         estimate = sampling.for_group(env, site.group_index)
         if row.span is None or estimate.status == "incomparable":
             continue
-        area = site.environment.sasa
-        if area is None or area.structure_indices != tuple(range(20)):
+        area = exposure.for_group(site.group_index)
+        if area.relative_indices != tuple(range(20)):
             raise ValueError("expected all 20 area measurements")
-        maximum = MAX_AREA[row.label[0]]
-        low = puw.get_value(area.minimum, to_unit="angstrom**2") / maximum
-        high = puw.get_value(area.maximum, to_unit="angstrom**2") / maximum
+        low, high = area.relative_range
         result[row.label] = (row.span, estimate, low, high)
     return result
 

@@ -5,6 +5,13 @@ repeats the [Pin1 WW study](ww_phi.md) and compares a second domain.
 The [input checks](test_milestone_inputs.py) verify domain identities,
 missing results and the reported spans.
 
+**Public API replay · 31 December 2026.** The [new exercise](biophysical_review.md)
+uses the same table and 20 frames. The [checkout helper](phi_exposure.py)
+now passes the named area scale to `biophysics.review_exposure` after
+MolSysMT converts the group names. The previous counts below remain
+the regression targets. No study-specific reference area table enters
+the installed package.
+
 ## Independent review material
 
 Before opening the answers, ask a reader to recover the position counts

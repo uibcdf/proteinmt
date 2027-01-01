@@ -7,6 +7,15 @@ A useful result answers a protein question directly in Python. The
 The [capability map](scientific_capabilities.md) connects the nine phases
 to the [seven proposed scientific areas](operations.md).
 
+## Which exposure and measurement comparisons are supported?
+
+**31 December 2026.** The [biophysical milestones](implementation_plan.md#ten-milestones-for-biophysical-characterization)
+extend the existing molecular review to a region, changes between
+models and comparisons between copies. The [source study](evidence/biophysical_review.md)
+also follows physical quantities across whole-protein assay tables.
+Next compare the reported coverage and exclusions with an independent
+review of the specimens and measurement conditions.
+
 ## What supports a statement about this structure?
 
 **31 December 2026.** The [structural milestones](implementation_plan.md#ten-milestones-for-structural-evidence)

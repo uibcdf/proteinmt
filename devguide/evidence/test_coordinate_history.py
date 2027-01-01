@@ -147,6 +147,59 @@ def test_unresolved_declared_component_leaves_the_other_copy_intact(original, ma
     assert result.for_group(5).group_index == 5 and result.for_group(254) is None
 
 
+def test_exposure_pairs_each_reference_position_once_and_keeps_the_raw_evidence(mapped):
+    import pyunitwizard as puw
+
+    b = pmt.biophysics
+    scale = {"ALA": "129 angstrom**2"}
+    options = {"reference_areas": scale, "source": "Tien et al. Table 1 excerpt"}
+    history = f.review_coordinate_evidence(
+        mapped, system_id=study.SYSTEM_ID, records=study.witnesses()
+    )
+    full = b.review_exposure(mapped, **options)
+    declared = b.review_exposure(history, observed_only=True, **options)
+    assert full.structure.series is mapped.series
+    assert declared.for_structure(0).for_group(249).area_issue == "unknown_coordinates"
+    assert declared.for_structure(0).for_group(249).residue.sasa is not None
+    assert (
+        declared.for_structure(0).for_group(254).coordinates.records[0]
+        is history.records[-1]
+    )
+    assert declared.region_for_group(5).coverage == 1 / 5
+    assert declared.region_for_group(5).total_area is None
+
+    def compare(exposure, chain):
+        return b.compare_exposure(
+            exposure,
+            structure_index=0,
+            reference_structure_index=0,
+            chain_index=chain,
+            reference_chain_index=1 - chain,
+        )
+
+    assert compare(full, 0).area_groups == (5, 0)
+    limited = compare(declared, 0)
+    assert limited.area_groups == limited.relative_groups == (5,)
+    assert [r.group_index for r in limited.unpaired_reference] == [248]
+    assert limited.for_group(5).reference.group_index == 254
+    assert limited.for_group(0).delta_area is None
+    assert limited.mean_delta_relative == pytest.approx(0.003900608, abs=1e-6)
+    reverse = compare(declared, 1)
+    assert reverse.for_group(248) is None
+    assert reverse.for_group(254).query.relative == 0
+    assert reverse.mean_delta_relative == -limited.mean_delta_relative
+    assert puw.are_close(reverse.total_delta_area, -limited.total_delta_area)
+    conflict = replace(
+        history.records[2], source="synthetic disagreement", origin="reconstructed"
+    )
+    disputed = f.review_coordinate_evidence(
+        mapped, system_id=history.system_id, records=(*history.records, conflict)
+    )
+    changed = b.review_exposure(disputed, observed_only=True, **options)
+    assert changed.for_structure(0).for_group(5).area_issue == "conflicting_coordinates"
+    assert compare(changed, 0).area_groups == ()
+
+
 def test_numbering_ambiguity_and_source_disagreement_do_not_reassign_a_chain(
     original, mapped
 ):

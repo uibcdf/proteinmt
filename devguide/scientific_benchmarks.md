@@ -588,6 +588,22 @@ python -m pytest --receptor=llm devguide/evidence/test_tc10b_phi.py
 
 ## B2 property and variant comparisons
 
+**31 December 2026 · B1, B2, C1 and M1.** The [biophysical review](evidence/biophysical_review.md)
+uses measured areas and supplied assay records on separate axes. Require
+an unchanged 181L total when a residue is requested twice. Withhold a
+total if any required area is ineligible. Reverse the two 1TCD copies
+and check that the supported difference changes sign. Withhold the
+source for one partner and check absolute and relative denominators.
+Require the 20-frame [WW result](evidence/phi_exposure.md#results) to
+survive the move to the public exposure review.
+
+For two assay tables, distinguish the absence of a pair from a rejected
+difference, a point value and a bound. An observation reused in two
+pairs remains one measurement. Test correlation, unit conversion and a
+single changed condition separately. A declared sequence mismatch must
+prevent assigning the thermal table to the [loaded myoglobin](../docs/cookbook/60_property_context.md).
+An independent experiment with known replicates and uncertainties remains open.
+
 The [folding controls](evidence/test_folding_evidence.py) check four
 combinations of folding direction and form order under a non-default
 unit policy. One reversal changes the sign and direction of a bound.
