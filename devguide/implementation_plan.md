@@ -7,6 +7,32 @@ answer and a test that can disprove it. The phase numbers and identifiers
 are planning references. Follow the [reporting protocol](reporting_protocol.md)
 for independently closable work.
 
+## Ten milestones for functional context
+
+**1 January 2027 · experimental API.** The A1 and A2 review now
+connects supplied functional assessments to a characterized protein.
+Use `function.review_functional_context` when several questions share
+positions or original records. The operation takes completed assessments
+and optional saved profile projections. [API](../docs/api.md#inspect-multiple-functional-claims) · [Controls](evidence/functional_context.md)
+
+| Milestone | Implemented answer | Control |
+| --- | --- | --- |
+| 1. A1, identity | Require the declared subject, unique hypotheses and consistent original record IDs. | [Identity checks](evidence/test_profile_placement.py) |
+| 2. A1, source evidence | Trace one record through its included and excluded uses in different contexts. | [Two contexts](../docs/cookbook/65_claim_coverage.md) |
+| 3. A2, placement | Recover the covered positions and distinguish an empty interval from an unresolved search. | [Budget limit](evidence/test_functional_annotation.py) |
+| 4. M1, copies | Inspect complete chain representation separately from the selection in each frame. | [5IP4](../docs/cookbook/65_claim_coverage.md) |
+| 5. A2, overlap | Recover multiple original hypotheses at one position and preserve each evidence balance. | [Shared positions](evidence/test_profile_placement.py) |
+| 6. F2, domains | Find the exact intersection with each supported domain and inspect its selected groups. | [UniProt and Pfam](../docs/cookbook/65_claim_coverage.md) |
+| 7. B1, score coverage | Count saved scores on the mapped claim, a complete copy and a selection. | [Five scores](../docs/cookbook/66_claim_profiles.md) |
+| 8. C1, regional context | Distinguish the complete run from the selected overlap, retaining unpaired groups. | [Structural support](evidence/test_structural_profiles.py) |
+| 9. M1, model coverage | Trace the label and score intersection under a moving selection. | [Trp-Cage](../docs/cookbook/67_claim_frames.md) |
+| 10. Provenance | Reopen a single annotation and the integrated review with bounded capture, filtering and a rejected request. | [Recorda checks](evidence/test_functional_annotation.py) |
+
+The next independent evaluation needs original observations with known
+effective inputs, vocabulary releases and assay contexts. Keep the
+prediction benchmark, reader review, installed checks and central
+inventory decision open. [Benchmark](scientific_benchmarks.md#a1-and-a2-annotation)
+
 ## Ten milestones for integrated protein characterization
 
 **1 January 2027 · experimental API.** Start with one loaded molecular

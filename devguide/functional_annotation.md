@@ -51,6 +51,16 @@ or probabilities. An independent reader and an independently annotated
 reference remain necessary to evaluate utility and prediction accuracy,
 respectively.
 
+## Inspect overlapping claims on a characterized protein
+
+Use the complete hypothesis as the lookup key. Two questions can
+share a term and interval while differing in context. Check the
+original evidence ID, the reason for each exclusion and the positions
+supported on each molecular copy. For a saved profile, compare the
+full mapped interval with the represented chain, the selection and
+the surrounding structural run. Keep the score endpoint and the
+functional claim explicit. [API](../docs/api.md#inspect-multiple-functional-claims) · [Study](evidence/functional_context.md)
+
 ## Types of assertions
 
 | Claim | Required context | Important distinction |

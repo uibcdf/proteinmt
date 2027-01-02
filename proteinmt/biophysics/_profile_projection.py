@@ -1,7 +1,7 @@
 """Follow supplied position scores through existing maps of molecular copies."""
 
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping, Set
 from dataclasses import dataclass, field
 from types import MappingProxyType
 
@@ -110,6 +110,12 @@ class ProfileProjection:
         """Original sequence evidence regardless of map or selection."""
         _check_position(position, self.positions)
         return self.positions[position]
+
+    def coverage_for_positions(self, positions: Iterable[int]) -> ProfileCoverage:
+        """Count distinct original positions in the provided order."""
+        if isinstance(positions, (str, bytes, Mapping, Set)):
+            raise TypeError("expected ordered reference positions")
+        return _summarize(self.source, (self.for_position(i) for i in positions))
 
     def for_group(self, group_index: int) -> ProfileGroup:
         """Look up one group in the union of all frame selections."""

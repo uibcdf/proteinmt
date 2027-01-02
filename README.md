@@ -94,6 +94,7 @@ replay the full studies from the checkout.
 | Assay tables and a molecular structure | Which observations can I pair and which specimen was measured? | [Compare series](docs/cookbook/59_property_series.md) and [check the specimen](docs/cookbook/60_property_context.md) |
 | A protein with several sources of evidence | Which copies, domains and measurements share a reference position? | [Inspect the protein](docs/api.md#characterize-a-protein), [compare annotations](docs/cookbook/62_domain_context.md) and [trace protection](docs/cookbook/64_assay_context.md) |
 | A reported role and a structure of a fragment | Which records address the same claim and how much of the region does each copy represent? | [Check a claim on two copies of 5IP4](docs/cookbook/10_function.md) |
+| Several claims and saved position profiles | Which records are shared and which positions have scores? | [Compare contexts](docs/cookbook/65_claim_coverage.md) and [inspect score coverage](docs/cookbook/66_claim_profiles.md) |
 
 For [design](devguide/protein_design.md), the starting point can be a
 purpose without a parent protein. Review an existing proposal independently

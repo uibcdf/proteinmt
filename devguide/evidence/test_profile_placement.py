@@ -98,6 +98,127 @@ def test_copy_scope_region_context_and_repeated_positions(review, projection):
         placed.for_group(295)
 
 
+def test_claim_scope_and_profile_support_use_the_same_positions(review, projection):
+    fn, b = pmt.function, pmt.biophysics
+    source, uniprot, pfam = dcx_intervals()
+    form = pmt.variant.ProteinForm("5IP4", review.sequence, None, None, None)
+    domains = [pmt.family.assess_domain_architecture(form, m) for m in (uniprot, pfam)]
+    protein = b.characterize_protein(projection, form=form, domains=domains)
+    claim = fn.FunctionalHypothesis(source, "example", "v1", "A", (250, 262))
+    record = fn.FunctionalEvidence("row.1", claim, "exercise", "input", "supports")
+    first = fn.assess_functional_annotation(form, claim, [record])
+    other = fn.assess_functional_annotation(form, replace(claim, context="B"), [record])
+    direct = fn.assess_functional_annotation(
+        form, replace(claim, source=form, interval=(83, 85))
+    )
+    placed = b.project_position_profiles(projection, review)
+    context = fn.review_functional_context(
+        protein, iter([first, other, direct]), profiles={"index": placed}
+    )
+    assert context.evidence_ids == ("row.1",) and context.for_evidence("row.1") == (
+        first,
+        other,
+    )
+    assert other.rows[0].issues == ("different_context",)
+    assert (
+        context.for_group(298).position
+        is context.for_group(378).position
+        is context.for_position(83)
+    )
+    assert context.for_position(83).claims == (first, other, direct)
+    assert context.for_position(83).profiles["index"].scores[0].value == 0
+    assert context.for_position(81).profiles["index"].scores[0].status == "unscored"
+    assert context.for_position(82).profiles["index"].scores[0].status == "excluded"
+    assert context.for_position(80).claims == ()
+    scope = context.for_claim(claim)
+    assert (
+        scope.assessment.subject_status is None
+        and scope.assessment.source_status == "supported"
+    )
+    assert len(scope.positions) == 10 and scope.for_chain(2).represented_count == 3
+    assert scope.for_chain(3).represented_count == 7
+    assert scope.domain_overlap == {
+        uniprot[1].match_id: tuple(range(81, 91)),
+        pfam[1].match_id: tuple(range(81, 88)),
+    }
+    assert scope.profile_coverage("index").scored == (5,)
+    assert scope.profile_coverage("index", chain_index=2).positions == (81, 82, 83)
+    assert scope.profile_coverage("index", chain_index=2).scored == (1,)
+    assert scope.profile_coverage("index", chain_index=3).scored == (5,)
+    assert scope.profile_coverage("index", chain_index=3).positions == tuple(
+        range(81, 88)
+    )
+    with pytest.raises(ValueError, match="chain"):
+        scope.profile_coverage("index", chain_index=1)
+    frame = scope.for_structure(0)
+    assert frame.claim_positions[claim] == (84, 81, 82, 83)
+    assert frame.profile_coverage("index").scored == (2,)
+    assert frame.for_chain(2).profile_coverage("index").scored == (1,)
+    assert context.for_domain(pfam[1].match_id, structure_index=0).claim_positions[
+        claim
+    ] == (84, 81, 82, 83)
+    region = context.region_for_group(296)
+    assert region.profile_coverage("index").scored == (1,)
+    assert region.profile_coverage("index", selected_only=True).scored == (0,)
+    assert region.claim_positions[claim] == (81, 82)
+    assert region.for_group(295).position is context.for_position(80)
+    assert context.for_structure(0).for_group(298).position is context.for_position(83)
+    with pytest.raises(ValueError, match="duplicate"):
+        fn.review_functional_context(protein, [first, first])
+    with pytest.raises(ValueError, match="evidence ID"):
+        changed = fn.assess_functional_annotation(
+            form, other.hypothesis, [replace(record, outcome="contradicts")]
+        )
+        fn.review_functional_context(protein, [first, changed])
+    with pytest.raises(ValueError, match="same molecular projection"):
+        fn.review_functional_context(
+            protein,
+            [],
+            profiles={"other": replace(placed, environment=replace(projection))},
+        )
+    with pytest.raises(ValueError, match="subject"):
+        fn.review_functional_context(protein, [replace(first, subject=source)])
+    with pytest.raises(ValueError, match="unknown profile"):
+        region.profile_coverage("absent")
+    with pytest.raises(ValueError, match="unknown functional"):
+        context.for_claim(replace(claim, context="C"))
+    with pytest.raises(ValueError, match="unknown evidence"):
+        context.for_evidence("absent")
+    with pytest.raises(TypeError):
+        scope.for_chain(False)
+    with pytest.raises(TypeError):
+        region.profile_coverage("index", selected_only=1)
+
+
+def test_context_preserves_distinct_label_and_score_masks(review, projection):
+    b, fn = pmt.biophysics, pmt.function
+    form = pmt.variant.ProteinForm("5IP4", review.sequence, None, None, None)
+    protein = b.characterize_protein(projection, form=form)
+    labels = b.PositionLabels(
+        reference=form,
+        source="exercise",
+        endpoint=review.profile.endpoint,
+        labels=tuple(i % 2 for i in range(91)),
+    )
+    comparison = b.compare_position_profiles(
+        labels, [review.profile], higher_is_positive=True
+    )
+    profile = b.project_position_profiles(projection, comparison)
+    context = fn.review_functional_context(protein, [], profiles={"labels": profile})
+    coverage = context.for_structure(0).profile_coverage("labels")
+    assert (
+        coverage.labelled == 4
+        and coverage.shared_positions == (84, 83)
+        and coverage.shared_positives == 1
+    )
+    assert context.for_position(83).profiles["labels"].shared is True
+    with pytest.raises(ValueError, match="reference form"):
+        other = b.characterize_protein(projection, form=replace(form, form_id="other"))
+        fn.review_functional_context(other, [], profiles={"labels": profile})
+    with pytest.raises(TypeError):
+        profile.coverage_for_positions({1, 2})
+
+
 def test_complete_chain_axis_and_selected_rows_must_agree(review, projection):
     project = pmt.biophysics.project_position_profiles
     first = projection.placements[0]

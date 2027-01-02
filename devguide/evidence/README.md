@@ -16,6 +16,9 @@ The [Linux installation study](installed_review.md) records the
 complete suite, local wheel, Recorda and fixed controls with the
 installed disorder provider.
 
+The functional context study checks shared evidence, claim intervals,
+domain overlap and profile coverage in lessons 65–67. [Study](functional_context.md)
+
 The integrated protein review links molecular groups to one reference
 position, overlapping domain annotations and measurements in lessons
 61–64. [Study and controls](protein_context.md)

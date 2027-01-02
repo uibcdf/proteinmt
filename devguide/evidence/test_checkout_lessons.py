@@ -67,6 +67,9 @@ COURSE = ROOT / "docs" / "cookbook"
         "62_domain_context.md",
         "63_moving_context.md",
         "64_assay_context.md",
+        "65_claim_coverage.md",
+        "66_claim_profiles.md",
+        "67_claim_frames.md",
     ],
 )
 def test_checkout_lesson(lesson):

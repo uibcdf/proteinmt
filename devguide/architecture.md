@@ -103,7 +103,7 @@ restore a missing model or recover a position map. A result can be portable
 even when execution cannot be reproduced. Verify enabled, disabled and
 unavailable capture paths, failure handling and redaction independently.
 The initial review predated journal integration. See the [current
-recording inventory](#biophysical-review-records) and dated checks below.
+recording inventory](#functional-evidence-records) and dated checks below.
 
 The [provider review](optional_engine_review.md) records the applicable
 argument, dependency, quantity and diagnostic boundaries. Package import
@@ -241,6 +241,26 @@ PyUnitWizard continues to own the energy conversions. Standalone form
 and contrast helpers, other scientific operations and installed
 qualification remain outside these three checks. Revisit at the next
 independent operation, provider change or installed package review.
+
+### Functional evidence records
+
+**1 January 2027 · source checks.** The experimental API has 40
+functions and 23 optional recording boundaries. The two functional
+operations retain their original subject and source scope.
+
+| Operation | Profile | Retained evidence |
+| --- | --- | --- |
+| `function.assess_functional_annotation` | `functional_annotation` | Subject and source IDs, term, release, context, short materialized evidence IDs, interval, limits, outcome and exclusion counts, mapping provider and stop reason. |
+| `function.review_functional_context` | `functional_context` | Subject, distinct original records, uses, claim and position counts, unresolved maps, evidence balances, copies, structures and profile count. |
+
+The annotation review omits iterator IDs and long lists. Both operations
+omit molecular objects, sequences, original score vectors and complete
+records. Capture follows the caller's policy. ArgDigest checks inputs.
+DepDigest resolves MolSysMT for cross-form correspondence and Recorda
+when requested. The context review uses existing reports. The accessors
+read the original position and coverage records. Recheck after changes
+to the providers, policies or operations and at installed validation.
+[Source checks](evidence/functional_context.md#run-the-controls)
 
 ### Integrated characterization records
 

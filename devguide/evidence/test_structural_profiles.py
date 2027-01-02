@@ -127,6 +127,17 @@ def test_unresolved_pair_never_contributes_even_inside_a_region(models, symbol, 
     assert report.for_group(4).position is None
     assert report.for_position(4).placements[0].status == reason
     assert report.region_for_group(5).unmapped_groups == (4,)
+    context = pmt.function.review_functional_context(
+        report, [], profiles={"control": view}
+    )
+    assert context.for_group(4).position is None
+    assert context.for_position(4).profiles["control"].shared is True
+    region = context.region_for_group(5)
+    assert region.profile_coverage("control") == view.region_for_group(5).coverage
+    assert (
+        region.profile_coverage("control", selected_only=True)
+        == view.region_for_group(5).selected_coverage
+    )
 
 
 def test_unevaluated_map_and_empty_selection_do_not_delete_source_positions(models):

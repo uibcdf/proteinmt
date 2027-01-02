@@ -340,6 +340,46 @@ For the source statements supporting a stored field, use Sabueso's
 specified claim and its context apply to the subject form and to
 each loaded copy. See the [scope comparison](../devguide/public_api_design.md#functional-claims).
 
+### Inspect multiple functional claims
+
+`pmt.function.review_functional_context` accepts an existing
+`ProteinCharacterization` and an ordered iterable of `FunctionalAssessment`
+reports. Use `review_functional_context(protein, assessments, *, profiles=None, return_recorda=False)`.
+Each assessment must address the exact characterized form. Use a single
+assessment per complete hypothesis. For a family projection the reference
+occurrence must match the subject ID, as in `FunctionalAssessment.for_chain`.
+Supply optional `profiles` as a mapping from names to `ProfileProjection`
+reports from the same molecular projection. Labelled comparisons must name
+the characterized form. An empty claim list allows profile inspection alone.
+
+| Query | Result |
+| --- | --- |
+| `for_evidence(id)` | All assessments using the original observation, including excluded uses. `evidence_ids` counts each original once. Conflicting records under one ID raise an error. |
+| `for_position(i)` | The reference `protein` position, all overlapping `claims` and named `profiles` with original scores and masks. |
+| `for_group(g, structure_index=i)` | A `FunctionalSite` with the molecular `residue` and its `position`. A group without an identical pair has `position=None`. |
+| `for_claim(hypothesis)` | The original `assessment`, mapped `positions`, complete chain `copies` and selected frame views. Use the full hypothesis including its original context. |
+| `for_structure(i)`, `region_for_group(g, structure_index=i)` and `for_domain(id, structure_index=i)` | A `FunctionalScope` for a frame, complete region or selected part of a domain. A domain with unresolved placement yields `None`. |
+
+For a claim, `domain_overlap` gives shared reference positions by
+domain match ID. `profile_coverage(name)` uses its complete mapped
+interval. Use `profile_coverage(name, chain_index=k)` to restrict that
+count to the complete represented copy. `for_chain(k)` gives the complete representation and
+`for_structure(i)` restricts the view to selected groups. Unknown
+claim correspondence gives `None` for these position and frame summaries.
+Inspect `assessment.source_status` and `assessment.subject_status`
+for the evidence balance.
+
+On a scope, use `for_chain(k)`, `for_group(g)`, `rows` and `selected`.
+`claim_positions` counts distinct positions per represented hypothesis.
+`profile_coverage(name, selected_only=True)` restricts the count to
+the selection. The default includes all identical positions in the scope.
+`ProfileProjection.coverage_for_positions(indices)` accepts an ordered
+iterable of reference positions and counts each once. Scores retain their
+original endpoint and eligibility. See the [5IP4 example](cookbook/65_claim_coverage.md).
+
+Both functional operations accept `return_recorda=True` for a result
+and operation view under `functional_annotation` or `functional_context`.
+
 ### Describe the source
 
 - `FunctionalHypothesis(source, term_id, vocabulary_release, context, interval=None)`

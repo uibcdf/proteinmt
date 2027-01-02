@@ -7,6 +7,14 @@ A useful result answers a protein question directly in Python. The
 The [capability map](scientific_capabilities.md) connects the nine phases
 to the [seven proposed scientific areas](operations.md).
 
+## Which functional questions reach this position?
+
+**1 January 2027.** Review the original claim and evidence on their own
+form. Follow the corresponding interval into the characterized protein
+and check which positions overlap a domain or have a saved score.
+Compare the original record count with the number of times it appears
+across questions. [Plan](implementation_plan.md#ten-milestones-for-functional-context) · [Cases](evidence/functional_context.md)
+
 ## Which observations belong to the same protein position?
 
 **1 January 2027.** The integrated review connects a loaded group to its

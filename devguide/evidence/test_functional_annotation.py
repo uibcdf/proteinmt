@@ -100,6 +100,53 @@ def test_invalid_reference_and_unavailable_maps(copies):
     copy = declared.for_chain(missing, 2)
     assert copy.subject_count == 10 and copy.represented_count is None
     assert copy.assessment.subject_status == "supported"
+    protein = pmt.biophysics.characterize_protein(projection, form=subject)
+    distinct = replace(declared.rows[0].evidence, evidence_id="example.2")
+    declared = fn.assess_functional_annotation(subject, declared.hypothesis, [distinct])
+    context = fn.review_functional_context(protein, [report, declared])
+    unknown = context.for_claim(report.hypothesis)
+    assert (
+        unknown.positions is unknown.domain_overlap is unknown.for_structure(0) is None
+    )
+    assert unknown.for_chain(2).represented_count is None
+    assert context.for_claim(declared.hypothesis).for_structure(0).rows == ()
+    assert context.for_position(82).claims == (declared,)
+
+
+def test_context_record_keeps_source_balance_and_unavailable_coverage(copies, tmp_path):
+    rec = pytest.importorskip("recorda")
+    if not hasattr(rec, "call"):
+        pytest.skip("requires recorda.call")
+    subject, projection = copies
+    source, _, _ = dcx_intervals()
+    protein = pmt.biophysics.characterize_protein(projection, form=subject)
+    claim = fn.FunctionalHypothesis(source, "example", "v1", "A", (250, 262))
+    record = fn.FunctionalEvidence("source.1", claim, "exercise", "input", "supports")
+    path = tmp_path / "context.jsonl"
+    with rec.session("context", path=path):
+        assessment, view = fn.assess_functional_annotation(
+            subject, claim, [record], max_alignment_cells=1, return_recorda=True
+        )
+        context, journal = fn.review_functional_context(
+            protein, [assessment], return_recorda=True
+        )
+    for operation in (view, journal):
+        assert rec.inspect_operation(path, operation.operation_id) == operation
+        assert source.sequence not in operation.to_json()
+    data = view.operations[0]["outputs"]["annotation"]
+    assert data["mapping"] == "unevaluated" and data["covered"] is None
+    assert data["source_status"] == "supported" and data["subject_status"] is None
+    details = journal.operations[0]["outputs"]["context"]
+    assert details["unresolved_maps"] == 1 and details["originals"] == len(
+        context.evidence_ids
+    )
+    assert details["copies"] == 2 and details["covered"] == 0
+    failed = tmp_path / "failed.jsonl"
+    with rec.session("invalid", path=failed):
+        with pytest.raises(ValueError, match="duplicate"):
+            fn.review_functional_context(protein, [assessment, assessment])
+    (op,) = rec.inspect(failed).operations
+    assert rec.inspect_operation(failed, op["id"]).status == "failed"
 
 
 def test_identical_sequence_cannot_substitute_for_declared_form_identity():

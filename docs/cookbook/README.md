@@ -72,6 +72,9 @@ when substituting your own inputs.
 | [62. How much of each domain is represented?](62_domain_context.md) | Compare annotation, construct, representation and selection | 5IP4 |
 | [63. Which residues stay in the region when the selection moves?](63_moving_context.md) | Read complete runs across a changing selection | Trp-Cage |
 | [64. Which positions carry experimental evidence?](64_assay_context.md) | Locate amide measurements on a partial alignment | Myoglobin |
+| [65. Which claims reach the same position?](65_claim_coverage.md) | Trace a shared record and two overlapping domains | 5IP4 and illustrative claims |
+| [66. How much of the claim has a saved score?](66_claim_profiles.md) | Check full and selected coverage against a saved profile | 5IP4 and illustrative scores |
+| [67. Which positions survive a moving selection?](67_claim_frames.md) | Inspect labelled coverage by model and region | Trp-Cage and illustrative labels |
 
 ## Setup
 
@@ -161,7 +164,9 @@ Lesson 59 uses the package and PyUnitWizard.
 Lessons 61–64 use the molecular setup and the verified local inputs in
 the [integrated study](../../devguide/evidence/protein_context.md).
 
-To check all 64 lessons in a prepared checkout, run the following
+Lessons 65–67 use the molecular setup and the [functional context controls](../../devguide/evidence/functional_context.md).
+
+To check all 67 lessons in a prepared checkout, run the following
 tests. Each lesson starts with a fresh namespace and shares variables
 between its own cells. A separate check looks for direct calls to each
 public function in the Python cells. The command register covers the
@@ -237,6 +242,7 @@ Keep an independent answer key separate from the worked lessons.
 | B1 and C1, exposure | [56](56_protein_exposure.md), [57](57_model_exposure.md), [58](58_copy_exposure.md) | Compare the contributors to an area total, a relative mean and a difference between copies. |
 | B1 and B2, whole-protein measurements | [59](59_property_series.md), [60](60_property_context.md), [controls](../../tests/test_properties.py) | Resolve measurement pairs and preserve unpaired sources and form differences. |
 | M1, C1, F1, F2, F3 and B1 | [61](61_protein_context.md), [62](62_domain_context.md), [63](63_moving_context.md), [64](64_assay_context.md) | Follow one protein reference across copies, domains, frames and measurements. |
+| A1, A2, F2 and M1 | [65](65_claim_coverage.md), [66](66_claim_profiles.md), [67](67_claim_frames.md) | Check claim scope, record identity and profile coverage on two copies and a moving selection. |
 | B1 and B2, measured properties | [12](12_properties.md), [comparison controls](../../devguide/scientific_benchmarks.md#b2-property-and-variant-comparisons) | Name the blocking condition, preserve bounds under reversal and require a correlation before combining standard uncertainties. |
 | M1, F3, B1 and B2 together | [5](05_folding.md#test-whether-two-records-concern-the-same-change) | Keep one interval and two distinct perturbations across copies. |
 | E1 and E2, evidence changes | [6](06_evidence.md), [saved records](../../devguide/evidence/README.md) | Recover the same occurrences and revisit affected conclusions only. |

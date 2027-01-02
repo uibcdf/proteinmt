@@ -30,6 +30,44 @@ def test_exact_form_uses_the_declared_axis_and_explicit_directions(monkeypatch):
     assert result.interval_coverage == 3 / 4
 
 
+def test_annotation_record_keeps_missing_and_conflicting_evidence_under_policy(
+    tmp_path,
+):
+    rec = pytest.importorskip("recorda")
+    if not hasattr(rec, "call"):
+        pytest.skip("requires recorda.call")
+    path = tmp_path / "annotation.jsonl"
+    with rec.session("claim", path=path):
+        result, view = fn.assess_functional_annotation(
+            FORM, CLAIM, [SUPPORT, NEGATIVE], return_recorda=True
+        )
+        _, omitted = fn.assess_functional_annotation(
+            FORM, CLAIM, iter([SUPPORT]), return_recorda=True
+        )
+    assert rec.inspect_operation(path, view.operation_id) == view
+    op = view.operations[0]
+    assert op["inputs"]["evidence_0"] == SUPPORT.evidence_id
+    assert op["outputs"]["annotation"]["covered"] == 3
+    assert (
+        op["outputs"]["annotation"]["subject_status"]
+        == result.subject_status
+        == "conflicting"
+    )
+    assert omitted.operations[0]["inputs"]["evidence_ids_omitted"] is True
+    with rec.session(
+        "private",
+        path=tmp_path / "private.jsonl",
+        capture_policy=rec.CapturePolicy(inputs=False),
+    ):
+        _, hidden = fn.assess_functional_annotation(
+            FORM, CLAIM, [SUPPORT], return_recorda=True
+        )
+    assert (
+        SUPPORT.evidence_id not in hidden.to_json()
+        and FORM.sequence not in view.to_json()
+    )
+
+
 @pytest.mark.parametrize(
     "changes, issue",
     [

@@ -272,6 +272,12 @@ class ProteinCharacterization:
         copies = tuple(
             DomainCoverage(assessment, p) for p in self.environment.placements
         )
+        return ProteinDomain(
+            assessment, positions, copies, self._frames_for_positions(covered)
+        )
+
+    def _frames_for_positions(self, covered):
+        """Restrict each frame to the selected identical groups in a source interval."""
         indices = set(covered or ())
         frames = []
         for frame in self.frames:
@@ -286,7 +292,7 @@ class ProteinCharacterization:
                 tuple(r.exposure for r in rows),
             )
             frames.append(ProteinScope(scope, rows))
-        return ProteinDomain(assessment, positions, copies, tuple(frames))
+        return tuple(frames)
 
     def _repr_pretty_(self, printer, cycle):
         _summary(

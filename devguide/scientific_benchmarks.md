@@ -294,6 +294,14 @@ coverage review in addition to these controls.
 
 ## A1 and A2 annotation
 
+**1 January 2027 · integrated controls.** Change only the context
+of an illustrative claim and require one original record with two
+uses. Check its outcome and exclusion independently. Compare each
+overlapping domain with the claim on the subject axis. Count the
+saved scores across the full interval, each represented copy and a
+selection with duplicates. Repeat with a moving selection and a
+separate label mask. [Executed cases](evidence/functional_context.md)
+
 **Executed scope control · 28 December 2026.** The [claim review](functional_annotation.md#review-a-supplied-claim)
 uses synthetic assertions and the two copies in 5IP4. [Lesson 10](../docs/cookbook/10_function.md)
 checks a truncated interval, a changed context, a shortened question
