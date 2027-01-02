@@ -81,6 +81,22 @@ def test_moving_selection_preserves_frame_absences_and_does_not_expand_scores(mo
     assert history.region_for_group(4, structure_index=0).counts == {"unknown": 7}
     with pytest.raises(ValueError, match="selection"):
         history.for_group(4, structure_index=1)
+    report = b.characterize_protein(
+        moving, form=comparison(sequence).reference.reference
+    )
+    assert [f.exposure.structure_index for f in report.frames] == [1, 0, 2]
+    with pytest.raises(ValueError, match="structure_index"):
+        report.for_group(4)
+    with pytest.raises(ValueError, match="outside"):
+        report.for_group(4, structure_index=1)
+    assert report.for_group(4, structure_index=0).position is report.for_position(4)
+    assert report.residues_for_position(4, structure_index=1) == ()
+    assert report.residues_for_position(4, structure_index=0) == (
+        report.for_group(4, structure_index=0),
+    )
+    region = report.region_for_group(4, structure_index=0)
+    assert tuple(p.index for p in region.positions) == tuple(range(1, 8))
+    assert len(region.selected) < len(region.rows)
 
 
 @pytest.mark.parametrize(
@@ -105,6 +121,12 @@ def test_unresolved_pair_never_contributes_even_inside_a_region(models, symbol, 
     assert region.unmapped_groups == (4,)
     assert region.selected_counts == {"unknown": 1}
     assert len(region.rows) + 1 == len(region.region.groups)
+    report = b.characterize_protein(
+        placed, form=pmt.variant.ProteinForm("control", sequence, None, None, None)
+    )
+    assert report.for_group(4).position is None
+    assert report.for_position(4).placements[0].status == reason
+    assert report.region_for_group(5).unmapped_groups == (4,)
 
 
 def test_unevaluated_map_and_empty_selection_do_not_delete_source_positions(models):
@@ -121,6 +143,13 @@ def test_unevaluated_map_and_empty_selection_do_not_delete_source_positions(mode
     assert empty.copies == empty.rows == ()
     assert empty.selected_coverage.scored == (0, 0)
     assert empty.positions == limited.positions
+    form = original.reference.reference
+    result = b.characterize_protein(empty.environment, form=form)
+    assert result.frames[0].rows == () and len(result.positions) == 20
+    assert result.for_position(4).placements == ()
+    unresolved = b.characterize_protein(limited.environment, form=form)
+    assert unresolved.for_group(4).position is None
+    assert unresolved.for_position(4).placements[0].status == "alignment_cell_budget"
 
 
 def test_recorded_projection_has_no_extra_alignment(models, tmp_path):

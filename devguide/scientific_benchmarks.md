@@ -133,6 +133,15 @@ history for a real reconstruction. The conflict in the
 
 ## F1 family projection
 
+**1 January 2027 · integrated review.** Check the 1TCD fragment offset
+and the family column independently of each chain's group indices.
+In 5IP4, recover both second-domain annotations on the same position
+and distinguish a missing group from a restricted selection. In
+myoglobin, count the aligned positions in the helix and trace the
+single amide record. Require the original interval in the two-copy
+control and separate the experimental form from the structural form.
+[Integrated controls](evidence/protein_context.md)
+
 The [1TCD checks](evidence/test_tim_family.py) use an
 [eight-row excerpt](evidence/tim_family.md#source-and-scope). Require
 column 85 to keep seven observations without a reference position and

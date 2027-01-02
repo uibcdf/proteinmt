@@ -5,6 +5,7 @@ from dataclasses import replace
 
 import pytest
 
+import proteinmt as pmt
 from devguide.evidence.dcx_domains import dcx_intervals, load_5ip4
 from proteinmt.family import assess_domain_architecture, project_family_environment
 
@@ -60,6 +61,45 @@ def test_published_numbering_and_deposited_sequence_are_distinct(inputs):
             system, to_form="string:amino_acids_1", group_indices=groups
         )
         assert observed == construct.sequence[4 : last - 250]
+
+
+def test_integrated_annotations_preserve_overlap_and_unresolved_searches(
+    inputs, projection
+):
+    _, form, _ = inputs
+    _, uniprot, pfam = dcx_intervals()
+    first = assess_domain_architecture(form, uniprot)
+    second = assess_domain_architecture(form, pfam)
+    report = pmt.biophysics.characterize_protein(
+        projection, form=form, domains=[first, second]
+    )
+    assert report.for_position(28).domains == (
+        first.assessments[1],
+        second.assessments[1],
+    )
+    assert report.for_position(84).placements[0].status == "gap"
+    assert report.for_position(84).placements[1].group_index == 379
+    assert report.for_domain(uniprot[0].match_id).positions == ()
+    domain = report.for_domain(uniprot[1].match_id)
+    assert len(domain.positions) == 81
+    assert domain.for_chain(2).represented_count == 74
+    assert domain.for_chain(3).represented_count == 78
+    assert domain.for_structure(0).rows == ()
+    assert report.for_domain(pfam[1].match_id).for_chain(3).represented_count == 60
+    limited = assess_domain_architecture(form, uniprot, max_alignment_cells=1)
+    other = pmt.biophysics.characterize_protein(
+        projection, form=form, domains=[limited]
+    )
+    assert other.for_domain(uniprot[1].match_id).positions is None
+    assert other.for_domain(uniprot[1].match_id).for_chain(2).represented_count is None
+    with pytest.raises(ValueError, match="duplicate"):
+        pmt.biophysics.characterize_protein(
+            projection, form=form, domains=[first, first]
+        )
+    with pytest.raises(ValueError, match="subject"):
+        pmt.biophysics.characterize_protein(
+            projection, form=replace(form, form_id="other"), domains=[first]
+        )
 
 
 @pytest.mark.parametrize(

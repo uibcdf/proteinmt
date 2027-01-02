@@ -7,6 +7,15 @@ A useful result answers a protein question directly in Python. The
 The [capability map](scientific_capabilities.md) connects the nine phases
 to the [seven proposed scientific areas](operations.md).
 
+## Which observations belong to the same protein position?
+
+**1 January 2027.** The integrated review connects a loaded group to its
+reference, family column, overlapping domains and experimental evidence.
+The reader can move from a reference position back to its selected
+copies in a particular structure. Check the time and errors involved
+in recovering those relationships in a separate reader exercise.
+[Implementation plan](implementation_plan.md#ten-milestones-for-integrated-protein-characterization) · [Controls](evidence/protein_context.md)
+
 ## Which exposure and measurement comparisons are supported?
 
 **31 December 2026.** The [biophysical milestones](implementation_plan.md#ten-milestones-for-biophysical-characterization)

@@ -836,12 +836,18 @@ class FoldingReview:
 
     def for_position(self, position: int) -> FoldingPosition:
         """Keep family evidence on the complete reference independently of copy maps."""
-        sequence = self.reference.sequence
         conservation = self.environment.conservation_at(position)
+        return self._position(
+            position, _copy_positions(self.environment, position), conservation
+        )
+
+    def _position(self, position, placements, conservation):
+        """Reuse an indexed copy map when traversing a complete reference."""
+        sequence = self.reference.sequence
         return FoldingPosition(
             position,
             sequence[position],
-            _copy_positions(self.environment, position),
+            placements,
             tuple(p for p in self.protection if p.first <= position <= p.last),
             tuple(p for p in self.phi if p.reference_position == position),
             tuple(

@@ -147,6 +147,95 @@ def test_unresolved_declared_component_leaves_the_other_copy_intact(original, ma
     assert result.for_group(5).group_index == 5 and result.for_group(254) is None
 
 
+def test_integrated_report_keeps_one_source_position_across_copies(
+    original, mapped, tmp_path
+):
+    from devguide.evidence.tim_family import example_strata, panel_rows
+
+    b = pmt.biophysics
+    form = pmt.variant.ProteinForm("1TCD", original[1], None, None, None)
+    comparison = f.review_family_sampling(
+        mapped.family,
+        strata=example_strata(panel_rows()),
+        min_observed=2,
+        min_coverage=0.75,
+    )
+    deposit = check(mapped, original[3])
+    history = f.review_coordinate_evidence(
+        mapped, system_id=study.SYSTEM_ID, records=study.witnesses()
+    )
+    exposure = b.review_exposure(history, observed_only=True)
+    report = b.characterize_protein(
+        mapped, form=form, comparison=comparison, deposit=deposit, exposure=exposure
+    )
+    point = report.for_position(6)
+    assert point is report.for_group(5).position is report.for_group(254).position
+    assert [
+        r.group_index for r in report.residues_for_position(6, structure_index=0)
+    ] == [254, 5]
+    assert report.residues_for_position(7, structure_index=0) == ()
+    with pytest.raises(ValueError, match="outside"):
+        report.residues_for_position(249, structure_index=0)
+    assert point.comparison is comparison.for_position(2)
+    assert point.conservation.column_index == 88
+    assert point.deposits == deposit.for_position(6)
+    assert report.for_position(0).placements[0].status == "gap"
+    assert report.for_position(0).comparison is None
+    assert report.interval(5, 7)[1] is point
+    frame = report.for_structure(0)
+    assert len(frame.rows) == 5 and len(frame.positions) == 3
+    assert frame.family_positions == (6,)
+    assert frame.for_chain(0).family_positions == frame.for_chain(1).family_positions
+    assert frame.for_group(249).exposure.area_issue == "unknown_coordinates"
+    assert report.region_for_group(5).exposure.coverage == 1 / 5
+    with pytest.raises(ValueError, match="same molecular projection"):
+        b.characterize_protein(replace(mapped), form=form, deposit=deposit)
+    with pytest.raises(ValueError, match="projected family"):
+        b.characterize_protein(
+            replace(mapped, family=replace(mapped.family)),
+            form=form,
+            comparison=comparison,
+        )
+    with pytest.raises(ValueError, match="sequence"):
+        b.characterize_protein(mapped, form=replace(form, sequence="AC"))
+    with pytest.raises(ValueError, match="interval"):
+        report.interval(0, 250)
+
+
+def test_characterization_record_reopens_nested_exposure_and_respects_policy(
+    original, mapped, tmp_path
+):
+    rec = pytest.importorskip("recorda")
+    if not hasattr(rec, "call"):
+        pytest.skip("requires recorda.call")
+    form = pmt.variant.ProteinForm("1TCD", original[1], None, None, None)
+    path = tmp_path / "protein.jsonl"
+    with rec.session("characterization", path=path):
+        report, view = pmt.biophysics.characterize_protein(
+            mapped, form=form, return_recorda=True
+        )
+    assert rec.inspect_operation(path, view.operation_id) == view
+    parent, exposure, summary = view.operations
+    result = parent["outputs"]["characterization"]
+    assert (
+        result["positions"] == 249 and result["groups"] == 5 and result["copies"] == 2
+    )
+    assert result["family_start"] == 4 and result["family_unit"] == "sample"
+    assert result["assays"] is None and result["structure_indices"] == [0]
+    assert exposure["outputs"]["exposure"]["selected"] == 5
+    assert summary["outputs"]["summary"]["frames"] == 1
+    assert form.sequence not in view.to_json()
+    with rec.session(
+        "hidden",
+        path=tmp_path / "private.jsonl",
+        capture_policy=rec.CapturePolicy(inputs=False),
+    ):
+        _, hidden = pmt.biophysics.characterize_protein(
+            mapped, form=form, exposure=report.exposure, return_recorda=True
+        )
+    assert len(hidden.operations) == 1 and form.form_id not in hidden.to_json()
+
+
 def test_exposure_pairs_each_reference_position_once_and_keeps_the_raw_evidence(mapped):
     import pyunitwizard as puw
 

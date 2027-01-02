@@ -7,6 +7,35 @@ answer and a test that can disprove it. The phase numbers and identifiers
 are planning references. Follow the [reporting protocol](reporting_protocol.md)
 for independently closable work.
 
+## Ten milestones for integrated protein characterization
+
+**1 January 2027 · experimental API.** Start with one loaded molecular
+projection. Use `biophysics.characterize_protein` to connect the
+structural, family and experimental reviews. The previous studies
+provided the individual measurements and correspondences. The new
+controls check which evidence can travel between those views.
+[API](../docs/api.md#characterize-a-protein) · [Evidence](evidence/protein_context.md)
+
+| Milestone | Implemented answer | Control |
+| --- | --- | --- |
+| 1. M1, reference identity | Require a complete reference and consistent molecular reports, with explicit experimental and structural forms. | [Form and projection checks](evidence/test_myoglobin_family.py) |
+| 2. M1, reference traversal | Inspect any reference position or interval, including gaps and unselected sites. | [1TCD](../docs/cookbook/61_protein_context.md) |
+| 3. C1, frame and chain | Recover selected groups once per structure and inspect one chain in isolation. | [Moving selection](../docs/cookbook/63_moving_context.md) |
+| 4. M1, reverse lookup | Find every selected copy of a position in one frame. Preserve unresolved groups locally. | [Substitution and missing correspondence](evidence/test_structural_profiles.py) |
+| 5. F1 and F3, conservation | Follow a fragment offset to the original column and a sampling comparison. Count each position once across copies. | [Eight samples and seven strata](../docs/cookbook/61_protein_context.md) |
+| 6. F2, overlapping domains | Retain separate match identities and distinguish empty coverage from an unfinished search. | [Two annotations](../docs/cookbook/62_domain_context.md) |
+| 7. F2 and M1, representation | Compare each domain's source interval, supported reference, complete chain and selected overlap. | [5IP4](evidence/test_dcx_domains.py) |
+| 8. C1 and B1, regional context | Inspect complete runs with local exposure, coordinate evidence and family coverage outside the selection. | [1TCD](evidence/test_coordinate_history.py) |
+| 9. B1, experimental resolution | Retain an original interval across multiple copies and keep individual measurements at their positions. | [Two copies](evidence/test_folding_review.py) |
+| 10. B1 and B2, whole-form context | Link a property inventory once to the reference and retain the experimental form comparison. | [Myoglobin](../docs/cookbook/64_assay_context.md) |
+
+**Open checks.** The independent reader still needs to compare the
+workflow with direct use of the underlying tools. Keep the original
+reader exercise separate from the worked answers. The documented
+reconstruction, biological boundaries, independent assays and installed
+validation remain open. The recording inventory needs a central review.
+[First-pass exercise](../docs/cookbook/45_reader_packet.md) · [Recording](architecture.md#integrated-characterization-records)
+
 ## Ten milestones for biophysical characterization
 
 **31 December 2026 · source implementation.** After the [structural

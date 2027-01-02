@@ -586,6 +586,7 @@ the optional `peptide_product` recording boundary in the
 
 | Function | Input and result |
 | --- | --- |
+| `pmt.biophysics.characterize_protein` | Use an existing family environment and reference form to [inspect one protein](#characterize-a-protein) across copies, domains, regions and assays. |
 | `pmt.biophysics.review_position_profile` | One exact sequence and a supplied `PositionProfile`. Inspect [original positions, coverage and placements](#single-sequence-profiles) with `ProfileReview`. |
 | `pmt.biophysics.compare_position_profiles` | Compare one or more saved profiles on [binary labels](#compare-labelled-profiles) for one protein. |
 | `pmt.biophysics.review_label_revision` | [Recompute a comparison](#review-a-label-correction) with fixed scores after an annotation correction. |
@@ -622,6 +623,62 @@ shows how to distinguish missing observations, reported zeros and
 incomplete attribution. A [reported energy](cookbook/05_folding.md#trace-a-reported-equilibrium-energy)
 can have a known position and a printed uncertainty even when `value`
 is withheld. Check `uncertainty_definition` before interpreting the ± term.
+
+### Characterize a protein
+
+`characterize_protein(environment, *, form, domains=(), comparison=None, exposure=None, deposit=None, folding=None, properties=None, return_recorda=False)`
+accepts a `FamilyEnvironment` from `project_family_environment` or
+`folding.environment` from `assess_folding_evidence`. The reference
+`ProteinForm` must carry the same complete sequence. A family alignment
+is optional. The projection covers a single chemical state.
+
+```python
+import proteinmt as pmt
+
+
+def inspect(system, form, selection):
+    env = pmt.family.project_family_environment(
+        system, None, reference_sequence=form.sequence, selection=selection
+    )
+    return pmt.biophysics.characterize_protein(env, form=form)
+```
+
+Supply an ordered iterable of `DomainArchitecture` reports with unique
+match IDs. A `ConservationComparison` must use the projected profile
+on at least one side. Pass a `DepositReview`, `FoldingReview` or
+`ExposureReview` from the very same projection. The `PropertySeries`
+and the domain and folding reports must use the supplied reference form.
+When both experimental reviews specify a structural form they must agree.
+The characterization uses the exposure attached to the property series
+when supplied. Otherwise it uses the given exposure or reviews the
+existing areas with `review_exposure`.
+
+| Read on `ProteinCharacterization` | Result |
+| --- | --- |
+| `for_position(i)` and `interval(start, stop)` | Reference evidence at a zero-based position or half-open interval. Includes gaps and unselected positions. |
+| `for_structure(i)` and `for_structure(i).for_chain(k)` | Selected amino acids in the original frame and chain. One entry per distinct group. |
+| `for_group(g, structure_index=i)` | One `ProteinResidue` with local exposure and a shared `position` for an identical pair. A nonidentical pair gives `position=None`. Specify the frame for multiple structures. |
+| `residues_for_position(i, structure_index=k)` | All selected identical copies in frame `k`, in selection order. An empty tuple means no selected copy. |
+| `region_for_group(g, structure_index=i)` | The supported run, including context outside the selection. Check `exposure.environment.issue` when the run is unresolved. |
+| `for_domain(match_id)` | Original assessment, supported positions, full chain coverage and selected groups in each frame. |
+
+A `ProteinPosition` keeps `placements`, `conservation`, `comparison`,
+`domains`, `folding` and `deposits`. The comparison follows the local
+family position, including the offset of an aligned fragment. Deposited
+rows follow copy order. Whole-form assays stay in `report.properties`.
+
+On a `ProteinScope` inspect `rows`, `selected`, `unmapped_groups` and
+`positions`. The latter counts each reference position once across
+copies. `family_positions` lists positions with a reference frequency.
+`domain_positions` retains each overlapping match separately. Use
+`scope.for_position(i)` for all matching groups within that scope.
+`scope.exposure` gives the measurement denominators for those groups.
+
+For a domain, `positions=None` indicates an unresolved assessment.
+An empty tuple indicates zero supported positions. Use `for_chain(k)`
+for complete molecular representation and `for_structure(i)` for
+selected groups only. The optional Recorda profile is
+`protein_characterization`. See the [four exercises](cookbook/README.md#benchmark-register).
 
 ### Two interpretations of a reported folding energy
 

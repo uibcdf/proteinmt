@@ -5,6 +5,7 @@ from fractions import Fraction
 
 import pytest
 
+import proteinmt as pmt
 from devguide.evidence.folding_example import (
     illustrative_inputs,
     illustrative_sampling,
@@ -205,6 +206,27 @@ def test_family_sampling_changes_only_the_family_view(system, inputs):
     )
     point = review.for_position(5)
     a, b = point.placements
+    domain = pmt.family.DomainMatch("illustrative domain", "example", reference, 4, 7)
+    domains = pmt.family.assess_domain_architecture(reference, [domain])
+    integrated = pmt.biophysics.characterize_protein(
+        review.environment,
+        form=reference,
+        domains=[domains],
+        comparison=sampling,
+        folding=review,
+    )
+    copies = integrated.residues_for_position(5, structure_index=0)
+    assert [r.group_index for r in copies] == [5, 15]
+    assert copies[0].position is copies[1].position
+    assert copies[0].position.folding == point
+    assert copies[0].position.comparison is sampling.for_position(5)
+    assert copies[0].position.domains == domains.assessments
+    assert integrated.for_domain(domain.match_id).for_structure(0).family_positions == (
+        5,
+    )
+    assert all(p.folding.protection[0] is interval for p in integrated.interval(4, 7))
+    assert integrated.for_position(4).folding.phi == ()
+    assert integrated.for_position(6).folding.folding_ddg == ()
     pair = compare_proteoforms(reference, energy.forms.alternate)
     paired = review_proteoform_ddg(pair, review)
     context = paired.substitution_context

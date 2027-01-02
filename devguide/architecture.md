@@ -242,6 +242,25 @@ and contrast helpers, other scientific operations and installed
 qualification remain outside these three checks. Revisit at the next
 independent operation, provider change or installed package review.
 
+### Integrated characterization records
+
+**1 January 2027 · source checks.** The public API now has 39 functions
+and 21 optional recording boundaries. The new `protein_characterization`
+profile records the reference ID, supplied family and source identifiers,
+fragment start, counting unit, structure scope, support counts, domain
+outcomes and experimental inventory sizes. It omits molecular objects,
+sequences, full reports and assay values. An existing exposure review
+is reused. The default path calls `protein_exposure` with its own
+`structure_summary` child. The caller owns the capture policy.
+
+ArgDigest validates the projection, materialized domain reports and
+their compatibility. DepDigest and PyUnitWizard retain their roles at
+the existing exposure and recording boundaries. The integrated review
+uses previously calculated molecular results. It adds no acquisition
+or attribution provider. Revisit the inventory after provider, policy
+or operation changes and at installed validation.
+[Executed controls](evidence/protein_context.md#run-the-controls)
+
 ### Biophysical review records
 
 **31 December 2026 · source follow-up.** Four additional public

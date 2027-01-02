@@ -92,6 +92,7 @@ replay the full studies from the checkout.
 | Two measurements with units | Are the assay and conditions compatible? Does a reporting limit change the conclusion? | [Compare two measurements](docs/cookbook/12_properties.md) |
 | A loaded protein and a reference area table | How much of a region is exposed and which differences have comparable coverage? | [Check absolute and relative areas](docs/cookbook/56_protein_exposure.md), [compare models](docs/cookbook/57_model_exposure.md) and [inspect coordinate evidence](docs/cookbook/58_copy_exposure.md) |
 | Assay tables and a molecular structure | Which observations can I pair and which specimen was measured? | [Compare series](docs/cookbook/59_property_series.md) and [check the specimen](docs/cookbook/60_property_context.md) |
+| A protein with several sources of evidence | Which copies, domains and measurements share a reference position? | [Inspect the protein](docs/api.md#characterize-a-protein), [compare annotations](docs/cookbook/62_domain_context.md) and [trace protection](docs/cookbook/64_assay_context.md) |
 | A reported role and a structure of a fragment | Which records address the same claim and how much of the region does each copy represent? | [Check a claim on two copies of 5IP4](docs/cookbook/10_function.md) |
 
 For [design](devguide/protein_design.md), the starting point can be a

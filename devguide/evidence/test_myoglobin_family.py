@@ -62,6 +62,31 @@ def test_assay_series_keeps_whole_specimen_and_structural_scope_separate(review)
     assert series.structure_comparison.unresolved == ("processing",)
     assert len(series.rows) == 1 and len(exposure.region_for_group(65).rows) == 18
     assert series.rows[0].reading is row and series.rows[0].value is None
+    report = b.characterize_protein(
+        review.environment, form=APO_FORM, folding=review, properties=series
+    )
+    assert report.exposure is exposure and report.properties is series
+    point = report.for_group(65).position
+    assert point.folding == review.for_position(65)
+    assert point.conservation.reference_frequency == 22 / 124
+    assert len(report.region_for_group(65).family_positions) == 18
+    assert report.for_position(66).folding.protection == ()
+    with pytest.raises(ValueError, match="different exposure"):
+        b.characterize_protein(
+            review.environment,
+            form=APO_FORM,
+            properties=series,
+            exposure=b.review_exposure(review.environment),
+        )
+    with pytest.raises(ValueError, match="inconsistent structural"):
+        b.characterize_protein(
+            review.environment,
+            form=APO_FORM,
+            folding=review,
+            properties=b.review_property_series(
+                APO_FORM, [], exposure=exposure, structure_form=APO_FORM
+            ),
+        )
     with pytest.raises(ValueError, match="together"):
         b.review_property_series(APO_FORM, [], exposure=exposure)
     with pytest.raises(ValueError, match="sequence"):

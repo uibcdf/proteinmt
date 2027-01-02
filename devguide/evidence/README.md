@@ -16,6 +16,10 @@ The [Linux installation study](installed_review.md) records the
 complete suite, local wheel, Recorda and fixed controls with the
 installed disorder provider.
 
+The integrated protein review links molecular groups to one reference
+position, overlapping domain annotations and measurements in lessons
+61–64. [Study and controls](protein_context.md)
+
 The [biophysical review](biophysical_review.md) covers lessons 56–60
 and the replay of lesson 27. It checks when area comparisons and
 assay contrasts have comparable inputs, counts and units.

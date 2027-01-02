@@ -7,6 +7,14 @@ from proteinmt._folding_evidence import (
     review_folded_fraction,
     review_folding_ddg,
 )
+from proteinmt.biophysics._characterization import (
+    ProteinCharacterization,
+    ProteinDomain,
+    ProteinPosition,
+    ProteinResidue,
+    ProteinScope,
+    characterize_protein,
+)
 from proteinmt.biophysics._exposure import (
     ExposureProfile,
     ExposureReading,
@@ -136,6 +144,11 @@ __all__ = [
     "PropertyReading",
     "PropertySeries",
     "PropertySeriesComparison",
+    "ProteinCharacterization",
+    "ProteinDomain",
+    "ProteinPosition",
+    "ProteinResidue",
+    "ProteinScope",
     "ProteoformDDGEntry",
     "ProteoformDDGReview",
     "Protection",
@@ -143,6 +156,7 @@ __all__ = [
     "PulseProfile",
     "SubstitutionContext",
     "assess_folding_evidence",
+    "characterize_protein",
     "compare_exposure",
     "compare_folding_predictions",
     "compare_position_profiles",

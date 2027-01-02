@@ -68,6 +68,10 @@ when substituting your own inputs.
 | [58. Does the comparison survive a coordinate provenance check?](58_copy_exposure.md) | Restrict paired areas to positions with explicit records | 1TCD |
 | [59. Can several assay tables be compared?](59_property_series.md) | Identify eligible reports, name pairs and trace reuse | Synthetic solubility data |
 | [60. Does this assay describe the protein in my structure?](60_property_context.md) | Keep whole-protein measurements with their actual specimens | Myoglobin |
+| [61. Which observations belong to the same position?](61_protein_context.md) | Trace two copies to one family column and its sampling sensitivity | 1TCD |
+| [62. How much of each domain is represented?](62_domain_context.md) | Compare annotation, construct, representation and selection | 5IP4 |
+| [63. Which residues stay in the region when the selection moves?](63_moving_context.md) | Read complete runs across a changing selection | Trp-Cage |
+| [64. Which positions carry experimental evidence?](64_assay_context.md) | Locate amide measurements on a partial alignment | Myoglobin |
 
 ## Setup
 
@@ -154,7 +158,10 @@ Lesson 53 needs MolSysMT with `topology.get_deposited_sequence`.
 Lessons 56–58 and 60 use the molecular setup and the [biophysical study inputs](../../devguide/evidence/biophysical_review.md).
 Lesson 59 uses the package and PyUnitWizard.
 
-To check all 60 lessons in a prepared checkout, run the following
+Lessons 61–64 use the molecular setup and the verified local inputs in
+the [integrated study](../../devguide/evidence/protein_context.md).
+
+To check all 64 lessons in a prepared checkout, run the following
 tests. Each lesson starts with a fresh namespace and shares variables
 between its own cells. A separate check looks for direct calls to each
 public function in the Python cells. The command register covers the
@@ -229,6 +236,7 @@ Keep an independent answer key separate from the worked lessons.
 | M1 and B1, experimental scope | [55](55_protection_context.md), [interval controls](../../devguide/evidence/test_folding_review.py) | Keep the source resolution while inspecting a complete region. |
 | B1 and C1, exposure | [56](56_protein_exposure.md), [57](57_model_exposure.md), [58](58_copy_exposure.md) | Compare the contributors to an area total, a relative mean and a difference between copies. |
 | B1 and B2, whole-protein measurements | [59](59_property_series.md), [60](60_property_context.md), [controls](../../tests/test_properties.py) | Resolve measurement pairs and preserve unpaired sources and form differences. |
+| M1, C1, F1, F2, F3 and B1 | [61](61_protein_context.md), [62](62_domain_context.md), [63](63_moving_context.md), [64](64_assay_context.md) | Follow one protein reference across copies, domains, frames and measurements. |
 | B1 and B2, measured properties | [12](12_properties.md), [comparison controls](../../devguide/scientific_benchmarks.md#b2-property-and-variant-comparisons) | Name the blocking condition, preserve bounds under reversal and require a correlation before combining standard uncertainties. |
 | M1, F3, B1 and B2 together | [5](05_folding.md#test-whether-two-records-concern-the-same-change) | Keep one interval and two distinct perturbations across copies. |
 | E1 and E2, evidence changes | [6](06_evidence.md), [saved records](../../devguide/evidence/README.md) | Recover the same occurrences and revisit affected conclusions only. |
