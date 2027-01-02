@@ -1,11 +1,12 @@
 # Development checkpoint · 1 January 2027
 
-Resume on `work/proteinmt-1-scientific-api` in the ProteinMT Forgejo
-repository. The scientific source at this pause is
-`2df1b03ff5349569b7c92a19caee7e3e4fd46ea5`. The checkpoint commit
-adds documentation and the shared input register. Use the actual
-checkout SHA for a new validation run. The branch is a development
-handoff. Integration and distribution have separate decisions.
+Resume from `main` in the ProteinMT Forgejo repository. On 1 January
+2027, `main` advanced to `7acfae0c4fa6c77ae61adc73e2c65766049a31b7`
+with the 29 commits from `work/proteinmt-1-scientific-api`. That
+checkpoint includes the shared input register. The scientific source
+tested at this pause was `2df1b03ff5349569b7c92a19caee7e3e4fd46ea5`.
+Use the actual checkout SHA for the next validation run. The full
+suite, installed checks and distribution review remain open.
 [ProteinMT #1](https://git.uibcdf.org/MolI/proteinmt/issues/1) · [Implementation plan](implementation_plan.md)
 
 ## What works

@@ -8,7 +8,13 @@ supplies runnable examples. This document also records future questions.
 
 ## Public API audit
 
-**31 December 2026.** The package now exposes 23 functions across the
+**1 January 2027.** The integrated package exposes 40 functions across
+six namespaces. Twenty-three accept `return_recorda`. The course
+includes a direct call to each public function. Follow the checkpoint
+for the later studies, tested revisions and remaining validation.
+[Checkpoint](checkpoint.md) · [Recording inventory](architecture.md#functional-evidence-records)
+
+**31 December 2026.** At this stage the package exposed 23 functions across the
 same six namespaces. A [series of observations](../docs/cookbook/38_variant_effects.md)
 uses ordered pairs. [Source sites](../docs/cookbook/37_feature_sites.md)
 and [molecular group inspection](../docs/cookbook/39_folding_group.md)

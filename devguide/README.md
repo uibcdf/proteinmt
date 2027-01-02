@@ -14,7 +14,7 @@ shows which reviews can begin independently.
 **28 December 2026.** MolSysSuite [registered ProteinMT](reporting_protocol.md#local-reports)
 as an incubating primary scientific component. The locally installable
 [Python package](../docs/api.md) then exposed five experimental namespaces.
-The [API audit](public_api_design.md#public-api-audit) records the current
+The [API audit](public_api_design.md#public-api-audit) records the dated
 decisions, fixed inconsistencies and checks.
 Use the [course and benchmark register](../docs/cookbook/README.md)
 for reproducible examples. Independent utility, prediction accuracy,

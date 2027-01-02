@@ -216,8 +216,8 @@ review focused on a protein loaded in MolSysMT. Ask the reader to find
 a residue, its full region, a missing assignment and the source frames
 behind a contact before introducing family or folding evidence.
 
-**Notebook follow-up · 29 December 2026.** The [current review](notebook_review.md)
-exercises all 22 public functions across six namespaces. The next
+**Notebook follow-up · 29 December 2026.** The [notebook review](notebook_review.md)
+exercised the 22 public functions available at the time across six namespaces. The next
 interface decision needs a reader's account of where they lost track
 of a group, sample, sequence position or observation. Start with
 the molecular questions above, then try the [myoglobin case](evidence/myoglobin_contrasts.md#before-reading-the-results).
