@@ -1,5 +1,8 @@
 # Implementation plan
 
+For the current source revision, external inputs and next validation
+turn, start with the [development checkpoint](checkpoint.md).
+
 Use the [roadmap](roadmap.md) for priorities and the
 [capability map](scientific_capabilities.md) for the identifiers below.
 Each delivery needs a scientific question, a responsible owner, a useful
@@ -774,7 +777,7 @@ phase 7. Verify one public handoff at a time with its owner.
 
 ## Evidence required for the next decisions
 
-**After the coordinated turn.** The [installed review](evidence/installed_review.md)
+**31 December 2026 · revision `448ab9c`.** The [installed review](evidence/installed_review.md)
 completed the Linux wheel, Recorda and CPU checks requested below.
 All 740 source tests passed. The separate installed selections passed
 199 package checks and 41 integration checks. The [CAID3 comparison](evidence/installed_review.md#fixed-disorder-controls)

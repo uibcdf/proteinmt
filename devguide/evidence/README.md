@@ -16,6 +16,10 @@ The [Linux installation study](installed_review.md) records the
 complete suite, local wheel, Recorda and fixed controls with the
 installed disorder provider.
 
+The [development checkpoint](../checkpoint.md#shared-inputs-on-ixtlilton)
+lists the optional external inputs, their checksums and the directory
+variables for the next run.
+
 The functional context study checks shared evidence, claim intervals,
 domain overlap and profile coverage in lessons 65–67. [Study](functional_context.md)
 

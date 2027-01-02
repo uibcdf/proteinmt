@@ -1,5 +1,10 @@
 # ProteinMT developer guide
 
+**1 January 2027.** Resume from the [development checkpoint](checkpoint.md)
+for the current API, tested revisions, shared inputs and next validation
+steps. The [course](../docs/cookbook/README.md) connects the 67 lessons
+to their controls. The dated reviews below retain their original scope.
+
 Read the [proposed definition](charter.md#proposed-definition) and
 [scientific vision](scientific_vision.md). Start from a protein in
 MolSysMT, a local sequence, a supplied family, distinct forms or a
@@ -60,7 +65,7 @@ by requirement. Lessons 19 and 20 cover the implemented cases.
 | Plan the folding and stability work | [Roadmap](roadmap.md#folding-and-stability) and [implementation steps](implementation_plan.md#folding-and-stability-on-a-loaded-protein) | [Acceptance case on two copies](scientific_benchmarks.md#folding-evidence-on-a-loaded-protein) |
 | Assess evidence for a folding nucleus or stability change | [Literature and candidate methods](folding_and_stability.md) | [Normalize a reported ΔΔG and its bound](biophysical_properties.md#review-a-reported-folding-energy-change) |
 | Find implemented and proposed functions | [Public API](../docs/api.md), [essential operations](operations.md) and [notebook examples](public_api_design.md) | [Capability map](scientific_capabilities.md) and [benchmarks](scientific_benchmarks.md) |
-| Review the current notebook interface | [All 22 functions](notebook_review.md) | [Reproduce the display checks](notebook_review.md#reproduce-the-function-sample) |
+| Review the 29 December notebook interface | [Original 22 functions](notebook_review.md) | [Reproduce the display checks](notebook_review.md#reproduce-the-function-sample) |
 | Check a functional claim on a fragment | [Evidence and scope](functional_annotation.md#review-a-supplied-claim) | [Two copies of 5IP4](../docs/cookbook/10_function.md) |
 | Compare measured properties | [Worked comparison](biophysical_properties.md#worked-comparison) | [Units, conditions and reporting limits](../docs/cookbook/12_properties.md) |
 | Analyze a protein without relatives | [Property profile](biophysical_properties.md#a-useful-result-for-a-single-protein) | [Single-sequence lesson](../docs/cookbook/11_position_profile.md) and [profile controls](scientific_benchmarks.md#single-sequence-profile) |
